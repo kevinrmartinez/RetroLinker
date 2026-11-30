@@ -31,6 +31,8 @@ public class Settings : ILocalSerializable, ICloneable
     public bool PrevConfig { get; set; } = false;
     public bool AlwaysAskOutput { get; set; } = true;
     public string DEFLinkOutput { get; set; } = string.Empty;
+    public bool LinuxAskRename { get; set; } = true;
+    public bool LinuxAlwaysRename { get; set; }
     public bool MakeLinkCopy { get; set; } = false;
     public bool CpyUserIcon { get; set; } = false;
     public string IcoSavPath { get; set; }

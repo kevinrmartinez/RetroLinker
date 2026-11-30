@@ -116,7 +116,7 @@ public partial class RenameEntryView : UserControl
     public void Restore() {
         TxtFriendlyName = _correctedGivenName;
         ChkCustomFilename = _ogCustomEntry;
-        if (ChkCustomFilename) TxtFileName = FileOps.GetFileNameFromPath(_helper.GivenPath);
+        if (ChkCustomFilename) TxtFileName = FileOps.GetFileNameNoExtFromPath(_helper.GivenPath);
     }
 
     public void ApplyRename()

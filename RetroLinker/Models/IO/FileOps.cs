@@ -27,7 +27,6 @@ public static class FileOps
     public const string DefUserAssets = "UserAssets";
     public const string DefLicenses = "Licenses";
     public const string CoresFile = "cores.txt";
-    // public const string tempIco = "temp.ico";
     // public const byte MAX_PATH = 255;
     public const string WinPeExtExe = ".exe";
     public const string WinPeExtDll = ".dll";
@@ -42,7 +41,6 @@ public static class FileOps
 
     public static readonly char OsDirSeparator = Path.DirectorySeparatorChar;
     public static readonly string BaseDir = AppDomain.CurrentDomain.BaseDirectory;
-    // private static string PathToSettingFileBin = Path.Combine(BaseDir, SettingFileBin);
     private static readonly string PathToSettingFileJson = Path.Combine(BaseDir, SettingFileJson);
     public static readonly string DefUserAssetsDir = Path.Combine(BaseDir, DefUserAssets);
     public static readonly string DefLicensesDir = Path.Combine(BaseDir, DefLicenses);
@@ -239,32 +237,24 @@ public static class FileOps
     }
 
     public static Task<string[]> ReadFileLinesToEndAsync(string filePath) => File.ReadAllLinesAsync(filePath);
-    public static async Task<string> ReadFileTextToEndAsync(string filePath) => await File.ReadAllTextAsync(filePath);
-    public static async Task<byte[]> ReadFileBytesToEndAsync(string filePath) => await File.ReadAllBytesAsync(filePath);
+    public static Task<string> ReadFileTextToEndAsync(string filePath) => File.ReadAllTextAsync(filePath);
+    public static Task<byte[]> ReadFileBytesToEndAsync(string filePath) => File.ReadAllBytesAsync(filePath);
 
-    /// <summary>
-    /// A wrapper for <see cref="File.Move(string,string,bool)"/>
-    /// </summary>
+    /// <summary> A wrapper for <see cref="M:File.Move(string,string,bool)"/> </summary>
     /// <remarks>Do not use when the UI is running. Reserve for critical operations.</remarks>
     public static void MoveFile(string source, string destination, bool overwrite = false) => File.Move(source, destination, overwrite);
 
-    /// <summary>
-    /// An async wrapper for <see cref="File.Move(string,string,bool)"/>
-    /// </summary>
+    /// <summary> An async wrapper for <see cref="M:File.Move(string,string,bool)"/> </summary>
     /// <remarks>Use this when the UI is running.</remarks>
     public static async Task MoveFileAsync(string source, string destination, bool overwrite = false) {
         await Task.Run(() => File.Move(source, destination, overwrite));
     }
 
-    /// <summary>
-    /// A wrapper for <see cref="File.Delete"/>
-    /// </summary>
+    /// <summary> A wrapper for <see cref="M:File.Delete"/> </summary>
     /// <remarks>Do not use when the UI is running. Reserve for critical operations.</remarks>
     public static void DeleteFile(string filePath) => File.Delete(filePath);
 
-    /// <summary>
-    /// An async wrapper for <see cref="File.Delete"/>
-    /// </summary>
+    /// <summary> An async wrapper for <see cref="M:File.Delete"/> </summary>
     /// <remarks>Use this when calling fron the UI.</remarks>
     public static async Task DeleteFileAsync(string filePath)
         => await Task.Run(() => File.Delete(filePath));
@@ -301,7 +291,6 @@ public static class FileOps
     #region FUNCTIONS
 
     public static FileSystemPathType GetTypeOfPath(string path) {
-        // TODO: Test
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         if (!path.Contains(OsDirSeparator)) return FileSystemPathType.Command;
         else return !path.EndsWith(OsDirSeparator) ? FileSystemPathType.File : FileSystemPathType.Folder;

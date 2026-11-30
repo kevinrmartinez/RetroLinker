@@ -75,12 +75,10 @@
 			<StackPanel>
 				<Label Content="{x:Static tl:resSettingsWindow.lblCat_OtherGeneral}"/>
 				<st:LightDivider/>
-				<Grid Margin="0,3" ColumnDefinitions="*,Auto,*" ShowGridLines="False">
-					<StackPanel Grid.Column="0" Orientation="Vertical">
-						<CheckBox x:Name="chkPrevCONFIG" Content="{x:Static tl:resSettingsWindow.chkPrevCONFIG}" 
-						          IsChecked="{Binding ParentWindow.NewSettings.PrevConfig}"/>
-					</StackPanel>
-				</Grid>
+				<StackPanel Orientation="Vertical" Spacing="3" Margin="0,3">
+					<CheckBox x:Name="chkPrevCONFIG" Content="{x:Static tl:resSettingsWindow.chkPrevCONFIG}" 
+					          IsChecked="{Binding ParentWindow.NewSettings.PrevConfig}"/>
+				</StackPanel>
 			</StackPanel>
 		</Border>
 

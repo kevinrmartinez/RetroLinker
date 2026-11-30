@@ -125,7 +125,8 @@ public partial class MainView : UserControl
     {
         get => BuildingLink.FriendlyName;
         set {
-            if (!IsRenameInactive() || !DesktopOs) BuildingLink.UpdateOutputPathFromFriendlyName(value, FixedOutputDir);
+            if (!IsRenameInactive() || !DesktopOs)
+                BuildingLink.UpdateOutputPathFromFriendlyName(value, FixedOutputDir);
             RaisePropertyChanged(OutputFullPathProperty, string.Empty, string.Empty);
             RaisePropertyChanged(OutputFriendlyNameProperty, string.Empty, value);
         }
@@ -358,7 +359,6 @@ public partial class MainView : UserControl
     }
 
     // Controls Modifiers
-
     void LoadNewSettings() {
         ApplySettingsToControls();
         LoadLocalization();
@@ -500,6 +500,8 @@ public partial class MainView : UserControl
 
     bool IsRenameInactive() => Settings is { AlwaysAskOutput: true, TileIcoPath: null };
 
+    bool IsLinuxRenameAuto() => Settings.LinuxAskRename || Settings.LinuxAlwaysRename;
+
     void LockControls(bool lockControls) => this.IsEnabled = !lockControls;
 
     #endregion
@@ -636,7 +638,7 @@ public partial class MainView : UserControl
                 && (!string.IsNullOrEmpty(BuildingLink.RaCore))
                 && (!string.IsNullOrEmpty(BuildingLink.OutputPath)))
             {
-                Logger.Debug("All fields for link creation have been accepted.");
+                Logger.Trace("All fields for link creation have been accepted.");
                 var outputLink = new ShortcutWriter(BuildingLink);
 
                 // Check for overwriting
@@ -677,7 +679,8 @@ public partial class MainView : UserControl
                 (popUpContent, popUpType) = HandleExecutionReturn(opsResult);
             }
             else {
-                popUpContent = new(resMainView.popMissReq_Mess, resMainView.popMissReq_Title);
+                Logger.Trace("Missing field(s) for link creation.");
+                popUpContent = new PopUpGenericContent(resMainView.popMissReq_Mess, resMainView.popMissReq_Title);
                 popUpType = GenericPopUpType.Warning;
             }
             await this.PopUpGenericMessageBox(popUpContent, popUpType);
@@ -875,10 +878,22 @@ public partial class MainView : UserControl
             {
                 if (!DesktopOs)
                 {
-                    var helper = await ResolveRenamePopUp(file, string.Empty, BuildingLink.RaCore);
-                    if (!helper.ValidOutput) throw new Exception("Output path could not be resolved.");
-                    BuildingLink.SetOutputPathAndFriendlyName(helper.NewPath, helper.NewFriendlyName);
-                    BuildingLink.CustomEntryName = helper.CustomEntry;
+                    if (Settings.LinuxAskRename)
+                    {
+                        var helper = await ResolveRenamePopUp(file, string.Empty, BuildingLink.RaCore);
+                        if (!helper.ValidOutput) throw new Exception("Output path could not be resolved.");
+                        BuildingLink.SetOutputPathAndFriendlyName(helper.NewPath, helper.NewFriendlyName);
+                        BuildingLink.CustomEntryName = helper.CustomEntry;
+                    }
+                    else
+                    {
+                        BuildingLink.CustomEntryName = !Settings.LinuxAlwaysRename;
+                        if (Settings.LinuxAlwaysRename) {
+                            var dir = FileOps.SeparateFileNameFromPath(file, out var inputName, out _);
+                            BuildingLink.UpdateOutputPathFromFriendlyName(inputName, dir);
+                        }
+                        else BuildingLink.SetOutputPath(file);
+                    }
                 }
                 else BuildingLink.SetOutputPath(file);
                 UpdateAndNotifyFixedOutputDir();
@@ -904,6 +919,7 @@ public partial class MainView : UserControl
     {
         try
         {
+            // TODO: Kinda Doesn't do anything when 'Settings.LinuxAskRename' is false
             LockControls(true);
             RenamePopUpHelper helper;
             if (BuildingLink.CustomEntryName ?? false)

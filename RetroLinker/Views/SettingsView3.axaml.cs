@@ -16,7 +16,9 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
+using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Data;
 using Avalonia.Interactivity;
 using RetroLinker.Models.Avalonia;
 using RetroLinker.Models.IO;
@@ -27,6 +29,43 @@ namespace RetroLinker.Views;
 
 public partial class SettingsView3 : UserControl
 {
+
+    #region AvaloniaProperties
+
+    public static readonly DirectProperty<SettingsView3, bool> ViewLinuxAskRenameProperty =
+        AvaloniaProperty.RegisterDirect<SettingsView3, bool>(
+            nameof(ViewLinuxAskRename),
+            view => view.ViewLinuxAskRename,
+            (view, value) => view.ViewLinuxAskRename = value,
+            defaultBindingMode: BindingMode.TwoWay);
+
+    public bool ViewLinuxAskRename
+    {
+        get => ParentWindow?.NewSettings.LinuxAskRename ?? false;
+        set {
+            ParentWindow.NewSettings.LinuxAskRename = value;
+            RaisePropertyChanged(ViewLinuxAskRenameProperty, !value, value);
+        }
+    }
+
+    public static readonly DirectProperty<SettingsView3, bool> ViewLinuxAlwaysRenameProperty =
+        AvaloniaProperty.RegisterDirect<SettingsView3, bool>(
+            nameof(ViewLinuxAlwaysRename),
+            view => view.ViewLinuxAlwaysRename,
+            (view, value) => view.ViewLinuxAlwaysRename = value,
+            defaultBindingMode: BindingMode.TwoWay);
+
+    public bool ViewLinuxAlwaysRename
+    {
+        get => ParentWindow?.NewSettings.LinuxAlwaysRename ?? false;
+        set {
+            ParentWindow.NewSettings.LinuxAlwaysRename = value;
+            RaisePropertyChanged(ViewLinuxAlwaysRenameProperty, !value, value);
+        }
+    }
+
+    #endregion
+
     // Window Obj
     // private MainWindow appMainWindow;
     public SettingsWindow ParentWindow { get; }

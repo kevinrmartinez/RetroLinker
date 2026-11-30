@@ -17,7 +17,6 @@
 */
 
 using RetroLinker.Models.IO;
-using RetroLinker.Models.Settings;
 
 namespace RetroLinker.Models.DesktopLink;
 
@@ -157,6 +156,14 @@ public class ShortcutBuilder : NotifyPropertyBase, IShortcut, IShortcutBuilder
     }
 
     /* == Class Methods == */
+    private bool LinuxRename()
+    {
+        var settings = Settings.SettingsOps.GetCachedSettings();
+        var cond1 = CustomEntryName.HasValue && !CustomEntryName.Value;
+        var cond2 = settings.LinuxAskRename || settings.LinuxAlwaysRename;
+        return cond1 && cond2;
+    }
+
     public void SetOutputPath(string fullPath) {
         OutputPath = fullPath;
         OutputFileName = FileOps.GetFileNameFromPath(OutputPath);
@@ -178,18 +185,26 @@ public class ShortcutBuilder : NotifyPropertyBase, IShortcut, IShortcutBuilder
         else
         {
             var wrkDir = string.IsNullOrEmpty(outputDir) ? FileOps.ForceGetDirFromPath(OutputPath) : outputDir;
-            if (App.PlatformOs) {
-                OutputFileName = FriendlyName + FileOps.WinLinkExt;
-                OutputPath = FileOps.CombineMultipleInputs(wrkDir, OutputFileName);
+            if (App.PlatformOs) DefaultRename(wrkDir);
+            else
+            {
+                if (LinuxRename()) {
+                    OutputFileName = Linux.DesktopEntryOps.StdDesktopEntry(FriendlyName, RaCore) + FileOps.LinLinkExt;
+                    OutputPath = FileOps.CombineMultipleInputs(wrkDir, OutputFileName);
+                }
+                else DefaultRename(wrkDir);
             }
-            else if (CustomEntryName.HasValue && !CustomEntryName.Value) {
-                OutputFileName = Linux.DesktopEntryOps.StdDesktopEntry(FriendlyName, RaCore) + FileOps.LinLinkExt;
-                OutputPath = FileOps.CombineMultipleInputs(wrkDir, OutputFileName);
-            }
+        }
+
+        return;
+
+        void DefaultRename(string wrkDir) {
+            OutputFileName = FriendlyName + FileOps.GetOutputExt(App.PlatformOs);
+            OutputPath = FileOps.CombineMultipleInputs(wrkDir, OutputFileName);
         }
     }
 
-    public void RestoreRemembered(RememberedUserChoices userChoices)
+    public void RestoreRemembered(Settings.RememberedUserChoices userChoices)
     {
         RaFullscreen = userChoices.StoredRaFullscreen.GetValueOrDefault();
         RaMenuOnError = userChoices.StoredRaMenuOnError.GetValueOrDefault();

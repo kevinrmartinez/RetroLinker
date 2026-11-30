@@ -11,15 +11,18 @@
              x:DataType="vw:SettingsView3" DataContext="{Binding $self}"
              Loaded="View_OnLoaded">
 
+    <UserControl.Resources>
+        <x:String x:Key="GroupRenameBehavior">RenameBehavior</x:String>
+    </UserControl.Resources>
     <UserControl.Styles>
         <StyleInclude Source="/Styles/SettingsStyles.axaml"/>
     </UserControl.Styles>
 
     <StackPanel x:Name="panelContent" Orientation="Vertical">
 
-        <!-- DEFAULT OUTPUT -->
+        <!-- LINK OUTPUT -->
         <Border Classes="section-box setting-group">
-            <StackPanel Orientation="Vertical">
+            <StackPanel>
                 <StackPanel Orientation="Horizontal">
                     <Label Content="{x:Static tl:resSettingsWindow.lblCat_DEFLinkOutput}"/>
                     <st:IconFontWithTip x:Name="tipDisableBecauseTileIco" IconValue="fa7-ban" 
@@ -28,7 +31,18 @@
                                         Converter={x:Static ObjectConverters.IsNotNull}}"/>
                 </StackPanel>
                 <st:LightDivider/>
-                <StackPanel IsEnabled="{Binding !#tipDisableBecauseTileIco.IsVisible}">
+                <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding !DesktopOs}">
+                    <!-- TODO: Localize -->
+                    <CheckBox Content="Ask for renaming the output shortcut"
+                              IsChecked="{Binding ViewLinuxAskRename}"/>
+                    <StackPanel Orientation="Horizontal" Spacing="6" IsEnabled="{Binding !ViewLinuxAskRename}">
+                        <RadioButton GroupName="{StaticResource GroupRenameBehavior}" Content="Never Rename"
+                                     IsChecked="{Binding !ViewLinuxAlwaysRename}"/>
+                        <RadioButton GroupName="{StaticResource GroupRenameBehavior}" Content="Always Rename"
+                                     IsChecked="{Binding ViewLinuxAlwaysRename}"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Orientation="Vertical" IsEnabled="{Binding !#tipDisableBecauseTileIco.IsVisible}">
                     <CheckBox x:Name="chkAlwaysAskOutput"
                               Content="{x:Static tl:resSettingsWindow.chkAlwaysAskOutput}"
                               IsChecked="{Binding ParentWindow.NewSettings.AlwaysAskOutput}"/>
