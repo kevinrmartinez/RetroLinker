@@ -119,8 +119,6 @@ public partial class SettingsView3 : UserControl
             comboaddLinkCopy.SelectedIndex = 0;
             comboUseDefaultIcoSavPath.ItemsSource = defIcoSavPathList;
 
-            borderTemp.IsVisible = DesktopOs;
-
             FirstTimeLoad = false;
         }
         //Settings

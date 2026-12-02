@@ -131,16 +131,12 @@
         </Border>
 
         <!-- Windows Menu tile icon -->
-        <Border x:Name="borderTemp" Classes="section-box setting-group" >
-            <!-- IsVisible="{Binding DesktopOS}" -->
+        <Border Classes="section-box setting-group" IsVisible="{Binding DesktopOs}">
+            <!--  -->
             <StackPanel x:Name="panelTileIcon" IsEnabled="{Binding $parent.IsVisible}">
                 <Label Content="{x:Static tl:resSettingsWindow.lblCat_TileIcon}"/>
                 <Rectangle HorizontalAlignment="Stretch" Stroke="Gray" StrokeThickness="0.5"/>
-                <!-- <CheckBox x:Name="chkTileIcons" Classes="SettingCatg" Content="Enable" IsChecked="True"/> -->
                 
-                <!-- TODO: These two TextBlocks break the program on runtime after Avalonia 12.1.3 -->
-                <!--  When the border 'IsVisible' is set to false from here, even with binding -->
-                <!--  Waiting on https://github.com/AvaloniaUI/Avalonia/issues/22339 -->
                 <TextBlock TextWrapping="Wrap" Margin="3,0" Text="{x:Static tl:resSettingsWindow.blcTileIco1}">
                     <Rectangle Width="2"/>
                     <st:IconFontWithTip IconValue="fa7-image" ToolTip.Placement="Left">
