@@ -32,13 +32,14 @@
                 </StackPanel>
                 <st:LightDivider/>
                 <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding !DesktopOs}">
-                    <!-- TODO: Localize -->
-                    <CheckBox Content="Ask for renaming the output shortcut"
+                    <CheckBox Content="{x:Static tl:resSettingsWindow.chkLinuxAskRename}"
                               IsChecked="{Binding ViewLinuxAskRename}"/>
                     <StackPanel Orientation="Horizontal" Spacing="6" IsEnabled="{Binding !ViewLinuxAskRename}">
-                        <RadioButton GroupName="{StaticResource GroupRenameBehavior}" Content="Never Rename"
+                        <RadioButton GroupName="{StaticResource GroupRenameBehavior}"
+                                     Content="{x:Static tl:resSettingsWindow.rdoLinuxRenameNever}"
                                      IsChecked="{Binding !ViewLinuxAlwaysRename}"/>
-                        <RadioButton GroupName="{StaticResource GroupRenameBehavior}" Content="Always Rename"
+                        <RadioButton GroupName="{StaticResource GroupRenameBehavior}" 
+                                     Content="{x:Static tl:resSettingsWindow.rdoLinuxRenameAlways}"
                                      IsChecked="{Binding ViewLinuxAlwaysRename}"/>
                     </StackPanel>
                 </StackPanel>

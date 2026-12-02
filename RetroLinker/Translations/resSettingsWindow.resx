@@ -162,4 +162,13 @@
     <data name="tipIconParentPath" xml:space="preserve">
         <value>It's used when browsing for an icon file</value>
     </data>
+    <data name="chkLinuxAskRename" xml:space="preserve">
+        <value>Ask if the shortcut to be created should be renamed</value>
+    </data>
+    <data name="rdoLinuxRenameNever" xml:space="preserve">
+        <value>Never Rename</value>
+    </data>
+    <data name="rdoLinuxRenameAlways" xml:space="preserve">
+        <value>Always Rename</value>
+    </data>
 </root>

@@ -303,6 +303,11 @@ public partial class MainView : UserControl
         // TODO_MAYBE: Tutorial event for new users
     }
 
+    private void ApplyDragDropEvents() {
+        AvaloniaTemplatedControl[] templatedControls = [comboIcon, txtRADir, txtROMDir, comboConfig, txtLINKDir];
+        foreach (var control in templatedControls)
+            DragDropHandler.AddEventsToControl(control, ControlBox_HandleInput);
+    }
 
     private async Task Prepare_comboCore()
     {
@@ -336,10 +341,26 @@ public partial class MainView : UserControl
         IconSelectedItem.ResetBitmap(); // <= Default entry gets its icon data
     }
 
-    private void ApplyDragDropEvents() {
-        AvaloniaTemplatedControl[] templatedControls = [comboIcon, txtRADir, txtROMDir, comboConfig, txtLINKDir];
-        foreach (var control in templatedControls)
-            DragDropHandler.AddEventsToControl(control, ControlBox_HandleInput);
+    void ApplyArgs()
+    {
+        var args = App.Args;
+        if (args is null || args.Length == 0) return;
+        var arg = args[0];
+        var argType = Manager.ResolveRetroLinkerArg(arg);
+        Logger.Trace($"Argument identified as {argType}: {arg}");
+        switch (argType)
+        {
+            case ArgFileType.Invalid:
+                Logger.Warn($"Invalid argument (file does not exist): {arg}");
+                break;
+            case ArgFileType.Link:
+                _ = LoadBuildingLinkFromFile(arg);
+                break;
+            case ArgFileType.Rom:
+                BuildingLink.RaRom = arg;
+                Logger.Info($"Argument applied as ROM: '{BuildingLink.RaRom}'");
+                break;
+        }
     }
 
     #endregion
@@ -435,28 +456,6 @@ public partial class MainView : UserControl
         finally { _newBuildingLinkParams = null; }
     }
 
-    void ApplyArgs()
-    {
-        var args = App.Args;
-        if (args is null || args.Length == 0) return;
-        var arg = args[0];
-        var argType = Manager.ResolveRetroLinkerArg(arg);
-        Logger.Trace($"Argument identified as {argType}: {arg}");
-        switch (argType)
-        {
-            case ArgFileType.Invalid:
-                Logger.Warn($"Invalid argument (file does not exist): {arg}");
-                break;
-            case ArgFileType.Link:
-                _ = LoadBuildingLinkFromFile(arg);
-                break;
-            case ArgFileType.Rom:
-                BuildingLink.RaRom = arg;
-                Logger.Info($"Argument applied as ROM: '{BuildingLink.RaRom}'");
-                break;
-        }
-    }
-
     void LoadLocalization() => ParentWindow.LocaleReload(Settings.LanguageLocale);
 
     void OutputControlsMutations()
@@ -468,6 +467,7 @@ public partial class MainView : UserControl
         panelLINKRename.IsVisible = !askOutput || tileIconEnabled;
         btnLINKRename.IsVisible = !DesktopOs;
         panelTileIcon.IsVisible = tileIconEnabled;
+        btnLINKRename.IsEnabled = Settings.LinuxAskRename;
         // FixedOutputDir = (!tileIconEnabled) ? Settings.DEFLinkOutput : FileOps.TileIconOutDirs[BuildingLink.TileIcoAllUsers];
         // UpdateAndNotifyFixedOutputDir();
     }
@@ -498,6 +498,7 @@ public partial class MainView : UserControl
 
     // Other Functions
 
+    // REWRITE: Move to Settings object
     bool IsRenameInactive() => Settings is { AlwaysAskOutput: true, TileIcoPath: null };
 
     bool IsLinuxRenameAuto() => Settings.LinuxAskRename || Settings.LinuxAlwaysRename;
@@ -919,7 +920,7 @@ public partial class MainView : UserControl
     {
         try
         {
-            // TODO: Kinda Doesn't do anything when 'Settings.LinuxAskRename' is false
+            // Disabled if Settings.LinuxAskRename == true
             LockControls(true);
             RenamePopUpHelper helper;
             if (BuildingLink.CustomEntryName ?? false)
