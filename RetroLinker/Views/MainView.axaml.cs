@@ -30,7 +30,6 @@ using RetroLinker.Translations;
 
 using AvaloniaTemplatedControl = Avalonia.Controls.Primitives.TemplatedControl;
 using AvaloniaBitmap = Avalonia.Media.Imaging.Bitmap;
-// ReSharper disable MemberCanBePrivate.Global
 
 namespace RetroLinker.Views;
 
@@ -239,9 +238,9 @@ public partial class MainView : UserControl
         _isDesingner = true;
         Settings =  new Settings();
         // Settings.TileIcoPath = "mmmmmmm";
-        BuildingLink.RaRomPatch = new RomPatchArgs(RomPatchType.UPS, "\"path/to/romPatch.ups\"");
-        BuildingLink.RaCoreSubsystem = new SubsystemArgs("abc", new List<string>() { "\"path/to/rom_a.bin\"", "\"path/to/rom_b.bin\"" });
-        BuildingLink.RaAppendedConfig = new ObservableAppendedConfigList() { "/path/to/config1.conf", "/path/to/config2.conf", "/path/to/config3.conf" };
+        BuildingLink.RaRomPatch = RetroLinker.Styles.DummyData.DummyPatchArgs;
+        BuildingLink.RaCoreSubsystem = RetroLinker.Styles.DummyData.DummySubsysArgs;
+        BuildingLink.RaAppendedConfig = RetroLinker.Styles.DummyData.DummyAppendedConfigList;
         CompleteSetup();
     }
 

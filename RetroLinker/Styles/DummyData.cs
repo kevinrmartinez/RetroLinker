@@ -68,4 +68,8 @@ public static class DummyData
         }
         return arguments;
     }
+
+    public static RomPatchArgs DummyPatchArgs { get; } = new (RomPatchType.UPS, "\"path/to/romPatch.ups\"");
+    public static SubsystemArgs DummySubsysArgs { get; } = new ("abc", DummyPathsList);
+    public static ObservableAppendedConfigList DummyAppendedConfigList { get; } = new(FillPathsList("dummy.conf"));
 }

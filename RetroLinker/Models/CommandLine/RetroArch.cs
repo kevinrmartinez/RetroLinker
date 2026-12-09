@@ -16,9 +16,9 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-using System.Linq;
 using CommandLine;
 using RetroLinker.Models.DesktopLink;
+using static RetroLinker.Models.CommandLine.ParserUtils;
 
 namespace RetroLinker.Models.CommandLine;
 
@@ -60,7 +60,8 @@ public static partial class Manager
         return FormatRaCommand(group6);
     }
 
-    /* Due to how CommandLine works, the options are formatted to text sorted by the 'longName' attribute (A->Z)
+    /*
+     * Due to how CommandLine works, the options are formatted to text sorted by the 'longName' attribute (A->Z)
      * To export the way we want, we'll have to separete the operation in 6:
      * Each operation will just create the text for its group, and everything will be concatenated at the end.
      */
@@ -151,7 +152,7 @@ public static partial class Manager
             if (link is null) return null;
             return new RetroArch() {
                 G3_Config = link.RaConfig,
-                G3_AppendConfig = link.RaAppendedConfig?.ToArray()
+                G3_AppendConfig = link.RaAppendedConfig
             };
         }
 
@@ -162,7 +163,7 @@ public static partial class Manager
             if (!string.IsNullOrEmpty(link.RaRom) && link.RaRom != Contentless) coreAndRom.Add(link.RaRom);
 
             return new RetroArch() {
-                G4_Libretro = coreAndRom.ToArray()
+                G4_Libretro = coreAndRom
             };
         }
 
@@ -201,7 +202,7 @@ public static partial class Manager
                 link.RaCoreSubsystem.Subsystem,
                 .. link.RaCoreSubsystem.Args
             ];
-            return new RetroArch() { G6_SubSystem = subsystemAndArgs.ToArray() };
+            return new RetroArch() { G6_SubSystem = subsystemAndArgs };
         }
     }
 }

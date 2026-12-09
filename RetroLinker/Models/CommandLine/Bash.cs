@@ -23,6 +23,8 @@ namespace RetroLinker.Models.CommandLine;
 
 public static partial class Manager
 {
+    // TODO: Separate into static class ManagerLink
+
     public const string BashEnvCommand = "env";
 
     [SupportedOSPlatform(App.PlatformLin)]

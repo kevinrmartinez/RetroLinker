@@ -18,6 +18,7 @@
 
 using CommandLine;
 using RetroLinker.Models.DesktopLink;
+using static RetroLinker.Models.CommandLine.ParserUtils;
 
 namespace RetroLinker.Models.CommandLine;
 
@@ -33,28 +34,6 @@ public static partial class Manager
     public const string XdExt = "xdelta";
 
     private static IShortcutParameters? _userLinkParameters;
-
-    /// <summary>
-    /// General purpose parser.
-    /// </summary>
-    private static readonly Parser RetroLinkerParser = new(sett => {
-        // sett.AutoHelp = false;
-        // sett.AutoVersion = false;
-        sett.HelpWriter = null;
-        sett.CaseSensitive = true;
-        sett.IgnoreUnknownArguments = false;
-    });
-
-    /// <summary>
-    /// General purpose unparser.
-    /// </summary>
-    /// <param name="settings"></param>
-    /// <remarks>This meyhod is meant to be passed to <see cref="UnParserExtensions.FormatCommandLine{T}(Parser,T,System.Action{UnParserSettings})"/>.</remarks>
-    private static void RetroLinkerUnParsing(UnParserSettings settings) {
-        settings.PreferShortName = true;
-        settings.UseEqualToken = false;
-        settings.SkipDefault = true;
-    }
 
     private static string InvalidArgumentsMessage(string argument)
         => $"Invalid arguments, or not formatted correctly: '{argument}'";

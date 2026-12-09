@@ -37,49 +37,30 @@ public static class ShortcutManager
         if (link.RaExecutable.Contains("powershell", StringComparison.OrdinalIgnoreCase) &&
             !link.RaArguments.Contains("-v"))   // I think is kind of useless
             outputFile.ShowCommand = SharpShellLink.Flags.ShowCommand.SW_SHOWMINNOACTIVE;
-        
+
         await FileOps.WriteAllBytesToFileAsync(link.OutputPath, outputFile.GetBytes());
         Logger.Info($"\"{link.OutputPath}\" file created successfully.");
     }
-    
-    public static async Task<OsLinkParameters> ReadShortcut(string linkPath)
-    {
-        var inputFile = await Task.Run(() => Shortcut.ReadFromFile(linkPath));
-        return new WindowsLinkParameters(inputFile, linkPath);
+
+    public static async Task<OsLinkParameters> ReadShortcut(string linkPath) {
+        var inputBytes = await FileOps.ReadFileBytesToEndAsync(linkPath);
+        var shortcut = Shortcut.FromByteArray(inputBytes);
+        return new WindowsLinkParameters(shortcut, linkPath);
     }
-    
+
     public static async Task CreateTileIcoShortcut(OsLinkParameters linkBase)
     {
         var link = (WindowsLinkParameters)linkBase;
-        var tileIcoArguments = new HashSet<TileicoArgument>();
-        TileIcoOptions? tileIcoNameOpt = null;
-        if (link.TileIcoNameVisible) {
-            tileIcoNameOpt = (link.TileIcoNameDark) ? TileIcoOptions.name_on_tile_dark : TileIcoOptions.name_on_tile_light;
-        }
-        
-        // Tileico commands
-        tileIcoArguments.Add(new(TileIcoCommands.create, TileIcoSubCommands.custom));
-        // Tileico arguments
-        tileIcoArguments.Add(new(TileIcoOptions.name, link.FriendlyName));
-        tileIcoArguments.Add(new(TileIcoOptions.target, link.RaExecutable));
-        tileIcoArguments.Add(new(TileIcoOptions.arguments, link.RaArguments));
-        tileIcoArguments.Add(new(TileIcoOptions.icon, link.IconPath));
-        tileIcoArguments.Add(new(TileIcoOptions.all_users, link.TileIcoAllUsers));
-        tileIcoArguments.Add(new(TileIcoOptions.overwrite, link.TileIcoOverwrite));
-        
-        if (!string.IsNullOrEmpty(link.TileIcoImagePath)) 
-            tileIcoArguments.Add(new(TileIcoOptions.image, link.TileIcoImagePath));
-        if (tileIcoNameOpt is { } opt) 
-            tileIcoArguments.Add(new TileicoArgument(opt, true));
-        
+        var args = CommandLine.ManagerTileico.GetArgsForCreateCustom(link);
+        if (args.Length == 0) throw new CommandLineParserException("Could not build arguments for Tileico Shortcut");
         // Execute Tileico
-        await ExecuteTileIco(tileIcoArguments);
+        await ExecuteTileIco(args);
     }
-    
-    private static async Task ExecuteTileIco(HashSet<TileicoArgument> args)
+
+    private static async Task ExecuteTileIco(string[] args)
     {
         var tileIcoPath = SettingsOps.GetCachedSettings().TileIcoPath;
-        ArgumentException.ThrowIfNullOrEmpty(tileIcoPath);
+        ArgumentException.ThrowIfNullOrWhiteSpace(tileIcoPath);
         var psi = new ProcessStartInfo(tileIcoPath)
         {
             UseShellExecute = false,
@@ -91,77 +72,18 @@ public static class ShortcutManager
 #endif
         };
         foreach (var argument in args) {
-            psi.ArgumentList.Add(argument.Option);
-            psi.ArgumentList.Add(argument.Value);
+            psi.ArgumentList.Add(argument);
         }
         using var proc = Process.Start(psi);
-        
+
         if (proc is null) throw new ApplicationException($"'{psi.FileName}' failed to start");
         // var errorsTask = proc.StandardError.ReadToEndAsync();
         await proc.WaitForExitAsync();
 
         const int allGood = 0;
         if (proc.ExitCode == allGood) return;
-        
+
         var errors = await proc.StandardError.ReadToEndAsync();
         throw new ApplicationException(errors);
     }
-
-    
-}
-
-internal enum TileIcoCommands { create, delete }
-internal enum TileIcoSubCommands { custom, custom_test }
-
-internal enum TileIcoOptions
-{
-    name, 
-    target, 
-    arguments,
-    icon,
-    image,
-    all_users,
-    overwrite,
-    name_on_tile_light,
-    name_on_tile_dark
-}
-
-internal readonly struct TileicoArgument : IEquatable<TileicoArgument>
-{
-    public readonly string Option;
-    public readonly string Value;
-
-    public TileicoArgument(TileIcoCommands command, TileIcoSubCommands subCommand) {
-        Option = EnumToString(command);
-        Value = EnumToString(subCommand);
-    }
-    
-    public TileicoArgument(TileIcoOptions option, object value)
-    {
-        var valueToString = string.Empty;
-        switch (option)
-        {
-            case TileIcoOptions.all_users:
-            case TileIcoOptions.overwrite:
-            case TileIcoOptions.name_on_tile_light:
-            case TileIcoOptions.name_on_tile_dark:
-                if (value is bool boolValue) valueToString = boolValue.ToString().ToLower();
-                break;
-            default:
-                if (value is string stringValue) valueToString = stringValue;
-                break;
-        }
-        ArgumentException.ThrowIfNullOrEmpty(valueToString, nameof(value)); // Reconsider
-        
-        Option = $"--{EnumToString(option)}";
-        Value = valueToString;
-    }
-
-    private static string EnumToString(Enum value) => value.ToString("G").Replace('_', '-');
-
-    public bool Equals(TileicoArgument other) {
-        return Option == other.Option;
-    }
-    public override int GetHashCode() => Option.GetHashCode();
-    public override string ToString() => $"{Option} {Value}";
 }

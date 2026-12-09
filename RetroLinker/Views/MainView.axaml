@@ -209,8 +209,7 @@
 					<StackPanel Orientation="Horizontal" Margin="3,0">
 						<Label Content="{x:Static vw:MainView.OutputDescLabel}"/>
 						<st:IconFontWithTip IconValue="fa7-circle-info" Tip="{x:Static tl:resMainView.tipDescTileIco}"
-						                    IsVisible="{Binding Settings.TileIcoPath, 
-						                    Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+						                    IsVisible="{Binding TileIconEnabled}"/>
 					</StackPanel>
 					<TextBox Name="txtDesc" Margin="3,0" Text="{Binding BuildingLink.Description}"
 					         PlaceholderText="{x:Static tl:resMainView.txtDesc_mark}"
@@ -328,7 +327,7 @@
 										<Binding Path="#rdoIconDef.IsChecked"/>
 										<Binding Path="!#comboIcon.SelectedIndex"/>
 									</MultiBinding>
-									<Binding Path="Settings.TileIcoPath" Converter="{x:Static StringConverters.IsNotNullOrEmpty}"/>
+									<Binding Path="TileIconEnabled"/>
 								</MultiBinding>
 							</Border.IsVisible>
 							

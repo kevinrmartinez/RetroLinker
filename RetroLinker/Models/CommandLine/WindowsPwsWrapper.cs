@@ -19,11 +19,14 @@
 using CommandLine;
 using RetroLinker.Models.DesktopLink;
 using RetroLinker.Models.IO;
+using static RetroLinker.Models.CommandLine.ParserUtils;
 
 namespace RetroLinker.Models.CommandLine;
 
 public static partial class Manager
 {
+    // TODO: Separate into static class ManagerLink
+
     public const string PwsEnvSetter = "$env:";
     public const string PwsCommandOpt = "Command";
     private const string PwsStartCommand = "Start-Process";
