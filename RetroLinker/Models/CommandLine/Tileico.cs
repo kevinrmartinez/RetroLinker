@@ -142,6 +142,8 @@ public static partial class ManagerTileico
             [Option("name-on-tile-dark", Default = false, HelpText = "Display the shortcut name on the tile; dark text")]
             public bool NameTileDark { get; set; }
 
+            private string[]? altArguments;
+
             public CreateCustom() {
                 // Constructor for formatter
                 Name = string.Empty;
@@ -158,6 +160,12 @@ public static partial class ManagerTileico
                 Overwrite = linkParameters.TileIcoOverwrite;
                 Image = linkParameters.TileIcoImagePath;
 
+                if (linkParameters.RaArguments.StartsWith($"-{Manager.PwsCommandOpt}")) {
+                    // Workaround when using powershell
+                    altArguments = ArgumentSeparationCorrection(linkParameters.RaArguments);
+                    Arguments = null;
+                }
+
                 if (!linkParameters.TileIcoNameVisible) return;
                 if (!linkParameters.TileIcoNameDark) NameTileLight = true;
                 else NameTileDark = true;
@@ -166,6 +174,7 @@ public static partial class ManagerTileico
             public override string[] UnparsedCommandLine() {
                 // This works as long as it's used with ArgumentList.Add
                 var unparsed = RetroLinkerParser.FormatCommandLineArgs(this, RetroLinkerUnParsing);
+                if (altArguments != null) unparsed = [ "-a", ..altArguments, ..unparsed ];
                 return [ Tier2Custom, ..unparsed ];
             }
         }

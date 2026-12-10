@@ -40,7 +40,7 @@ public class RomPatchArgs(RomPatchType patchType, string patchPath) : IExtraArgu
     {
         return PatchType switch
         {
-            RomPatchType.No_Patch => PatchType.ToString("G").ToLower().Replace("_", "-"),
+            RomPatchType.No_Patch => PatchType.ToString("G").ToLowerInvariant().Replace("_", "-"),
             RomPatchType.None => string.Empty,
             _ => $"{PatchType}={PatchArg}"
         };
@@ -61,7 +61,7 @@ public class AppendedConfigList : List<string>, IReadOnlyAppendedConfigList
     public AppendedConfigList(IEnumerable<string> collection) : base(collection) {}
     public AppendedConfigList(int capacity) : base(capacity) {}
 
-    public override string ToString() => string.Join("|", this);
+    public override string ToString() => string.Join(Manager.SepPipe, this);
 }
 
 public class ObservableAppendedConfigList : ObservableCollection<string>, IReadOnlyAppendedConfigList
@@ -70,12 +70,12 @@ public class ObservableAppendedConfigList : ObservableCollection<string>, IReadO
     public ObservableAppendedConfigList(IEnumerable<string> collection) : base(collection) {}
     public ObservableAppendedConfigList(List<string> list) : base(list) {}
 
-    public override string ToString() => string.Join('|', this);
+    public override string ToString() => string.Join(Manager.SepPipe, this);
 }
 
 public record EnvironmentVariable(string Key, string Value) {
     public override string ToString() =>  $"{Key}{EnvSeparator}{Value}"; // Compatible with Windows and POSIX
-    public string ToStringPws() =>  $"{Manager.PwsEnvSetter}{Key}{EnvSeparator}{Value.ConditionallyQuoteString(os: true, doubleQuotes: false)}";
+    public string ToStringPws() =>  $"{Manager.PwsEnvSetter}{Key}{EnvSeparator}{Value.WrapStringBetweenQuotes(doubleQuotes: false)}";
     public string ToStringBash() =>  $"{Key}{EnvSeparator}{Value.ConditionallyQuoteString(os: false, doubleQuotes: false)}";
     public override int GetHashCode() => Key.GetHashCode();
 
@@ -83,30 +83,25 @@ public record EnvironmentVariable(string Key, string Value) {
     private const int KeyIndex = 0;
     private const int ValueIndex = 1;
 
-    public static EnvironmentVariable? FromPwsArgument(string pwsArgument)
+    private static EnvironmentVariable? FromStringArray(string[] array, in string ogArg)
     {
-        pwsArgument = pwsArgument.Replace(Manager.PwsEnvSetter, "").Trim();
-        var env = pwsArgument.Split(EnvSeparator);
-        if (env.Length != 2)
-        {
-            // error or warning?
+        if (array.Length != 2) {
+            Logger.Warn($"Argument is not a valid environment variable: {ogArg}");
             return null;
         }
 
-        env[ValueIndex] = env[ValueIndex].UnwrapStringBetweenQuotes(doubleQuotes: false);
-        return new EnvironmentVariable(env[KeyIndex], env[ValueIndex]);
+        array[ValueIndex] = array[ValueIndex].UnwrapStringBetweenQuotes(doubleQuotes: false);
+        return new EnvironmentVariable(array[KeyIndex], array[ValueIndex]);
     }
 
-    public static EnvironmentVariable? FromBashArgument(string bashArgument)
-    {
-        var env = bashArgument.Trim().Split(EnvSeparator);
-        if (env.Length != 2)
-        {
-            // error or warning?
-            return null;
-        }
+    public static EnvironmentVariable? FromPwsArgument(string pwsArgument) {
+        pwsArgument = pwsArgument.Replace(Manager.PwsEnvSetter, "").Trim();
+        var env = pwsArgument.Split(EnvSeparator);
+        return FromStringArray(env, pwsArgument);
+    }
 
-        env[ValueIndex] = env[ValueIndex].UnwrapStringBetweenQuotes(doubleQuotes: false);
-        return new EnvironmentVariable(env[KeyIndex], env[ValueIndex]);
+    public static EnvironmentVariable? FromBashArgument(string bashArgument) {
+        var env = bashArgument.Trim().Split(EnvSeparator);
+        return FromStringArray(env, bashArgument);
     }
 }

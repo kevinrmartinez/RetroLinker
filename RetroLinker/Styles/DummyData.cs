@@ -72,4 +72,18 @@ public static class DummyData
     public static RomPatchArgs DummyPatchArgs { get; } = new (RomPatchType.UPS, "\"path/to/romPatch.ups\"");
     public static SubsystemArgs DummySubsysArgs { get; } = new ("abc", DummyPathsList);
     public static ObservableAppendedConfigList DummyAppendedConfigList { get; } = new(FillPathsList("dummy.conf"));
+
+    public static void TestingThings()
+    {
+        var inputFile = FileOps.CombineMultipleInputs(FileOps.DefUserAssetsDir, "retroarch.fbneo.ggGigawing.desktop");
+        var inputLinkTask = Task.Run(() => Models.Linux.ShortcutManager.ReadShortcut(inputFile));
+        inputLinkTask.Wait();
+        var inputLink = inputLinkTask.Result;
+        var newBuilder = new ShortcutBuilder(inputLink);
+        newBuilder.TileIcoImagePath = newBuilder.IconPath;
+
+        var windowsThing = new Models.Windows.WindowsLinkParameters(new ShortcutWriter(newBuilder));
+        var args = Models.CommandLine.ManagerTileico.GetArgsForCreateCustom(windowsThing);
+        Logger.Debug(string.Join(Environment.NewLine, args));
+    }
 }

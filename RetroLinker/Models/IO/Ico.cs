@@ -247,12 +247,12 @@ public static partial class IconProc
         private const uint BI_RGB = 0;
         private const uint BI_BITFIELDS = 3;
         private const ushort IcoPlanesValue = 1;
-        private const int MaskResolver = 31;
-        private const int MaskAlingment = 4;
+        // private const int MaskResolver = 31;
+        // private const int MaskAlingment = 4;
 
         public BitmapStructure(SKBitmap resizedBitmap)
         {
-            const ushort bpp8 = 32;                 // <= Not working with less here
+            const ushort bpp8 = 32;                 // <= We are not working with less
             int squareSize = resizedBitmap.Width;   // <= All bitmaps are forced to be squares (Width = Height)
             // int maskStride = ((squareSize + MaskResolver) / bpp8) * MaskAlingment;
 
@@ -295,7 +295,8 @@ public static partial class IconProc
                     xorWriter.Write(color.Red);
                     xorWriter.Write(color.Alpha);
 
-                    byte isAlpha = (color.Alpha < 128) ? (byte)1 : (byte)0;
+                    const int quarterByte = byte.MaxValue / 4;
+                    byte isAlpha = (color.Alpha <= quarterByte) ? (byte)1 : (byte)0;
                     wrkByte |= (byte)(isAlpha << bitCounter);
                     bitCounter--;
                     if (bitCounter < 0) {

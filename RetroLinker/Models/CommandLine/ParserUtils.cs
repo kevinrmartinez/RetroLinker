@@ -33,10 +33,20 @@ public static class ParserUtils
 
     /// <summary> General purpose unparser. </summary>
     /// <param name="settings"></param>
-    /// <remarks>This meyhod is meant to be passed to <see cref="UnParserExtensions.FormatCommandLine{T}(Parser,T,System.Action{UnParserSettings})"/>.</remarks>
+    /// <remarks>This method is meant to be passed to <see cref="UnParserExtensions.FormatCommandLine{T}(Parser,T,System.Action{UnParserSettings})"/>.</remarks>
     internal static void RetroLinkerUnParsing(UnParserSettings settings) {
         settings.PreferShortName = true;
         settings.UseEqualToken = false;
         settings.SkipDefault = true;
+    }
+
+    internal static string[] ArgumentSeparationCorrection(string ogArgs) {
+        var newSplit = ogArgs.SplitArgs(keepQuote: true);
+        return newSplit;
+    }
+
+    internal static string[] ArgumentSeparationCorrection(string[] ogArgs) {
+        var oneLine = string.Join(' ',  ogArgs);
+        return ArgumentSeparationCorrection(oneLine);
     }
 }
