@@ -28,17 +28,14 @@
     <VerifyReferenceAotCompatibility>true</VerifyReferenceAotCompatibility>
     <PublishAot>true</PublishAot>
     <DebugSymbols>false</DebugSymbols>
-    <DefineConstants>TRACE;RELEASE</DefineConstants>
-    <Optimize>true</Optimize>
-    <PlatformTarget>AnyCPU</PlatformTarget>
     <!-- These two generate files for analysing the AoT build -->
     <IlcGenerateMstatFile>true</IlcGenerateMstatFile>
     <IlcGenerateDgmlFile>true</IlcGenerateDgmlFile>
   </PropertyGroup>
   
   <ItemGroup>
-    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
-    <PackageReference Include="Avalonia.Wayland" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.1.6" />
+    <PackageReference Include="Avalonia.Wayland" Version="12.1.6" />
   </ItemGroup>
 
   <ItemGroup>
