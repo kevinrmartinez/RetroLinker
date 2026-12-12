@@ -21,10 +21,8 @@ using RetroLinker.Models.DesktopLink;
 
 namespace RetroLinker.Models.CommandLine;
 
-public static partial class Manager
+public static partial class ManagerLink
 {
-    // TODO: Separate into static class ManagerLink
-
     public const string BashEnvCommand = "env";
 
     [SupportedOSPlatform(App.PlatformLin)]
@@ -62,7 +60,7 @@ public static partial class Manager
 
             var reconstructedBin = string.Join(string.Empty, dividedCommand[..argIndex]);
             _targetExecutable = reconstructedBin.UnwrapStringBetweenQuotes();
-            _targetArguments = string.Join(SepWhiteSpace, dividedCommand[argIndex..]);
+            _targetArguments = string.Join(ParserUtils.SepWhiteSpace, dividedCommand[argIndex..]);
         }
 
         private void ResolveExecCommandWithEnv(string command)

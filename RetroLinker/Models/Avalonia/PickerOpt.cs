@@ -19,7 +19,7 @@
 using Avalonia.Platform.Storage;
 using RetroLinker.Models.IO;
 using RetroLinker.Translations;
-using static RetroLinker.Models.CommandLine.Manager;
+using static RetroLinker.Models.CommandLine.ManagerRetroArch;
 
 namespace RetroLinker.Models.Avalonia;
 
@@ -35,7 +35,7 @@ public static class PickerOpt
     static readonly FilePickerFileType win_lnk        = new(resAvaloniaOps.pckFileTypeWinLnk) { Patterns = [$"*{FileOps.WinLinkExt}"] };
     static readonly FilePickerFileType lin_lnk        = new(resAvaloniaOps.pckFileTypeLinLnk) { Patterns = [$"*{FileOps.LinLinkExt}"] };
 
-    static readonly List<string> PatchesExtensions    = [$"*.{UpsExt}",$"*.{BpsExt}", $"*.{IpsExt}",$"*.{XdExt}"];
+    static readonly List<string> PatchesExtensions    = [$"*.{Ups_Long}",$"*.{Bps_Long}", $"*.{Ips_Long}",$"*.{Xd_Long}"];
     static readonly FilePickerFileType ups_patch      = new(resAvaloniaOps.pckFileTypeUPS) { Patterns = [PatchesExtensions[0]] };
     static readonly FilePickerFileType bps_patch      = new(resAvaloniaOps.pckFileTypeBPS) { Patterns = [PatchesExtensions[1]] };
     static readonly FilePickerFileType ips_patch      = new(resAvaloniaOps.pckFileTypeIPS) { Patterns = [PatchesExtensions[2]] };

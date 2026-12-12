@@ -82,7 +82,7 @@ public class ShortcutBuilder : NotifyPropertyBase, IShortcut, IShortcutBuilder
 
         RaArguments = linkParam.RaArguments;
         // This can throw CommandLineParserException, caller should catch it
-        var parsedArguments = CommandLine.Manager.RetroArchCommandParser(RaArguments);
+        var parsedArguments = CommandLine.ManagerRetroArch.RetroArchCommandParser(RaArguments);
         RaRom = parsedArguments.RaRom;
         RaRomPatch = parsedArguments.RaRomPatch;
         RaCore = parsedArguments.RaCore;
@@ -190,7 +190,7 @@ public class ShortcutBuilder : NotifyPropertyBase, IShortcut, IShortcutBuilder
             {
                 if (LinuxRename()) {
                     OutputFileName = Linux.DesktopEntryOps.StdDesktopEntry(FriendlyName, RaCore) + FileOps.LinLinkExt;
-                    OutputPath = FileOps.CombineMultipleInputs(wrkDir, OutputFileName);
+                    OutputPath = FileOps.CombineInputsIntoPath(wrkDir, OutputFileName);
                 }
                 else DefaultRename(wrkDir);
             }
@@ -200,7 +200,7 @@ public class ShortcutBuilder : NotifyPropertyBase, IShortcut, IShortcutBuilder
 
         void DefaultRename(string wrkDir) {
             OutputFileName = FriendlyName + FileOps.GetOutputExt(App.PlatformOs);
-            OutputPath = FileOps.CombineMultipleInputs(wrkDir, OutputFileName);
+            OutputPath = FileOps.CombineInputsIntoPath(wrkDir, OutputFileName);
         }
     }
 

@@ -44,8 +44,9 @@ class Program
         : AppAssemblyName.Version?.ToString(3) ?? EmptyValue;
 
     private static readonly string LogFileName = $"{AppName}.log";
-    // private static readonly string LogFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, LogFileName);
-    private static readonly string LogFileBak = $"{LogFileName}.bak";
+    private static readonly string LogFile = FileOps.CombineInputsIntoPath(AppDomain.CurrentDomain.BaseDirectory, LogFileName);
+    private static readonly string LogFileBakName = $"{LogFileName}.bak";
+    private static readonly string LogFileBak = FileOps.CombineInputsIntoPath(AppDomain.CurrentDomain.BaseDirectory, LogFileBakName);
     private const string LogDebug = "debug";
 
     #region APP
@@ -57,7 +58,6 @@ class Program
     public static int Main(string[] args)
     {
         SetUpLogger();
-
         Logger.Info($"{AppName} v{AppVersion}");
 
         // For exceptions on non-UI threads that are not task-based
@@ -92,8 +92,8 @@ class Program
         }
         catch (Exception e)
         {
-            Logger.LogCrit($"{AppName} has crashed to desktop with the following error:");
-            Logger.LogCrit(e);
+            Logger.Crit($"{AppName} has crashed to desktop with the following error:");
+            Logger.Crit(e);
         }
 #endif
 
@@ -131,20 +131,18 @@ class Program
     // Logging
     private static void SetUpLogger()
     {
-        if (FileOps.LogFileIsWritable(LogFileName))
+        if (FileOps.LogFileIsWritable(LogFile))
         {
-            Logger.SetLogFile(LogFileName);
-            var bakFullName =
-                FileOps.CombineMultipleInputs(FileOps.GetDirFromPath(Logger.LogFile) ?? FileOps.BaseDir, LogFileBak);
-            if (FileOps.PathAlreadyExistsAndNotEmpty(Logger.LogFile))
-            {
-                if (FileOps.PathAlreadyExists(bakFullName)) FileOps.DeleteFile(bakFullName);
-                FileOps.MoveFile(Logger.LogFile, bakFullName);
+            Logger.SetLogFile(LogFile);
+            if (FileOps.PathAlreadyExistsAndNotEmpty(Logger.LogFile)) {
+                if (FileOps.PathAlreadyExists(LogFileBak)) FileOps.DeleteFile(LogFileBak);
+                FileOps.MoveFile(Logger.LogFile, LogFileBak);
             }
         }
 
 #if DEBUG
         Logger.SetDebugTracing(true);
+        Logger.Debug("Running with DEBUG compiler flag");
 #else
         Logger.SetDebugTracing(IsDebugTracing());
 #endif

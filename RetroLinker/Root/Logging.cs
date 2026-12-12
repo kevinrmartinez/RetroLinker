@@ -84,7 +84,7 @@ public static class Logger
         if (_isFileInitialized) throw new InvalidOperationException("Logger file is already initialized");
 
         _isFileInitialized = true;
-        LogFile = FileOps.CombineMultipleInputs(FileOps.BaseDir, logFileName);
+        LogFile = FileOps.CombineInputsIntoPath(FileOps.BaseDir, logFileName);
         var textFileTracer = new TextWriterTraceListener(LogFile) {
             Name = "mainTextfileTracer",
             Filter = new RetroLinkerTraceFilter(RetroLinkerLogLevel.All)

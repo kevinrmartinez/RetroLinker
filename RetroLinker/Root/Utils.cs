@@ -37,6 +37,9 @@ public static class Utils
 
     private static readonly char[] WindowsProblemChars = [ ' ', '!', '%', '^', '&', '|' ];
 
+    public const DynamicallyAccessedMemberTypes BasicPublicMembers = DynamicallyAccessedMemberTypes.PublicProperties |
+                                                                     DynamicallyAccessedMemberTypes.PublicConstructors;
+
     private static bool HasSingleQuotes(string text) => text.StartsWith(SQ) && text.EndsWith(SQ);
     private static bool HasDoubleQuotes(string text) => text.StartsWith(DQ) && text.EndsWith(DQ);
 

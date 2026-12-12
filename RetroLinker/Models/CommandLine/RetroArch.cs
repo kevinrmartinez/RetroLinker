@@ -19,11 +19,36 @@
 using CommandLine;
 using RetroLinker.Models.DesktopLink;
 using static RetroLinker.Models.CommandLine.ParserUtils;
+// ReSharper disable InconsistentNaming
 
 namespace RetroLinker.Models.CommandLine;
 
-public static partial class Manager
+public static partial class ManagerRetroArch
 {
+    #region Constants
+
+    public const char Fullscreen_Short = 'f';
+    public const string Fullscreen_Long = "fullscreen";
+    public const string Accessibility_Long = "accessibility";
+    public const string LoadMenuError_Long = "load-menu-on-error";
+    public const char Verbose_Short = 'v';
+    public const string Verbose_Long = "verbose";
+    public const string LogFile_Long = "log-file";
+    public const char Config_Short = 'c';
+    public const string Config_Long = "config";
+    public const string AppendConfig_Long = "appendconfig";
+    public const char Libretro_Short = 'L';
+    public const string Libretro_Long = "libretro";
+    public const string NoPatch_Long = "no-patch";
+    public const char Ups_Short = 'U';
+    public const string Ups_Long = "ups";
+    public const string Bps_Long = "bps";
+    public const string Ips_Long = "ips";
+    public const string Xd_Long = "xdelta";
+    public const string Subsys_Long = "subsystem";
+
+    #endregion
+
     private static string FormatRaCommand(RetroArch? raParams) {
         return (raParams is null)
             ? string.Empty
@@ -68,64 +93,64 @@ public static partial class Manager
     private class RetroArch
     {
         // Toggles
-        [Option('f', "fullscreen", Default = false,
+        [Option(Fullscreen_Short, Fullscreen_Long, Default = false,
             HelpText = "Start the program in fullscreen regardless of config setting.")]
         public bool G1_Fullscreen { get; set; }
 
-        [Option("accessibility", Default = false,
+        [Option(Accessibility_Long, Default = false,
             HelpText = "Enables accessibility for blind users using text-to-speech.")]
         public bool G1_Accessibility { get; set; }
 
-        [Option("load-menu-on-error", Default = false,
+        [Option(LoadMenuError_Long, Default = false,
             HelpText = "Open menu instead of quitting if specified core or content fails to load.")]
         public bool G1_MenuOnError { get; set; }
 
-        [Option('v', "verbose", Default = false,
+        [Option(Verbose_Short, Verbose_Long, Default = false,
             HelpText = "Verbose logging.")]
         public bool G1_Verbose { get; set; }
 
         // Log
-        [Option("log-file",
+        [Option(LogFile_Long,
             HelpText = "Log messages to a file.")]
         public string? G2_LogFile { get; set; }
 
         // Config
-        [Option('c', "config",
+        [Option(Config_Short, Config_Long,
             HelpText = "Path for config file.")]
         public string? G3_Config { get; set; }
 
-        [Option("appendconfig", Separator = SepPipe,
+        [Option(AppendConfig_Long, Separator = SepPipe,
             HelpText = "Extra config files are loaded in, and take priority over config selected in -c (or default).")]
         public IEnumerable<string>? G3_AppendConfig { get; set; }
 
         // Core & Content
-        [Option('L', "libretro", Required = false, Min = 1, Max = 3,
+        [Option(Libretro_Short, Libretro_Long, Required = false, Min = 1, Max = 3,
             HelpText = "Path to libretro implementation. Overrides any config setting.")]
         public IEnumerable<string>? G4_Libretro { get; set; }
 
         // Patch
-        [Option("no-patch", Default = false,
+        [Option(NoPatch_Long, Default = false,
             HelpText = "Disables all forms of content patching.")]
         public bool G5_NoPatch { get; set; }
 
-        [Option('U', "ups",
+        [Option(Ups_Short, Ups_Long,
             HelpText = "Specifies path for UPS patch that will be applied to content.")]
         public string? G5_Ups { get; set; }
 
-        [Option("bps",
+        [Option(Bps_Long,
             HelpText = "Specifies path for BPS patch that will be applied to content.")]
         public string? G5_Bps { get; set; }
 
-        [Option("ips",
+        [Option(Ips_Long,
             HelpText = "Specifies path for IPS patch that will be applied to content.")]
         public string? G5_Ips { get; set; }
 
-        [Option("xdelta",
+        [Option(Xd_Long,
             HelpText = "Specifies path for Xdelta patch that will be applied to content.")]
         public string? G5_Xdelta { get; set; }
 
         // SubSystem
-        [Option("subsystem", Separator = SepWhiteSpace,
+        [Option(Subsys_Long, Separator = SepWhiteSpace,
             HelpText = "Use a subsystem of the libretro core.")]
         public IEnumerable<string>? G6_SubSystem { get; set; }
 

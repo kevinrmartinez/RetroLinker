@@ -22,6 +22,16 @@ namespace RetroLinker.Models.CommandLine;
 
 public static class ParserUtils
 {
+    public const char SepWhiteSpace = ' ';
+    public const char SepPipe = '|';
+
+    public static string FormattedShortOpt(char shortOpt) => $"-{shortOpt}";
+    public static string FormattedLongOpt(string longOpt) => $"--{longOpt}";
+    public static string FormattedPwsOpt(string pwsOpt) => $"-{pwsOpt}";
+
+    public static string InvalidArgumentsMessage(string argument)
+        => $"Invalid arguments, or not formatted correctly: '{argument}'";
+
     /// <summary> General purpose parser. </summary>
     internal static readonly Parser RetroLinkerParser = new(sett => {
         // sett.AutoHelp = false;

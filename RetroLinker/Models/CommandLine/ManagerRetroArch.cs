@@ -22,21 +22,10 @@ using static RetroLinker.Models.CommandLine.ParserUtils;
 
 namespace RetroLinker.Models.CommandLine;
 
-public static partial class Manager
+public static partial class ManagerRetroArch
 {
     public const string Contentless = "Contentless";
-    public const char SepWhiteSpace = ' ';
-    public const char SepPipe = '|';
-
-    public const string UpsExt = "ups";
-    public const string BpsExt = "bps";
-    public const string IpsExt = "ips";
-    public const string XdExt = "xdelta";
-
     private static IShortcutParameters? _userLinkParameters;
-
-    private static string InvalidArgumentsMessage(string argument)
-        => $"Invalid arguments, or not formatted correctly: '{argument}'";
 
     public static ArgFileType ResolveRetroLinkerArg(string arg)
     {
@@ -46,8 +35,7 @@ public static partial class Manager
             ? ArgFileType.Link : ArgFileType.Rom;
     }
 
-    [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties
-                       | DynamicallyAccessedMemberTypes.PublicConstructors, typeof(RetroArch))]
+    [DynamicDependency(Utils.BasicPublicMembers, typeof(RetroArch))]
     public static string RetroArchCommandBuilder(IShortcutParameters link)
     {
         _userLinkParameters = link;
@@ -75,8 +63,7 @@ public static partial class Manager
 
     public static IShortcutParameters RetroArchCommandParser(string command) => RetroArchCommandParser(command.SplitArgs());
 
-    [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties
-                       | DynamicallyAccessedMemberTypes.PublicConstructors, typeof(RetroArch))]
+    [DynamicDependency(Utils.BasicPublicMembers, typeof(RetroArch))]
     public static IShortcutParameters RetroArchCommandParser(string[] commandArray)
     {
         var parsed = RetroLinkerParser.ParseArguments<RetroArch>(commandArray);

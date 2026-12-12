@@ -98,6 +98,7 @@ public static partial class ManagerTileico
             protected override string CommandString => Tier1Create;
             public override CreateSubcommand Tier2Verb { get; }
 
+            [DynamicDependency(Utils.BasicPublicMembers, typeof(CreateCustom))]
             public VerbCreate(TileIcoOperation operation, Windows.WindowsLinkParameters linkParameters)
             {
                 switch (operation)
@@ -160,7 +161,7 @@ public static partial class ManagerTileico
                 Overwrite = linkParameters.TileIcoOverwrite;
                 Image = linkParameters.TileIcoImagePath;
 
-                if (linkParameters.RaArguments.StartsWith($"-{Manager.PwsCommandOpt}")) {
+                if (linkParameters.RaArguments.StartsWith(FormattedPwsOpt(ManagerLink.PwsCommandOpt))) {
                     // Workaround when using powershell
                     altArguments = ArgumentSeparationCorrection(linkParameters.RaArguments);
                     Arguments = null;

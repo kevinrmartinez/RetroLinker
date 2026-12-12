@@ -56,7 +56,7 @@ public sealed class LinuxLinkParameters : OsLinkParameters, ILinuxLinkParameters
 
     public LinuxLinkParameters(IDesktopEntry desktopEntry, string entryFilePath)
     {
-        var bashWrapper = Manager.ResolveExecLine(desktopEntry.Exec);
+        var bashWrapper = ManagerLink.ResolveExecLine(desktopEntry.Exec);
         RaExecutable = bashWrapper.RealTargetExecutable;
         RaArguments = bashWrapper.RealTargetArguments;
         HashedEnvironmentVariables = bashWrapper.EnvironmentVariables;
@@ -85,11 +85,11 @@ public sealed class LinuxLinkParameters : OsLinkParameters, ILinuxLinkParameters
         else
         {
             var binLine = new List<string>();
-            binLine.Add(Manager.BashEnvCommand);
+            binLine.Add(ManagerLink.BashEnvCommand);
             foreach (var environmentVariable in HashedEnvironmentVariables)
                 binLine.Add(environmentVariable.ToStringBash());
             binLine.Add(correctedBin);
-            return string.Join(Manager.SepWhiteSpace, binLine);
+            return string.Join(ParserUtils.SepWhiteSpace, binLine);
         }
     }
 }

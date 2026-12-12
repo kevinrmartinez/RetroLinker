@@ -46,8 +46,8 @@ public sealed class WindowsLinkParameters : OsLinkParameters, IWindowsLinkParame
             RaArguments = linkWriter.RaArguments;
         }
         else {
-            RaExecutable = CommandLine.Manager.GetPowershellExecutable();
-            RaArguments = CommandLine.Manager.CreatePowershellArguments(linkWriter, HashedEnvironmentVariables);
+            RaExecutable = CommandLine.ManagerLink.GetPowershellExecutable();
+            RaArguments = CommandLine.ManagerLink.CreatePowershellArguments(linkWriter, HashedEnvironmentVariables);
         }
 
         RaWorkDir = linkWriter.RaWorkDir ?? FileOps.GetDirFromPath(linkWriter.RaExecutable); // <= By default
@@ -78,13 +78,13 @@ public sealed class WindowsLinkParameters : OsLinkParameters, IWindowsLinkParame
         else throw new ArgumentException("Can't get target program from shortcut");
 
         var rawArguments = shortcut.StringData.CommandLineArguments;
-        if (!rawArguments.Contains($"-{CommandLine.Manager.PwsCommandOpt}")) {
+        if (!rawArguments.Contains(CommandLine.ParserUtils.FormattedPwsOpt(CommandLine.ManagerLink.PwsCommandOpt))) {
             RaExecutable = targetPath;
             RaArguments = rawArguments;
         }
         else
         {
-            var pwsWrapper = CommandLine.Manager.ResolvePowershellArguments(rawArguments);
+            var pwsWrapper = CommandLine.ManagerLink.ResolvePowershellArguments(rawArguments);
             RaExecutable = pwsWrapper.RealTargetExecutable;
             RaArguments = pwsWrapper.RealTargetArguments.UndoTwoDoubleQuotes();
             HashedEnvironmentVariables = pwsWrapper.EnvironmentVariables;

@@ -26,7 +26,7 @@ namespace RetroLinker.Models.Linux;
 [SupportedOSPlatform(App.PlatformLin)]
 public static partial class ShortcutManager
 {
-    [DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(DesktopEntry))]
+    [DynamicDependency(Utils.BasicPublicMembers, typeof(DesktopEntry))]
     public static async Task<OsLinkParameters> ReadShortcut(string linkPath)
     {
         var iniData = await FileOps.ReadFileTextToEndAsync(linkPath);
@@ -36,13 +36,12 @@ public static partial class ShortcutManager
     }
 
     // FreeDesktop Spec: https://specifications.freedesktop.org/desktop-entry/latest/
-    [DynamicDependency(DynamicallyAccessedMemberTypes.All, typeof(DesktopEntry))]
+    [DynamicDependency(Utils.BasicPublicMembers, typeof(DesktopEntry))]
     public static async Task CreateShortcut(OsLinkParameters linkBase)
     {
         var link = linkBase as LinuxLinkParameters;
         ArgumentNullException.ThrowIfNull(link);
 
-        const string DefaultCategories = "Game;Emulator;";
         var desktopEntry = new DesktopEntry()
         {
             Categories = DefaultCategories,
@@ -53,7 +52,7 @@ public static partial class ShortcutManager
         };
 
         IniDocument doc = IniSerialization.SerializeObjectToNewDocument(desktopEntry);
-        // Some Desktop Environments don't recognize bool values that start with a capital letter
+        // Some Desktop Environments don't recognize bool values that start with a capital letter ¬¬
         doc[MainEntry][nameof(DesktopEntry.StartupNotify)].Value = false.ToString().ToLowerInvariant();
         doc[MainEntry][nameof(DesktopEntry.Terminal)].Value = link.RaVerbose.ToString().ToLowerInvariant();
         var iniString = doc.ToString().ReplaceLineEndings();

@@ -61,9 +61,9 @@ public static class DummyData
         } while (string.IsNullOrEmpty(fileExt));
 
         var arguments = new ObservableCollection<string>();
-        var pfx = FileOps.CombineMultipleInputs(FileOps.UserDesktop, "testing");
+        var pfx = FileOps.CombineInputsIntoPath(FileOps.UserDesktop, "testing");
         for (int i = 0; i < 16; i++) {
-            var testPath = FileOps.CombineMultipleInputs(pfx, $"{fileName}{i}{fileExt}");
+            var testPath = FileOps.CombineInputsIntoPath(pfx, $"{fileName}{i}{fileExt}");
             arguments.Add(testPath);
         }
         return arguments;
@@ -75,7 +75,7 @@ public static class DummyData
 
     public static void TestingThings()
     {
-        var inputFile = FileOps.CombineMultipleInputs(FileOps.DefUserAssetsDir, "retroarch.fbneo.ggGigawing.desktop");
+        var inputFile = FileOps.CombineInputsIntoPath(FileOps.DefUserAssetsDir, "retroarch.fbneo.ggGigawing.desktop");
         var inputLinkTask = Task.Run(() => Models.Linux.ShortcutManager.ReadShortcut(inputFile));
         inputLinkTask.Wait();
         var inputLink = inputLinkTask.Result;

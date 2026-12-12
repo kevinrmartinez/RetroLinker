@@ -61,7 +61,7 @@ public class AppendedConfigList : List<string>, IReadOnlyAppendedConfigList
     public AppendedConfigList(IEnumerable<string> collection) : base(collection) {}
     public AppendedConfigList(int capacity) : base(capacity) {}
 
-    public override string ToString() => string.Join(Manager.SepPipe, this);
+    public override string ToString() => string.Join(ParserUtils.SepPipe, this);
 }
 
 public class ObservableAppendedConfigList : ObservableCollection<string>, IReadOnlyAppendedConfigList
@@ -70,12 +70,12 @@ public class ObservableAppendedConfigList : ObservableCollection<string>, IReadO
     public ObservableAppendedConfigList(IEnumerable<string> collection) : base(collection) {}
     public ObservableAppendedConfigList(List<string> list) : base(list) {}
 
-    public override string ToString() => string.Join(Manager.SepPipe, this);
+    public override string ToString() => string.Join(ParserUtils.SepPipe, this);
 }
 
 public record EnvironmentVariable(string Key, string Value) {
     public override string ToString() =>  $"{Key}{EnvSeparator}{Value}"; // Compatible with Windows and POSIX
-    public string ToStringPws() =>  $"{Manager.PwsEnvSetter}{Key}{EnvSeparator}{Value.WrapStringBetweenQuotes(doubleQuotes: false)}";
+    public string ToStringPws() =>  $"{ManagerLink.PwsEnvSetter}{Key}{EnvSeparator}{Value.WrapStringBetweenQuotes(doubleQuotes: false)}";
     public string ToStringBash() =>  $"{Key}{EnvSeparator}{Value.ConditionallyQuoteString(os: false, doubleQuotes: false)}";
     public override int GetHashCode() => Key.GetHashCode();
 
@@ -95,7 +95,7 @@ public record EnvironmentVariable(string Key, string Value) {
     }
 
     public static EnvironmentVariable? FromPwsArgument(string pwsArgument) {
-        pwsArgument = pwsArgument.Replace(Manager.PwsEnvSetter, "").Trim();
+        pwsArgument = pwsArgument.Replace(ManagerLink.PwsEnvSetter, "").Trim();
         var env = pwsArgument.Split(EnvSeparator);
         return FromStringArray(env, pwsArgument);
     }

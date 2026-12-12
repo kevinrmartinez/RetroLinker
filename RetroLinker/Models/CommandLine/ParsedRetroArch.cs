@@ -21,7 +21,7 @@ using RetroLinker.Models.DesktopLink;
 
 namespace RetroLinker.Models.CommandLine;
 
-public static partial class Manager
+public static partial class ManagerRetroArch
 {
     private class ParsedRetroArch : IShortcutParameters
     {

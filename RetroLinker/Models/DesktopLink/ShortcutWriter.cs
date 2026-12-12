@@ -16,7 +16,6 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-using RetroLinker.Models.CommandLine;
 using RetroLinker.Models.IO;
 using RetroLinker.Models.Settings;
 using RetroLinker.Models.Linux;
@@ -50,7 +49,7 @@ public class ShortcutWriter : IShortcut
     public ShortcutWriter(ShortcutBuilder builder)
     {
         RaExecutable = builder.RaExecutable;
-        RaArguments = Manager.RetroArchCommandBuilder(builder);
+        RaArguments = CommandLine.ManagerRetroArch.RetroArchCommandBuilder(builder);
         Description = builder.Description;
         IconPath = builder.IconPath;
         FriendlyName = builder.FriendlyName;
@@ -70,7 +69,7 @@ public class ShortcutWriter : IShortcut
     }
 
     public string GetNewOutputPath(string outputDirectory)
-        => FileOps.CombineMultipleInputs(outputDirectory, OutputFileName);
+        => FileOps.CombineInputsIntoPath(outputDirectory, OutputFileName);
 
     public void SetOutputPath(string fullPath) {
         OutputPath = fullPath;

@@ -20,7 +20,7 @@ using CommandLine;
 
 namespace RetroLinker.Models.CommandLine;
 
-public static partial class Manager
+public static partial class ManagerLink
 {
     private partial class WindowsPwsWrapper
     {

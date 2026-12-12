@@ -23,10 +23,8 @@ using static RetroLinker.Models.CommandLine.ParserUtils;
 
 namespace RetroLinker.Models.CommandLine;
 
-public static partial class Manager
+public static partial class ManagerLink
 {
-    // TODO: Separate into static class ManagerLink
-
     public const string PwsEnvSetter = "$env:";
     public const string PwsCommandOpt = "Command";
     private const string PwsStartCommand = "Start-Process";
@@ -38,7 +36,7 @@ public static partial class Manager
     {
         const string powershell = "powershell.exe";
         const string usualDir = "C:\\Windows\\System32\\WindowsPowerShell\\v1.0";
-        var pwsExecutable = FileOps.CombineMultipleInputs(usualDir, powershell);
+        var pwsExecutable = FileOps.CombineInputsIntoPath(usualDir, powershell);
         return (FileOps.PathAlreadyExists(pwsExecutable)) ? pwsExecutable : powershell;
     }
 
@@ -59,12 +57,10 @@ public static partial class Manager
         public string RealTargetArguments { get; }
         public HashSet<EnvironmentVariable> EnvironmentVariables { get; }
 
-        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties
-                           | DynamicallyAccessedMemberTypes.PublicConstructors, typeof(WindowsPws))]
+        [DynamicDependency(Utils.BasicPublicMembers, typeof(WindowsPws))]
         private WindowsPws _pws;
 
-        [DynamicDependency(DynamicallyAccessedMemberTypes.PublicProperties
-                           | DynamicallyAccessedMemberTypes.PublicConstructors, typeof(PwsStartProcess))]
+        [DynamicDependency(Utils.BasicPublicMembers, typeof(PwsStartProcess))]
         private PwsStartProcess _pwsStartProcess;
 
         private const string CommandsSeparator = ";";

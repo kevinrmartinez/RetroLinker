@@ -30,12 +30,11 @@ public static class DragDropHandler
     public static AvaloniaTemplatedControl ActiveControl { get; private set; } = null!;
     public static PathArgument ActiveArgument { get; private set; } = null!;
 
-    private static readonly System.Threading.Mutex _mutex = new();
     private static bool _activeArgumentValid;
+    private static readonly System.Threading.Mutex DragDropMutex = new();
     private static readonly Dictionary<AvaloniaTemplatedControl, Func<Task>> ControlHandlersMap = new();
 
-    private static readonly BrushTransition BorderBrushTransition = new()
-    {
+    private static readonly BrushTransition BorderBrushTransition = new() {
         Property = AvaloniaTemplatedControl.BorderBrushProperty,
         Duration = TimeSpan.FromMilliseconds(250)
     };
@@ -94,7 +93,7 @@ public static class DragDropHandler
             if (filesEnum is not null) input = filesEnum.Path.LocalPath;
             else if (!string.IsNullOrWhiteSpace(text)) input = text;
 
-            _mutex.WaitOne();
+            DragDropMutex.WaitOne();
             _activeArgumentValid = false;
             if (string.IsNullOrWhiteSpace(input)) {
                 await Dispatcher.UIThread.InvokeAsync(ControlBox_DropResult_UIThread, DispatcherPriority.Input);
@@ -105,7 +104,7 @@ public static class DragDropHandler
             ActiveArgument = new PathArgument(input);
 
             await Dispatcher.UIThread.InvokeAsync(ControlBox_DropParseAsync, DispatcherPriority.Input);
-            _mutex.ReleaseMutex();
+            DragDropMutex.ReleaseMutex();
         }
         catch (Exception ex) { await App.Instance.PopUpGenericError(ex); }
     }

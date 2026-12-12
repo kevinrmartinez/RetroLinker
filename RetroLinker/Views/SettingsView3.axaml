@@ -67,7 +67,7 @@
         <Border Classes="section-box setting-group">
             <StackPanel>
                 <Label Content="{x:Static tl:resSettingsWindow.lblCat_MakeLinkCopy}"/>
-                <Rectangle HorizontalAlignment="Stretch" Stroke="Gray" StrokeThickness="0.5"/>
+                <st:LightDivider/>
                 <CheckBox x:Name="chkMakeLinkCopy"
                           Content="{x:Static tl:resSettingsWindow.chkMakeLinkCopy}"
                           IsChecked="{Binding ParentWindow.NewSettings.MakeLinkCopy}"/>
@@ -94,7 +94,7 @@
         <Border Classes="section-box setting-group" IsVisible="{Binding DesktopOs}">
             <StackPanel x:Name="panelIcoOutputControls" IsEnabled="{Binding $parent.IsVisible}">
                 <Label Content="{x:Static tl:resSettingsWindow.lblCat_IcoOutput}"/> 
-                <Rectangle HorizontalAlignment="Stretch" Stroke="Gray" StrokeThickness="0.5"/>
+                <st:LightDivider/>
                 <Rectangle Height="4"/>
                 <TextBlock FontSize="10" TextWrapping="Wrap" Margin="3,0"
                            Text="{x:Static tl:resSettingsWindow.blcIcoOutout}"/>
@@ -135,7 +135,7 @@
             <!--  -->
             <StackPanel x:Name="panelTileIcon" IsEnabled="{Binding $parent.IsVisible}">
                 <Label Content="{x:Static tl:resSettingsWindow.lblCat_TileIcon}"/>
-                <Rectangle HorizontalAlignment="Stretch" Stroke="Gray" StrokeThickness="0.5"/>
+                <st:LightDivider/>
                 
                 <TextBlock TextWrapping="Wrap" Margin="3,0" Text="{x:Static tl:resSettingsWindow.blcTileIco1}">
                     <Rectangle Width="2"/>

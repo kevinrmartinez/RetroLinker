@@ -122,7 +122,7 @@ public partial class RenameEntryView : UserControl
     public void ApplyRename()
     {
         var newDir = FileOps.ForceGetDirFromPath(_helper.GivenPath);
-        _helper.NewPath = FileOps.CombineMultipleInputs(newDir, ReadyFileName);
+        _helper.NewPath = FileOps.CombineInputsIntoPath(newDir, ReadyFileName);
         _helper.NewFriendlyName = TxtFriendlyName;
         _helper.ValidOutput = true;
         _popUpWindow.Close(_helper);

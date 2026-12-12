@@ -304,6 +304,7 @@ public partial class MainView : UserControl
 
     private void ApplyDragDropEvents() {
         AvaloniaTemplatedControl[] templatedControls = [comboIcon, txtRADir, txtROMDir, comboConfig, txtLINKDir];
+        // TODO: Try to pass the inner border of the TextBoxes, instead of the TextBoxes themselves
         foreach (var control in templatedControls)
             DragDropHandler.AddEventsToControl(control, ControlBox_HandleInput);
     }
@@ -345,7 +346,7 @@ public partial class MainView : UserControl
         var args = App.Args;
         if (args is null || args.Length == 0) return;
         var arg = args[0];
-        var argType = Manager.ResolveRetroLinkerArg(arg);
+        var argType = ManagerRetroArch.ResolveRetroLinkerArg(arg);
         Logger.Trace($"Argument identified as {argType}: {arg}");
         switch (argType)
         {
@@ -509,7 +510,7 @@ public partial class MainView : UserControl
     #region Execution
 
     void ResetAfterExecute() {
-        if (BuildingLink.RaRom == Manager.Contentless) ContentlessRom = true;
+        if (BuildingLink.RaRom == ManagerRetroArch.Contentless) ContentlessRom = true;
         BuildingLink.TileIcoImagePath = null;
         LockControls(false);
     }
@@ -625,7 +626,7 @@ public partial class MainView : UserControl
             LockControls(true);
 
             // Validating contentless or not
-            BuildingLink.RaRom = (ContentlessRom) ? Manager.Contentless : BuildingLink.RaRom;
+            BuildingLink.RaRom = (ContentlessRom) ? ManagerRetroArch.Contentless : BuildingLink.RaRom;
 
             // Icons handling
             await SetFinalIconPath(BuildingLink);
@@ -901,7 +902,7 @@ public partial class MainView : UserControl
 #if DEBUG
             else
             {
-                Logger.Debug("Running on debug...");
+                Logger.Debug("Running with DEBUG compiler flag");
             }
 #endif
         }
@@ -930,7 +931,7 @@ public partial class MainView : UserControl
                 var properFileName = (validInput is null)
                     ? Models.Linux.DesktopEntryOps.NamePlaceHolder
                     : textBox.Text + FileOps.GetOutputExt(DesktopOs);
-                var fullPath = FileOps.CombineMultipleInputs(Settings.DEFLinkOutput, properFileName);
+                var fullPath = FileOps.CombineInputsIntoPath(Settings.DEFLinkOutput, properFileName);
                 helper = await ResolveRenamePopUp(fullPath, validInput ?? string.Empty, BuildingLink.RaCore);
             }
             if (!helper.ValidOutput) return;
@@ -997,7 +998,7 @@ public partial class MainView : UserControl
             }
             else if (sender.Equals(txtLINKDir))
             {
-                if (Manager.ResolveRetroLinkerArg(droppedPath.FullPath) == ArgFileType.Link) {
+                if (ManagerRetroArch.ResolveRetroLinkerArg(droppedPath.FullPath) == ArgFileType.Link) {
                     var compare = BuildingLink;
                     await LoadBuildingLinkFromFile(droppedPath.FullPath);
                     result = compare != BuildingLink;

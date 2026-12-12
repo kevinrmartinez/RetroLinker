@@ -75,9 +75,9 @@ public static class FileOps
     public static string[] LinLinkPathCandidates { get; } =
     [
         UserDesktop,
-        CombineMultipleInputs(UserProfile, ".local", "share", "applications"),
-        CombineMultipleInputs("/", "usr", "local", "share", "applications"),
-        CombineMultipleInputs("/", "usr", "share", "applications")
+        CombineInputsIntoPath(UserProfile, ".local", "share", "applications"),
+        CombineInputsIntoPath("/", "usr", "local", "share", "applications"),
+        CombineInputsIntoPath("/", "usr", "share", "applications")
     ];  // Source: https://askubuntu.com/questions/117341/how-can-i-find-desktop-files
 
     public static Dictionary<bool, string> TileIconOutDirs { get; } = new() {
@@ -227,7 +227,7 @@ public static class FileOps
     [return: NotNullIfNotNull("pathToFile")]
     public static string? ChangeFileExtension(string? pathToFile, string? newExtension) => Path.ChangeExtension(pathToFile, newExtension);
 
-    public static string CombineMultipleInputs(params string[] paths) => Path.Combine(paths);
+    public static string CombineInputsIntoPath(params string[] paths) => Path.Combine(paths);
 
     public static bool PathAlreadyExists(string path) => Path.Exists(path);
 
@@ -309,7 +309,7 @@ public static class FileOps
     }
 
     public static string GenerateTempFileFullName(string? extension = null)
-        => CombineMultipleInputs(UserTemp, GenerateTempFileName(extension));
+        => CombineInputsIntoPath(UserTemp, GenerateTempFileName(extension));
 
     public static string GetOutputExt(bool os) => (os) ? WinLinkExt : LinLinkExt;
 
@@ -331,7 +331,7 @@ public static class FileOps
         if (string.IsNullOrWhiteSpace(fileName)) fileName = GenerateTempFileName();
         fileStream.Position = 0;
         CheckUsrSetDir(UserTemp);
-        var destFile = CombineMultipleInputs(UserTemp, fileName);
+        var destFile = CombineInputsIntoPath(UserTemp, fileName);
         await using var writer = new FileStream(destFile, FileMode.Create);
         await fileStream.CopyToAsync(writer);
         await writer.FlushAsync();
@@ -371,7 +371,7 @@ public static class FileOps
     {
         if (string.IsNullOrEmpty(ogPath)) return string.Empty;  // If we analyze this in a vacuum, this should throw
         var name = GetFileNameFromPath(ogPath);
-        var newPath = CombineMultipleInputs(_loadedSettings.IcoSavPath, name);
+        var newPath = CombineInputsIntoPath(_loadedSettings.IcoSavPath, name);
         CheckUsrSetDir(_loadedSettings.IcoSavPath);
         return GetAbsolutePath(newPath);
     }
@@ -379,7 +379,7 @@ public static class FileOps
     public static string RenameIconToCustomSett(string ogPath, string destPath) {
         destPath = ForceGetDirFromPath(destPath);
         var ogName = GetFileNameFromPath(ogPath);
-        var newPath = CombineMultipleInputs(destPath, ogName);
+        var newPath = CombineInputsIntoPath(destPath, ogName);
         return GetAbsolutePath(newPath);
     }
 
@@ -414,7 +414,7 @@ public static class FileOps
     {
         if (IsExtWinPE(selectedIconItem.FileExt) && !_loadedSettings.ExtractIco) return selectedIconItem.FilePath;
 
-        var romIcoSave = (string.IsNullOrEmpty(raRom) || raRom == CommandLine.Manager.Contentless)
+        var romIcoSave = (string.IsNullOrEmpty(raRom) || raRom == CommandLine.ManagerRetroArch.Contentless)
             ? linkParameters.RaExecutable
             : raRom;
 
@@ -422,7 +422,7 @@ public static class FileOps
         if (_loadedSettings.IcoLinkName) {
             var dir = ForceGetDirFromPath(linkParameters.IconPath);
             var newName = ChangeFileExtension(linkParameters.OutputFileName, WinIcoExt);
-            newPath = CombineMultipleInputs(dir, newName);
+            newPath = CombineInputsIntoPath(dir, newName);
         }
         newPath = _loadedSettings.IcoSavPath switch {
             SettingsOps.IcoSavROM => RenameIconToCustomSett(newPath, romIcoSave),
