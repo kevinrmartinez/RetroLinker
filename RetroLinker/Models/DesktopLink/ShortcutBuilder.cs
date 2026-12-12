@@ -17,6 +17,7 @@
 */
 
 using RetroLinker.Models.IO;
+using RetroLinker.Models.Linux;
 
 namespace RetroLinker.Models.DesktopLink;
 
@@ -44,6 +45,7 @@ public class ShortcutBuilder : NotifyPropertyBase, IShortcut, IShortcutBuilder
     public string? TileIcoImagePath { get; set => SetAndNotify(value, ref field); }
 
     public bool? CustomEntryName { get; set => SetAndNotify(value, ref field); }
+    public bool CustomEntryNameOverride { get; set => SetAndNotify(value, ref field); }
     public string FriendlyName { get; private set => SetAndNotify(value, ref field); }
     public string OutputFileName { get; private set => SetAndNotify(value, ref field); }
     public string OutputPath { get; private set => SetAndNotify(value, ref field); }
@@ -52,6 +54,7 @@ public class ShortcutBuilder : NotifyPropertyBase, IShortcut, IShortcutBuilder
 
     private ObservableAppendedConfigList? ObservableRaAppendedConfig { get; set => SetAndNotify(value, ref field); }
     private ObservableCollection<EnvironmentVariable> ObservableEnvironmentVariables { get; set => SetAndNotify(value, ref field); }
+    private enum RenameBehavior { None, FriendlyEqFilename, InternalPattern }
 
     // These two are required by the contract, but not used here
     public string RaArguments { get; }
@@ -156,12 +159,15 @@ public class ShortcutBuilder : NotifyPropertyBase, IShortcut, IShortcutBuilder
     }
 
     /* == Class Methods == */
-    private bool LinuxRename()
+    private RenameBehavior LinuxRenameBehavior()
     {
         var settings = Settings.SettingsOps.GetCachedSettings();
-        var cond1 = CustomEntryName.HasValue && !CustomEntryName.Value;
-        var cond2 = settings.LinuxAskRename || settings.LinuxAlwaysRename;
-        return cond1 && cond2;
+        var cond1 = !CustomEntryName.GetValueOrDefault();
+        var cond2 = !CustomEntryNameOverride && (settings is { LinuxAskRename: false, LinuxAlwaysRename: false });
+
+        if (cond1) return RenameBehavior.InternalPattern;
+        else if (cond2) return RenameBehavior.FriendlyEqFilename;
+        else return RenameBehavior.None;
     }
 
     public void SetOutputPath(string fullPath) {
@@ -178,7 +184,7 @@ public class ShortcutBuilder : NotifyPropertyBase, IShortcut, IShortcutBuilder
     public void UpdateOutputPathFromFriendlyName(string friendlyName, string? outputDir = null)
     {
         FriendlyName = friendlyName;
-        if (string.IsNullOrWhiteSpace(FriendlyName)) {
+        if (string.IsNullOrWhiteSpace(FriendlyName) && !CustomEntryName.GetValueOrDefault()) {
             OutputFileName = string.Empty;
             OutputPath = string.Empty;
         }
@@ -188,11 +194,19 @@ public class ShortcutBuilder : NotifyPropertyBase, IShortcut, IShortcutBuilder
             if (App.PlatformOs) DefaultRename(wrkDir);
             else
             {
-                if (LinuxRename()) {
-                    OutputFileName = Linux.DesktopEntryOps.StdDesktopEntry(FriendlyName, RaCore) + FileOps.LinLinkExt;
-                    OutputPath = FileOps.CombineInputsIntoPath(wrkDir, OutputFileName);
+                switch (LinuxRenameBehavior())
+                {
+                    case RenameBehavior.FriendlyEqFilename:
+                        DefaultRename(wrkDir);
+                        break;
+                    case RenameBehavior.InternalPattern:
+                        OutputFileName = DesktopEntryOps.StdDesktopEntry(FriendlyName, RaCore) + FileOps.LinLinkExt;
+                        OutputPath = FileOps.CombineInputsIntoPath(wrkDir, OutputFileName);
+                        break;
+                    case RenameBehavior.None:
+                    default:
+                        break;
                 }
-                else DefaultRename(wrkDir);
             }
         }
 

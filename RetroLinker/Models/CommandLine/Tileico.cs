@@ -104,7 +104,7 @@ public static partial class ManagerTileico
                 switch (operation)
                 {
                     case TileIcoOperation.CreateSimple:
-                        throw new NotImplementedException();
+                        throw new NotSupportedException();
                     case TileIcoOperation.CreateCustom:
                         Tier2Verb = new CreateCustom(linkParameters);
                         break;
@@ -195,7 +195,7 @@ public static partial class ManagerTileico
                 {
                     case TileIcoOperation.DeleteSimple:
                     case TileIcoOperation.DeleteCustom:
-                        throw new NotImplementedException();
+                        throw new NotSupportedException();
                     default:
                         throw new InvalidOperationException();
                 }

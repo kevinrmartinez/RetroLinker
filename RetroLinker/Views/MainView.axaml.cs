@@ -467,7 +467,7 @@ public partial class MainView : UserControl
         panelLINKRename.IsVisible = !askOutput || tileIconEnabled;
         btnLINKRename.IsVisible = !DesktopOs;
         panelTileIcon.IsVisible = tileIconEnabled;
-        btnLINKRename.IsEnabled = Settings.LinuxAskRename;
+        // btnLINKRename.IsEnabled = Settings.LinuxAskRename;
         // FixedOutputDir = (!tileIconEnabled) ? Settings.DEFLinkOutput : FileOps.TileIconOutDirs[BuildingLink.TileIcoAllUsers];
         // UpdateAndNotifyFixedOutputDir();
     }
@@ -920,10 +920,10 @@ public partial class MainView : UserControl
     {
         try
         {
-            // Disabled if Settings.LinuxAskRename == true
             LockControls(true);
+            BuildingLink.CustomEntryNameOverride = false;
             RenamePopUpHelper helper;
-            if (BuildingLink.CustomEntryName ?? false)
+            if (BuildingLink.CustomEntryName.GetValueOrDefault())
                 helper = await ResolveRenamePopUp(OutputFullPath, OutputFriendlyName, BuildingLink.RaCore);
             else
             {
@@ -937,6 +937,7 @@ public partial class MainView : UserControl
             if (!helper.ValidOutput) return;
 
             // if (helper.NewFriendlyName.Equals(Models.Linux.DesktopEntryOps.NamePlaceHolder)) helper.NewFriendlyName = string.Empty;
+            if (!Settings.LinuxAskRename) BuildingLink.CustomEntryNameOverride = true;
             BuildingLink.SetOutputPathAndFriendlyName(helper.NewPath, helper.NewFriendlyName);
             BuildingLink.CustomEntryName = helper.CustomEntry;
             UpdateAndNotifyFixedOutputDir();
