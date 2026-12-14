@@ -278,5 +278,17 @@ namespace RetroLinker.Translations {
                 return ResourceManager.GetString("btnRename_No", resourceCulture);
             }
         }
+        
+        public static string tipRdoAutoPacth {
+            get {
+                return ResourceManager.GetString("tipRdoAutoPacth", resourceCulture);
+            }
+        }
+        
+        public static string lblStoredAppendConfig {
+            get {
+                return ResourceManager.GetString("lblStoredAppendConfig", resourceCulture);
+            }
+        }
     }
 }

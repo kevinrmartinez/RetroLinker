@@ -73,7 +73,7 @@ public partial class PatchesView : UserControl
     #endregion
 
     // == Props ==
-    public static string ChkNoPatchTip => resMainExtras.chkNoPatch_Tip1 + "\n" + resMainExtras.chkNoPatch_Tip2;
+    public static string RdoAutoTip => resMainExtras.tipRdoAutoPacth;
 
     public PatchesView()
     {
@@ -81,6 +81,7 @@ public partial class PatchesView : UserControl
         InitializeComponent();
 
         _parentWindow = new MainWindow(true);
+        // TODO: Move to Dummy
         CoreContent = "\"path/to/rom.bin\"";
     }
 
@@ -102,12 +103,15 @@ public partial class PatchesView : UserControl
     private readonly MainWindow _parentWindow;
 
     // == FIELDS ==
+    public static readonly string RdoUpsContent = Models.CommandLine.ManagerRetroArch.Ups_Long.ToUpperInvariant();
+    public static readonly string RdoBpsContent = Models.CommandLine.ManagerRetroArch.Bps_Long.ToUpperInvariant();
+    public static readonly string RdoIpsContent = Models.CommandLine.ManagerRetroArch.Ips_Long.ToUpperInvariant();
 
     // == FUNCTIONS ==
     private RomPatchType GetPatchTypeByExtension(string filePath)
     {
         if (string.IsNullOrEmpty(filePath)) return RomPatchType.None;
-        var fileExtension = FileOps.GetFileExtFromPath(filePath).Trim('.').ToLower();
+        var fileExtension = FileOps.GetFileExtFromPath(filePath).Trim('.').ToLowerInvariant();
         Enum.TryParse(typeof(RomPatchType), fileExtension, ignoreCase: true, out var result);
         return (RomPatchType?)result ?? RomPatchType.None;
     }

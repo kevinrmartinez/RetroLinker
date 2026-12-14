@@ -74,4 +74,10 @@
     <data name="genOverwrite" xml:space="preserve">
         <value>Sobre-escribir</value>
     </data>
+    <data name="genNone_F" xml:space="preserve">
+        <value>Ninguna</value>
+    </data>
+    <data name="genNone_M" xml:space="preserve">
+        <value>Ninguno</value>
+    </data>
 </root>

@@ -15,7 +15,7 @@
         <value>Ejecutable de RetroArch</value>
     </data>
     <data name="lblROMDir" xml:space="preserve">
-        <value>Directorio de la ROM</value>
+        <value>Ruta de la ROM</value>
     </data>
     <data name="chkContentless" xml:space="preserve">
         <value>Sin Contenido</value>

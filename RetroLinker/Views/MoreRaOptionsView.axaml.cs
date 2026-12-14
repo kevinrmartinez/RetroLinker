@@ -147,6 +147,7 @@ public partial class MoreRaOptionsView : UserControl
         NewEnvVar_Value = null;
     }
 
+    // TODO: Create Custom control with a proper Property (0.10)
     private void LstEnvVars_ButtonOnLoaded(object? sender, RoutedEventArgs e)
     {
         if (sender is not ItemsControl itemsControl) return;
@@ -161,6 +162,7 @@ public partial class MoreRaOptionsView : UserControl
         }
     }
 
+    // TODO: Create Custom control with a proper event handler (0.10)
     private void LstEnvVars_ButtonOnClick(object? sender, RoutedEventArgs e)
     {
         if (e.Source is Button { DataContext: EnvironmentVariable envVar, CommandParameter: UserListActions action } button) {

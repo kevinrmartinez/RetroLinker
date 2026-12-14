@@ -171,12 +171,6 @@ namespace RetroLinker.Translations {
             }
         }
         
-        public static string comboDefItem {
-            get {
-                return ResourceManager.GetString("comboDefItem", resourceCulture);
-            }
-        }
-        
         public static string popMissReq_Mess {
             get {
                 return ResourceManager.GetString("popMissReq_Mess", resourceCulture);

@@ -2,6 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:cl="clr-namespace:RetroLinker.Models.CommandLine"
              xmlns:se="clr-namespace:RetroLinker.Models.Settings"
              xmlns:st="clr-namespace:RetroLinker.Styles"
              xmlns:tl="clr-namespace:RetroLinker.Translations"
@@ -24,22 +25,26 @@
                     <st:CheckBoxWithLock Text="{x:Static tl:resMainView.chkFull}"
                                          IsChecked="{Binding LinkBuilder.RaFullscreen, Mode=TwoWay}"
                                          LockedValueIn="{Binding UserChoices.StoredRaFullscreen, Mode=OneTime}"
-                                         LockedValueOut="{Binding UserChoices.StoredRaFullscreen, Mode=OneWayToSource}"/>
+                                         LockedValueOut="{Binding UserChoices.StoredRaFullscreen, Mode=OneWayToSource}"
+                                         ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaFullscreen_Tip}"/>
                     <st:CheckBoxWithLock Text="{x:Static tl:resMainView.chkVerb}"
                                          IsChecked="{Binding LinkBuilder.RaVerbose, Mode=TwoWay}"
                                          LockedValueIn="{Binding UserChoices.StoredVerbose, Mode=OneTime}"
-                                         LockedValueOut="{Binding UserChoices.StoredVerbose, Mode=OneWayToSource}"/>
+                                         LockedValueOut="{Binding UserChoices.StoredVerbose, Mode=OneWayToSource}"
+                                         ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaVerbose_Tip}"/>
                 </StackPanel>
                 
                 <StackPanel Grid.Column="1" Orientation="Vertical" Margin="1,0">
                     <st:CheckBoxWithLock Text="{x:Static tl:resMainView.chkAccessi}"
                                          IsChecked="{Binding LinkBuilder.RaAccessibility, Mode=TwoWay}"
                                          LockedValueIn="{Binding UserChoices.StoredRaAccessibility, Mode=OneTime}"
-                                         LockedValueOut="{Binding UserChoices.StoredRaAccessibility, Mode=OneWayToSource}"/>
+                                         LockedValueOut="{Binding UserChoices.StoredRaAccessibility, Mode=OneWayToSource}"
+                                         ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaAccessibility_Tip}"/>
                     <st:CheckBoxWithLock Text="{x:Static tl:resMainView.chkMenuOnError}"
                                          IsChecked="{Binding LinkBuilder.RaMenuOnError, Mode=TwoWay}"
                                          LockedValueIn="{Binding UserChoices.StoredRaMenuOnError, Mode=OneTime}"
-                                         LockedValueOut="{Binding UserChoices.StoredRaMenuOnError, Mode=OneWayToSource}"/>
+                                         LockedValueOut="{Binding UserChoices.StoredRaMenuOnError, Mode=OneWayToSource}"
+                                         ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaLoadMenuError_Tip}"/>
                 </StackPanel>
             </Grid>
             
@@ -51,22 +56,30 @@
                 <st:TextBoxWithLock x:Name="txtLogFile" Label="{x:Static tl:resMainExtras.lblLogFile}" 
                                     Text="{Binding LinkBuilder.RaLogFile, Mode=TwoWay}"
                                     LockedValueIn="{Binding UserChoices.StoredRaLogFile, Mode=OneTime}"
-                                    LockedValueOut="{Binding UserChoices.StoredRaLogFile, Mode=OneWayToSource}"/>
+                                    LockedValueOut="{Binding UserChoices.StoredRaLogFile, Mode=OneWayToSource}"
+                                    ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaLogFile_Tip}"/>
             </DockPanel>
             
             <Rectangle Height="20"/>
-            <Label Content="{x:Static tl:resMainExtras.lblCat_EnvVar}" FontWeight="Bold"/>
+            <Label Content="{x:Static tl:resMainExtras.lblCat_EnvVar}" FontWeight="Bold"
+                   ToolTip.Tip="{x:Static tl:resMainExtras.tipCat_EnvVar}"/>
             <Border Classes="section-box">
                 <StackPanel Orientation="Vertical" Spacing="2" Margin="2">
                     <ItemsControl x:Name="lstEnvVars" ItemsSource="{Binding LinkBuilder.EnvironmentVariables}"
                                   Tag="{Binding HalfWidth, RelativeSource={RelativeSource AncestorType=vw:PopUpWindow}}"
                                   Loaded="LstEnvVars_ButtonOnLoaded" Button.Click="LstEnvVars_ButtonOnClick"/>
+                    <Border Background="{DynamicResource SystemControlBackgroundBaseLowBrush}"
+                            IsVisible="{Binding !LinkBuilder.EnvironmentVariables.Count}"
+                            CornerRadius="4" Padding="8">
+                        <TextBlock HorizontalAlignment="Center" Text="{x:Static tl:resGeneric.genNone_F}"/>
+                    </Border>
                     
                     <Rectangle StrokeThickness="1" Stroke="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
                     
                     <DockPanel HorizontalSpacing="2">
                         <Button DockPanel.Dock="Right" Classes="textbox_inline browseFolder" CommandParameter="{x:Static vw:TextBoxActions.Browse}"
                                 Click="BtnEnvVars_OnClick"/>
+                        <!-- TODO: ToolTip for RA EnvVars -->
                         <ComboBox PlaceholderText="{x:Static tl:resMainExtras.plhEnvVar_Key}" IsEditable="True" 
                                   MinWidth="{StaticResource VariableMinWidth}"
                                   MaxWidth="{Binding HalfWidth, RelativeSource={RelativeSource AncestorType=vw:PopUpWindow}}"

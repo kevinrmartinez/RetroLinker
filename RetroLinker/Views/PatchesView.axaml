@@ -3,6 +3,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:rl="clr-namespace:RetroLinker"
+             xmlns:cl="clr-namespace:RetroLinker.Models.CommandLine"
              xmlns:st="clr-namespace:RetroLinker.Styles"
              xmlns:tl="clr-namespace:RetroLinker.Translations"
              xmlns:vw="clr-namespace:RetroLinker.Views"
@@ -31,35 +32,46 @@
             <!-- ROW1 - Patch Controls -->
             <StackPanel Grid.Row="1" Orientation="Vertical" Margin="10,0">
                 <Label Content="{x:Static tl:resMainExtras.lblPatchContent}"/>
-                <TextBox x:Name="txtCoreContent" IsEnabled="False" Margin="3,0" Text="{Binding CoreContent}"/>
+                <TextBox x:Name="txtCoreContent" IsReadOnly="True" Margin="3,0" Text="{Binding CoreContent}"/>
                 
                 <st:DashDivider Margin="0,6"/>
                 
                 <Label Content="{x:Static tl:resMainExtras.lblPatchType}"/>
                 <StackPanel Orientation="Horizontal" Spacing="12">
-                    <RadioButton Name="rdoExNoPatch" GroupName="{StaticResource GroupPatchType}"
+                    <RadioButton x:Name="rdoExNoPatch" GroupName="{StaticResource GroupPatchType}"
                                  Content="{x:Static tl:resMainExtras.chkNoPatch}"
-                                 ToolTip.Tip="{x:Static vw:PatchesView.ChkNoPatchTip}"
+                                 ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaNoPatch_Tip}"
                                  IsChecked="{Binding SelectedPatchType, Converter={StaticResource EnumToBoolConverter},
                                  ConverterParameter={x:Static rl:RomPatchType.No_Patch}}"/>
-                    <RadioButton Name="rdoNoPatch" GroupName="{StaticResource GroupPatchType}"
+                    <RadioButton x:Name="rdoNoPatch" GroupName="{StaticResource GroupPatchType}"
                                  Content="{x:Static tl:resMainExtras.rdoNoPatch}"
+                                 ToolTip.Tip="{x:Static tl:resGeneric.genNone_M}"
                                  IsChecked="{Binding SelectedPatchType, Converter={StaticResource EnumToBoolConverter},
                                  ConverterParameter={x:Static rl:RomPatchType.None}}"/>
-                    <RadioButton Name="rdoAutoPatch" GroupName="{StaticResource GroupPatchType}"
+                    <RadioButton x:Name="rdoAutoPatch" GroupName="{StaticResource GroupPatchType}"
                                  Content="{x:Static tl:resGeneric.btnAuto}"
+                                 ToolTip.Tip="{x:Static vw:PatchesView.RdoAutoTip}"
                                  IsChecked="{Binding SelectedPatchType, Converter={StaticResource EnumToBoolConverter},
                                  ConverterParameter={x:Static rl:RomPatchType.Any}}"/>
-                    <RadioButton Name="rdoUPSPatch" GroupName="{StaticResource GroupPatchType}" Content="UPS"
+                    
+                    <RadioButton x:Name="rdoUPSPatch" GroupName="{StaticResource GroupPatchType}" 
+                                 Content="{x:Static vw:PatchesView.RdoUpsContent}"
+                                 ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaUpsPatch_Tip}"
                                  IsChecked="{Binding SelectedPatchType, Converter={StaticResource EnumToBoolConverter},
                                  ConverterParameter={x:Static rl:RomPatchType.UPS}}"/>
-                    <RadioButton Name="rdoBPSPatch" GroupName="{StaticResource GroupPatchType}" Content="BPS"
+                    <RadioButton x:Name="rdoBPSPatch" GroupName="{StaticResource GroupPatchType}" 
+                                 Content="{x:Static vw:PatchesView.RdoBpsContent}"
+                                 ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaBpsPatch_Tip}"
                                  IsChecked="{Binding SelectedPatchType, Converter={StaticResource EnumToBoolConverter},
                                  ConverterParameter={x:Static rl:RomPatchType.BPS}}"/>
-                    <RadioButton Name="rdoIPSPatch" GroupName="{StaticResource GroupPatchType}" Content="IPS"
+                    <RadioButton x:Name="rdoIPSPatch" GroupName="{StaticResource GroupPatchType}" 
+                                 Content="{x:Static vw:PatchesView.RdoIpsContent}"
+                                 ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaIpsPatch_Tip}"
                                  IsChecked="{Binding SelectedPatchType, Converter={StaticResource EnumToBoolConverter},
                                  ConverterParameter={x:Static rl:RomPatchType.IPS}}"/>
-                    <RadioButton Name="rdoXDPatch" GroupName="{StaticResource GroupPatchType}" Content="xdelta"
+                    <RadioButton x:Name="rdoXDPatch" GroupName="{StaticResource GroupPatchType}" 
+                                 Content="{x:Static cl:ManagerRetroArch.Xd_Long}"
+                                 ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaXdPatch_Tip}"
                                  IsChecked="{Binding SelectedPatchType, Converter={StaticResource EnumToBoolConverter},
                                  ConverterParameter={x:Static rl:RomPatchType.XDelta}}"/>
                 </StackPanel>
@@ -73,9 +85,9 @@
                                      ConverterParameter="{x:Static rl:RomPatchType.No_Patch}"/>
                         </MultiBinding>
                     </Grid.IsEnabled>
-                    <TextBox Name="txtPatchPath" Grid.Column="0" HorizontalAlignment="Stretch" IsReadOnly="True" 
+                    <TextBox x:Name="txtPatchPath" Grid.Column="0" HorizontalAlignment="Stretch" IsReadOnly="True" 
                              Text="{Binding TxtPatchPath}" PlaceholderText="super tilt bro.ups"/>
-                    <Button Name="btnPatchPath" Grid.Column="1" Classes="textbox_inline browseFile"
+                    <Button x:Name="btnPatchPath" Grid.Column="1" Classes="textbox_inline browseFile"
                             Command="{Binding BrowsePatch_Async}"/>
                 </Grid>
             </StackPanel>
@@ -85,16 +97,16 @@
             
             <!-- ROW3 - Return Controls -->
             <Grid Grid.Row="3" HorizontalAlignment="Stretch" ColumnDefinitions="*, *" Margin="3,5">
-                <st:ViewControlButton Name="btnSavePatch" Grid.Column="0" ButtonFunction="Save" Classes="ExtraControl"
+                <st:ViewControlButton x:Name="btnSavePatch" Grid.Column="0" ButtonFunction="Save" Classes="ExtraControl"
                                       Command="{Binding SavePatch}"/>
-                <st:ViewControlButton Name="btnDiscPatch" Grid.Column="1" ButtonFunction="Discard" Classes="ExtraControl"
+                <st:ViewControlButton x:Name="btnDiscPatch" Grid.Column="1" ButtonFunction="Discard" Classes="ExtraControl"
                                       Command="{Binding DiscPatch}"/>
             </Grid>
             
         </Grid>
     
         <!--Bottom-->
-        <!-- <Grid Name="gridBOTTOM" Grid.Row="2" Height="40" ColumnDefinitions="Auto, *, Auto" Background="Gray"> -->
+        <!-- <Grid x:Name="gridBOTTOM" Grid.Row="2" Height="40" ColumnDefinitions="Auto, *, Auto" Background="Gray"> -->
         <!--      -->
         <!-- </Grid> -->
     </Grid>

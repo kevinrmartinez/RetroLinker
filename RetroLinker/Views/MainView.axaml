@@ -4,6 +4,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
 			 xmlns:i="https://github.com/projektanker/icons.avalonia"
              xmlns:rl="clr-namespace:RetroLinker"
+             xmlns:cl="clr-namespace:RetroLinker.Models.CommandLine"
              xmlns:st="clr-namespace:RetroLinker.Styles"
 			 xmlns:tl="clr-namespace:RetroLinker.Translations"
              xmlns:vw="clr-namespace:RetroLinker.Views"
@@ -70,8 +71,8 @@
 						         PlaceholderText="{x:Static vw:MainView.RomPlaceholder}"/>
 						<StackPanel Grid.Column="1" Orientation="Horizontal">
 							<Button Name="btnROMDir" Click="btnROMDir_OnClick" Classes="textbox_inline browseFile"/>
-							<Button Name="btnPatches" Click="BtnPatches_OnClick" i:Attached.Icon="fa7-screwdriver-wrench" 
-							        FontSize="18" ToolTip.Tip="{x:Static tl:resMainView.tipPatches}"/>
+							<Button Name="btnPatches" Click="BtnPatches_OnClick" Classes="textbox_inline" i:Attached.Icon="fa7-screwdriver-wrench" 
+							        ToolTip.Tip="{x:Static tl:resMainView.tipPatches}"/>
 						</StackPanel>
 					</Grid>
 					<st:MainViewExtensionNotice Name="noticePatchPresent" Title="{x:Static tl:resMainView.noticePatch}" 
@@ -85,6 +86,7 @@
 					<StackPanel Name="panelCORE" Grid.Column="0" Margin="0,5">
 						<Label Content="{x:Static tl:resMainView.lblCore}" Classes="ReqField"/>
 						<Grid ColumnDefinitions="*, Auto">
+							<!-- TODO: Custom tip for core -->
 							<AutoCompleteBox Name="comboCore" Grid.Column="0" Text="{Binding UserRaCore}"
 							                 PlaceholderText="fceumm"/>
 							<Button Name="btnSubSys" Grid.Column="1" Click="btnSubSys_OnClick" ToolTip.Tip="{x:Static tl:resMainView.tipSubSys}"
@@ -100,9 +102,9 @@
 					
 					<!-- Config -->
 					<StackPanel Name="panelCONFIG" Grid.Column="2" Margin="0,5">
-						<Label Content="{x:Static tl:resMainView.lblConfig}"/>
+						<Label Content="{x:Static tl:resMainView.lblConfig}" ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaConfig_Tip}"/>
 						<Grid ColumnDefinitions="*, Auto">
-							<ComboBox Name="comboConfig" Grid.Column="0" HorizontalAlignment="Stretch" IsTextSearchEnabled="False"
+							<ComboBox Name="comboConfig" Grid.Column="0" HorizontalAlignment="Stretch" IsTextSearchEnabled="True"
 							          ItemsSource="{Binding ConfigItems}" SelectedItem="{Binding ConfigSelectedItem}"
 							          ToolTip.Tip="{Binding ConfigSelectedItem.FilePath}"/>
 							<StackPanel Grid.Column="1" Orientation="Horizontal">
@@ -125,10 +127,14 @@
 						<Button Name="btnMoreParams" DockPanel.Dock="Right" Content="{x:Static tl:resMainView.btnMoreParams}" 
 						        Click="BtnMoreParams_OnClick"/>
 						<CheckBox Name="chkFull" VerticalAlignment="Center" Content="{x:Static tl:resMainView.chkFull}"
-						          IsChecked="{Binding BuildingLink.RaFullscreen}"/>
+						          IsChecked="{Binding BuildingLink.RaFullscreen}"
+						          ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaFullscreen_Tip}"/>
 						<CheckBox Name="chkAccessi" VerticalAlignment="Center" Content="{x:Static tl:resMainView.chkAccessi}"
-						          IsChecked="{Binding BuildingLink.RaAccessibility}"/>
+						          IsChecked="{Binding BuildingLink.RaAccessibility}"
+						          ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaAccessibility_Tip}"/>
 					</DockPanel>
+					
+					<!-- TODO: Summary of More Params -->
 					
 					<StackPanel Orientation="Vertical">
 						<!-- Select Link Output -->

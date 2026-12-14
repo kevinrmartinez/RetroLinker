@@ -18,6 +18,7 @@
 
 using CommandLine;
 using RetroLinker.Models.DesktopLink;
+using RetroLinker.Translations;
 using static RetroLinker.Models.CommandLine.ParserUtils;
 // ReSharper disable InconsistentNaming
 
@@ -46,6 +47,31 @@ public static partial class ManagerRetroArch
     public const string Ips_Long = "ips";
     public const string Xd_Long = "xdelta";
     public const string Subsys_Long = "subsystem";
+
+    #endregion
+
+    #region CommandLineTips
+
+    public static string RaFullscreen_Tip => $"{FormattedShortOpt(Fullscreen_Short)}, {FormattedLongOpt(Fullscreen_Long)}\n" +
+                                             resRaCommandLine.Fullscreen_Help;
+    public static string RaAccessibility_Tip => $"{FormattedLongOpt(Accessibility_Long)}\n" +
+                                                resRaCommandLine.Accessibility_Help;
+    public static string RaLoadMenuError_Tip => $"{FormattedLongOpt(LoadMenuError_Long)}\n" +
+                                                resRaCommandLine.LoadMenuError_Help;
+    public static string RaVerbose_Tip => $"{FormattedShortOpt(Verbose_Short)}, {FormattedLongOpt(Verbose_Long)}\n" +
+                                          resRaCommandLine.Verbose_Help;
+    public static string RaLogFile_Tip => $"{FormattedLongOpt(LogFile_Long)}\n" + resRaCommandLine.LogFile_Help;
+    public static string RaConfig_Tip => $"{FormattedShortOpt(Config_Short)}, {FormattedLongOpt(Config_Long)}\n" +
+                                         resRaCommandLine.Config_Help;
+    public static string RaAppendConfig_Tip => $"{FormattedLongOpt(AppendConfig_Long)}\n" +
+                                               resRaCommandLine.AppendConfig_Help;
+    public static string RaNoPatch_Tip => $"{FormattedLongOpt(NoPatch_Long)}\n" + resRaCommandLine.NoPatch_Help;
+    public static string RaUpsPatch_Tip => $"{FormattedShortOpt(Ups_Short)}, {FormattedLongOpt(Ups_Long)}\n" +
+                                           resRaCommandLine.Ups_Help;
+    public static string RaBpsPatch_Tip => $"{FormattedLongOpt(Bps_Long)}\n" + resRaCommandLine.Bps_Help;
+    public static string RaIpsPatch_Tip => $"{FormattedLongOpt(Ips_Long)}\n" + resRaCommandLine.Ips_Help;
+    public static string RaXdPatch_Tip => $"{FormattedLongOpt(Xd_Long)}\n" + resRaCommandLine.Xd_Help;
+    public static string RaSubsys_Tip => $"{FormattedLongOpt(Subsys_Long)}\n" + resRaCommandLine.Subsys_Help;
 
     #endregion
 
@@ -94,64 +120,58 @@ public static partial class ManagerRetroArch
     {
         // Toggles
         [Option(Fullscreen_Short, Fullscreen_Long, Default = false,
-            HelpText = "Start the program in fullscreen regardless of config setting.")]
+            HelpText = "Fullscreen_Help", ResourceType = typeof(Translations.resRaCommandLine))]
         public bool G1_Fullscreen { get; set; }
 
         [Option(Accessibility_Long, Default = false,
-            HelpText = "Enables accessibility for blind users using text-to-speech.")]
+            HelpText = "Accessibility_Help", ResourceType = typeof(Translations.resRaCommandLine))]
         public bool G1_Accessibility { get; set; }
 
         [Option(LoadMenuError_Long, Default = false,
-            HelpText = "Open menu instead of quitting if specified core or content fails to load.")]
+            HelpText = "LoadMenuError_Help", ResourceType = typeof(Translations.resRaCommandLine))]
         public bool G1_MenuOnError { get; set; }
 
         [Option(Verbose_Short, Verbose_Long, Default = false,
-            HelpText = "Verbose logging.")]
+            HelpText = "Verbose_Help", ResourceType = typeof(Translations.resRaCommandLine))]
         public bool G1_Verbose { get; set; }
 
         // Log
-        [Option(LogFile_Long,
-            HelpText = "Log messages to a file.")]
+        [Option(LogFile_Long, HelpText = "LogFile_Help", ResourceType = typeof(Translations.resRaCommandLine))]
         public string? G2_LogFile { get; set; }
 
         // Config
-        [Option(Config_Short, Config_Long,
-            HelpText = "Path for config file.")]
+        [Option(Config_Short, Config_Long, HelpText = "Config_Help", ResourceType = typeof(Translations.resRaCommandLine))]
         public string? G3_Config { get; set; }
 
         [Option(AppendConfig_Long, Separator = SepPipe,
-            HelpText = "Extra config files are loaded in, and take priority over config selected in -c (or default).")]
+            HelpText = "AppendConfig_Help", ResourceType = typeof(Translations.resRaCommandLine))]
         public IEnumerable<string>? G3_AppendConfig { get; set; }
 
         // Core & Content
         [Option(Libretro_Short, Libretro_Long, Required = false, Min = 1, Max = 3,
-            HelpText = "Path to libretro implementation. Overrides any config setting.")]
+            HelpText = "Libretro_Help", ResourceType = typeof(Translations.resRaCommandLine))]
         public IEnumerable<string>? G4_Libretro { get; set; }
 
         // Patch
         [Option(NoPatch_Long, Default = false,
-            HelpText = "Disables all forms of content patching.")]
+            HelpText = "NoPatch_Help", ResourceType = typeof(Translations.resRaCommandLine))]
         public bool G5_NoPatch { get; set; }
 
-        [Option(Ups_Short, Ups_Long,
-            HelpText = "Specifies path for UPS patch that will be applied to content.")]
+        [Option(Ups_Short, Ups_Long, HelpText = "Ups_Help", ResourceType = typeof(Translations.resRaCommandLine))]
         public string? G5_Ups { get; set; }
 
-        [Option(Bps_Long,
-            HelpText = "Specifies path for BPS patch that will be applied to content.")]
+        [Option(Bps_Long, HelpText = "Bps_Help", ResourceType = typeof(Translations.resRaCommandLine))]
         public string? G5_Bps { get; set; }
 
-        [Option(Ips_Long,
-            HelpText = "Specifies path for IPS patch that will be applied to content.")]
+        [Option(Ips_Long, HelpText = "Ips_Help", ResourceType = typeof(Translations.resRaCommandLine))]
         public string? G5_Ips { get; set; }
 
-        [Option(Xd_Long,
-            HelpText = "Specifies path for Xdelta patch that will be applied to content.")]
+        [Option(Xd_Long, HelpText = "Xd_Help", ResourceType = typeof(Translations.resRaCommandLine))]
         public string? G5_Xdelta { get; set; }
 
         // SubSystem
         [Option(Subsys_Long, Separator = SepWhiteSpace,
-            HelpText = "Use a subsystem of the libretro core.")]
+            HelpText = "Subsys_Help", ResourceType = typeof(Translations.resRaCommandLine))]
         public IEnumerable<string>? G6_SubSystem { get; set; }
 
 

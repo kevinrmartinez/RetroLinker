@@ -22,7 +22,7 @@
         <value>RetroArch executable</value>
     </data>
     <data name="lblROMDir" xml:space="preserve">
-        <value>ROM directory</value>
+        <value>ROM path</value>
     </data>
     <data name="chkContentless" xml:space="preserve">
         <value>Contentless</value>
@@ -80,9 +80,6 @@
     </data>
     <data name="tipIconNoImage" xml:space="preserve">
         <value>The program can not display the selected icon. However, the selected file will be used to create the shortcut.</value>
-    </data>
-    <data name="comboDefItem" xml:space="preserve">
-        <value>Default</value>
     </data>
     <data name="popMissReq_Mess" xml:space="preserve">
         <value>Required fields are missing</value>

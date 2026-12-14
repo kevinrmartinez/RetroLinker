@@ -200,5 +200,17 @@ namespace RetroLinker.Translations {
                 return ResourceManager.GetString("genOverwrite", resourceCulture);
             }
         }
+        
+        public static string genNone_M {
+            get {
+                return ResourceManager.GetString("genNone_M", resourceCulture);
+            }
+        }
+        
+        public static string genNone_F {
+            get {
+                return ResourceManager.GetString("genNone_F", resourceCulture);
+            }
+        }
     }
 }
