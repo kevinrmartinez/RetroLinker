@@ -197,4 +197,17 @@
         </Style>
     </Style>
     
+    <!-- Drag & Drop Effects -->
+    <Style Selector="TextBox.DraggingOver, ComboBox.DraggingOver">
+        <Setter Property="BorderBrush" Value="{DynamicResource ThemedBlueBrush}"/>
+    </Style>
+    
+    <Style Selector="TextBox.DropSuccess, ComboBox.DropSuccess">
+        <Setter Property="BorderBrush" Value="{DynamicResource ThemedGreenBrush}"/>
+    </Style>
+    
+    <Style Selector="TextBox.DropFailure, ComboBox.DropFailure">
+        <Setter Property="BorderBrush" Value="{DynamicResource ThemedRedBrush}"/>
+    </Style>
+    
 </Styles>

@@ -65,7 +65,8 @@ class Program
         {
             var exception = e.ExceptionObject as Exception;
             var message = $"Unhandled domain exception (terminating: {e.IsTerminating})";
-            Logger.Crit(message, sender.ToString());
+            var snd = sender?.ToString() ?? "NULL";
+            Logger.Crit(message, snd);
             Logger.Crit(exception);
             if (e.IsTerminating) Logger.Close();
         };

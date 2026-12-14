@@ -212,6 +212,7 @@ public partial class SettingsView2 : UserControl
         var result = true;
         var sender = DragDropHandler.ActiveControl;
         var droppedPath = DragDropHandler.ActiveArgument;
+        if (sender is null || droppedPath is null) return;
         if (droppedPath.PathType is FileSystemPathType.Folder)
         {
             if (sender.Equals(txtUserAssetsDir))

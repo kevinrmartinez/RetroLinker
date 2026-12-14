@@ -968,6 +968,7 @@ public partial class MainView : UserControl
             var result = false;
             var sender = DragDropHandler.ActiveControl;
             var droppedPath = DragDropHandler.ActiveArgument;
+            if (sender is null || droppedPath is null) return;
             if (droppedPath.PathType is FileSystemPathType.Folder) {
                 DragDropHandler.ParseFailure();
                 return;

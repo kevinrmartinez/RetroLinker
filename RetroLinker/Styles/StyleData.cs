@@ -17,6 +17,7 @@
 */
 
 using Avalonia.Media;
+using Avalonia.Styling;
 
 namespace RetroLinker.Styles;
 

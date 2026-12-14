@@ -27,13 +27,18 @@ namespace RetroLinker.Views;
 
 public static class DragDropHandler
 {
-    public static AvaloniaTemplatedControl ActiveControl { get; private set; } = null!;
-    public static PathArgument ActiveArgument { get; private set; } = null!;
+    public static AvaloniaTemplatedControl? ActiveControl { get; private set; }
+    public static PathArgument? ActiveArgument { get; private set; }
 
+    private static bool _isDragActive;
     private static bool _activeArgumentValid;
     private static readonly System.Threading.Mutex DragDropMutex = new();
     private static readonly Dictionary<AvaloniaTemplatedControl, Func<Task>> ControlHandlersMap = new();
 
+    private const string DraggingOverClass = "DraggingOver";
+    private const string DropSuccessClass = "DropSuccess";
+    private const string DropFailureClass = "DropFailure";
+    private static readonly string[] EffectsClasses = [DraggingOverClass, DropSuccessClass, DropFailureClass];
     private static readonly BrushTransition BorderBrushTransition = new() {
         Property = AvaloniaTemplatedControl.BorderBrushProperty,
         Duration = TimeSpan.FromMilliseconds(250)
@@ -49,8 +54,10 @@ public static class DragDropHandler
         if (control.Transitions is { } transitions) transitions.Add(BorderBrushTransition);
         else control.Transitions = [ BorderBrushTransition ];
         DragDrop.SetAllowDrop(control, true);
-        DragDrop.AddDragEnterHandler(control, ControlBox_DragEnter);
+        // DragDrop.AddDragEnterHandler(control, ControlBox_DragEnter);
         DragDrop.AddDragLeaveHandler(control, ControlBox_DragLeave);
+        DragDrop.AddDragOverHandler(control, ControlBox_DragOver);
+        // DragDrop.AddDragLeaveHandler(control, ControlBox_DragLeave2);
         DragDrop.AddDropHandler(control, ControlBox_DropParse);
         // https://docs.avaloniaui.net/docs/how-to/drag-and-drop-how-to
     }
@@ -59,23 +66,38 @@ public static class DragDropHandler
     public static void ParseFailure() => _activeArgumentValid = false;
 
     private static void ResetBorderBrush(AvaloniaTemplatedControl control) {
-        // control.ClearValue(BorderBrushProperty); // should do this, but I'm having mixed results
-        // control.SetValue(BorderBrushProperty, AvaloniaProperty.UnsetValue);
-        // control.BorderBrush = txtLINKRename.BorderBrush;
-        control.ClearValue(AvaloniaTemplatedControl.BorderBrushProperty);
+        // These two should do it, but I'm having mixed results
+        // control.ClearValue(AvaloniaTemplatedControl.BorderBrushProperty);
+        // control.SetValue(AvaloniaTemplatedControl.BorderBrushProperty, Avalonia.AvaloniaProperty.UnsetValue);
+        foreach (var @class in EffectsClasses)
+            control.Classes.Remove(@class);
     }
 
-    private static void ControlBox_DragEnter(object? sender, DragEventArgs e) {
+    // private static void ControlBox_DragEnter(object? sender, DragEventArgs e) {
+    //     if (sender is not AvaloniaTemplatedControl control) return;
+    //     control.BorderBrush = BrushBlueLight1;
+    // }
+
+    private static void ControlBox_DragOver(object? sender, DragEventArgs e)
+    {
         if (sender is not AvaloniaTemplatedControl control) return;
-        control.BorderBrush = Styles.StyleData.BrushBlueLight1;
+        if (!_isDragActive) {
+            ResetBorderBrush(control);
+            control.Classes.Add(DraggingOverClass);
+            _isDragActive = true;
+        }
     }
 
     private static void ControlBox_DragLeave(object? sender, DragEventArgs e) {
         if (sender is not AvaloniaTemplatedControl control) return;
+        if (e.Source is not Avalonia.Controls.Border) return;   // <= To only trigger when leaving the control's internal Border
         ResetBorderBrush(control);
+        _isDragActive = false;
     }
 
-    private static async Task ControlBox_DropParseAsync() {
+    private static async Task ControlBox_DropParseAsync()
+    {
+        if (ActiveControl is null) return;
         var handler = ControlHandlersMap[ActiveControl];
         await handler();
         await ControlBox_DropResult_UIThread();
@@ -104,6 +126,9 @@ public static class DragDropHandler
             ActiveArgument = new PathArgument(input);
 
             await Dispatcher.UIThread.InvokeAsync(ControlBox_DropParseAsync, DispatcherPriority.Input);
+
+            ActiveControl = null;
+            ActiveArgument = null;
             DragDropMutex.ReleaseMutex();
         }
         catch (Exception ex) { await App.Instance.PopUpGenericError(ex); }
@@ -111,10 +136,11 @@ public static class DragDropHandler
 
     private static async Task ControlBox_DropResult_UIThread()
     {
-        var control = ActiveControl;
-        var resultBrush = _activeArgumentValid ? Styles.StyleData.BrushGreen2 : Styles.StyleData.BrushRed2;
-        control.BorderBrush = resultBrush;
+        if (ActiveControl is null) return;
+        var resultBrush = _activeArgumentValid ? DropSuccessClass : DropFailureClass;
+        ResetBorderBrush(ActiveControl);
+        ActiveControl.Classes.Add(resultBrush);
         await Task.Delay(1200);
-        ResetBorderBrush(control);
+        ResetBorderBrush(ActiveControl);
     }
 }
