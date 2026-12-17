@@ -212,5 +212,23 @@ namespace RetroLinker.Translations {
                 return ResourceManager.GetString("genNone_F", resourceCulture);
             }
         }
+        
+        public static string genExampleFile {
+            get {
+                return ResourceManager.GetString("genExampleFile", resourceCulture);
+            }
+        }
+        
+        public static string genExamplePath_A {
+            get {
+                return ResourceManager.GetString("genExamplePath_A", resourceCulture);
+            }
+        }
+        
+        public static string genExamplePath_B {
+            get {
+                return ResourceManager.GetString("genExamplePath_B", resourceCulture);
+            }
+        }
     }
 }

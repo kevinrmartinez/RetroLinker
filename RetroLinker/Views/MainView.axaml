@@ -86,8 +86,8 @@
 					<StackPanel Name="panelCORE" Grid.Column="0" Margin="0,5">
 						<Label Content="{x:Static tl:resMainView.lblCore}" Classes="ReqField"/>
 						<Grid ColumnDefinitions="*, Auto">
-							<!-- TODO: Custom tip for core -->
 							<AutoCompleteBox Name="comboCore" Grid.Column="0" Text="{Binding UserRaCore}"
+							                 ToolTip.Tip="{x:Static vw:MainView.RaCoreTip}"
 							                 PlaceholderText="fceumm"/>
 							<Button Name="btnSubSys" Grid.Column="1" Click="btnSubSys_OnClick" ToolTip.Tip="{x:Static tl:resMainView.tipSubSys}"
 									i:Attached.Icon="fa7-microchip" Classes="textbox_inline"/>

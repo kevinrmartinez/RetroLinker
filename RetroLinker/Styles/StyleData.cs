@@ -24,6 +24,7 @@ namespace RetroLinker.Styles;
 /// <summary> Wrapper for commonly used colors/brushes </summary>
 internal static class StyleData
 {
+    public static readonly IImmutableSolidColorBrush BrushBlueDark1 = Brushes.DodgerBlue;
     public static readonly IImmutableSolidColorBrush BrushBlueLight1 = Brushes.Aqua;
     public static readonly IImmutableSolidColorBrush BrushBlueLight2 = Brushes.LightSkyBlue;
     public static readonly IImmutableSolidColorBrush BrushGreen1 = Brushes.ForestGreen;

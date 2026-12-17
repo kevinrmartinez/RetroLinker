@@ -32,6 +32,7 @@ public static class FileOps
     public const string WinPeExtDll = ".dll";
     public const string WinIcoExt = ".ico";
     public const string WinLinkExt = ".lnk";
+    public const string LinLibExt = ".so";
     public const string LinLinkExt = ".desktop";
     public const string LinuxRABin = "retroarch";
     public const string DotDesktopRAIcon = LinuxRABin;
@@ -312,6 +313,7 @@ public static class FileOps
         => CombineInputsIntoPath(UserTemp, GenerateTempFileName(extension));
 
     public static string GetOutputExt(bool os) => (os) ? WinLinkExt : LinLinkExt;
+    public static string GetOsLibraryExt(bool os) => (os) ? WinPeExtDll : LinLibExt;
 
     private static bool CheckUsrSetDir(string path)
     {
@@ -361,6 +363,12 @@ public static class FileOps
 
         // File Name
         return GetFileNameFromPath(path);
+    }
+
+    public static string GetLocalizedExamplePath(string? exampleFileName = null) {
+        exampleFileName ??= Translations.resGeneric.genExampleFile;
+        string[] dirParts = [ Translations.resGeneric.genExamplePath_A, Translations.resGeneric.genExamplePath_B, exampleFileName ];
+        return CombineInputsIntoPath(dirParts);
     }
 
     #endregion

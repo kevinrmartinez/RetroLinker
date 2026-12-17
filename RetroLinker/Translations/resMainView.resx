@@ -180,4 +180,10 @@
     <data name="tipDesc_Lin" xml:space="preserve">
         <value>Adds a comment to the new shortcut</value>
     </data>
+    <data name="tipCore_A" xml:space="preserve">
+        <value>The parameter may be one of the following:</value>
+    </data>
+    <data name="tipCore_B" xml:space="preserve">
+        <value>&lt;core_name&gt;</value>
+    </data>
 </root>

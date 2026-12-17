@@ -66,9 +66,6 @@ public static class DragDropHandler
     public static void ParseFailure() => _activeArgumentValid = false;
 
     private static void ResetBorderBrush(AvaloniaTemplatedControl control) {
-        // These two should do it, but I'm having mixed results
-        // control.ClearValue(AvaloniaTemplatedControl.BorderBrushProperty);
-        // control.SetValue(AvaloniaTemplatedControl.BorderBrushProperty, Avalonia.AvaloniaProperty.UnsetValue);
         foreach (var @class in EffectsClasses)
             control.Classes.Remove(@class);
     }

@@ -48,6 +48,7 @@ class Program
     private static readonly string LogFileBakName = $"{LogFileName}.bak";
     private static readonly string LogFileBak = FileOps.CombineInputsIntoPath(AppDomain.CurrentDomain.BaseDirectory, LogFileBakName);
     private const string LogDebug = "debug";
+    private static readonly string[] DebugNames = [LogDebug, $"{LogDebug}.txt"];
 
     #region APP
 
@@ -152,11 +153,23 @@ class Program
 
     private static bool IsDebugTracing()
     {
-        if (AppVersion.Contains("-dev")) return true;
+        if (AppVersion.Contains("-dev")) {
+            Logger.Debug("Running a development build; DEBUG enabled");
+            return true;
+        }
         var files = FileOps.GetFilesInDirectory(FileOps.BaseDir, $"{LogDebug}");
         if (files.Count == 0) return false;
-        string[] names = [LogDebug, $"{LogDebug}.txt"];
-        return files.Any(fsi => names.Contains(fsi.Name.ToLowerInvariant()));
+        var debug = files.Any(CompareName);
+        if (debug) Logger.Debug("Running with a debug file; DEBUG enabled");
+        return debug;
+
+        bool CompareName(System.IO.FileInfo fileInfo)
+        {
+            foreach (var name in DebugNames)
+                if (name.Equals(fileInfo.Name, StringComparison.InvariantCultureIgnoreCase))
+                    return true;
+            return false;
+        }
     }
 
     // AppInfo

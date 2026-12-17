@@ -75,6 +75,7 @@ public static class LanguageManager
         resMainExtras.Culture = cultureInfo;
         resMainView.Culture = cultureInfo;
         resSettingsWindow.Culture = cultureInfo;
+        resRaCommandLine.Culture = cultureInfo;
     }
 }
 

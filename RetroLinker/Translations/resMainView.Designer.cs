@@ -368,5 +368,17 @@ namespace RetroLinker.Translations {
                 return ResourceManager.GetString("tipDesc_Lin", resourceCulture);
             }
         }
+        
+        public static string tipCore_A {
+            get {
+                return ResourceManager.GetString("tipCore_A", resourceCulture);
+            }
+        }
+        
+        public static string tipCore_B {
+            get {
+                return ResourceManager.GetString("tipCore_B", resourceCulture);
+            }
+        }
     }
 }

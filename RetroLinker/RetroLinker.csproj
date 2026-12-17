@@ -114,6 +114,9 @@
       <Generator>PublicResXFileCodeGenerator</Generator>
       <LastGenOutput>resCommandLine.Designer.cs</LastGenOutput>
     </EmbeddedResource>
+    <EmbeddedResource Update="Translations\resRaCommandLine.es.resx">
+      <DependentUpon>resRaCommandLine.resx</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   
   <ItemGroup>

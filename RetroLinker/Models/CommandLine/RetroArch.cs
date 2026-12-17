@@ -65,6 +65,8 @@ public static partial class ManagerRetroArch
                                          resRaCommandLine.Config_Help;
     public static string RaAppendConfig_Tip => $"{FormattedLongOpt(AppendConfig_Long)}\n" +
                                                resRaCommandLine.AppendConfig_Help;
+    public static string RaLibretro_Tip => $"{FormattedShortOpt(Libretro_Short)}, {FormattedLongOpt(Libretro_Long)}\n" +
+                                           resRaCommandLine.Libretro_Help;
     public static string RaNoPatch_Tip => $"{FormattedLongOpt(NoPatch_Long)}\n" + resRaCommandLine.NoPatch_Help;
     public static string RaUpsPatch_Tip => $"{FormattedShortOpt(Ups_Short)}, {FormattedLongOpt(Ups_Long)}\n" +
                                            resRaCommandLine.Ups_Help;

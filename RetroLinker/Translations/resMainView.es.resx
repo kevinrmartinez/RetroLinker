@@ -158,4 +158,10 @@
     <data name="tipDesc_Lin" xml:space="preserve">
         <value>Agrega un comentario para el nuevo Shortcut</value>
     </data>
+    <data name="tipCore_A" xml:space="preserve">
+        <value>El parametro puede ser uno de los siguientes:</value>
+    </data>
+    <data name="tipCore_B" xml:space="preserve">
+        <value>&lt;nombre_del_core&gt;</value>
+    </data>
 </root>

@@ -80,4 +80,13 @@
     <data name="genNone_M" xml:space="preserve">
         <value>Ninguno</value>
     </data>
+    <data name="genExampleFile" xml:space="preserve">
+        <value>ejemplo.txt</value>
+    </data>
+    <data name="genExamplePath_A" xml:space="preserve">
+        <value>ruta</value>
+    </data>
+    <data name="genExamplePath_B" xml:space="preserve">
+        <value>hacia</value>
+    </data>
 </root>

@@ -201,7 +201,7 @@ public partial class MainView : UserControl
         set {
             // if (value is null) return;
             if (!IconItems.Contains(value)) {
-                Logger.Warn($"IconItem '{value.ToString() ?? App.NullStr} [{value?.FilePath}]' was set as '{nameof(IconSelectedItem)}', " +
+                Logger.Warn($"IconItem '{value?.ToString() ?? App.NullStr} [{value?.FilePath}]' was set as '{nameof(IconSelectedItem)}', " +
                                $"but it's not in the {nameof(IconItems)} list.");
                 return;
             }
@@ -223,6 +223,7 @@ public partial class MainView : UserControl
     public MainWindow ParentWindow { get; }
 
     // Props
+    public static string RaCoreTip => GetRaCoreString();
     public static string OutputDescLabel => (DesktopOs) ? resMainView.lblDesc_Win : resMainView.lblDesc_Lin;
     public static string OutputDescTip => (DesktopOs) ? resMainView.tipDesc_Win : resMainView.tipDesc_Lin;
     public Settings Settings { get; private set; }
@@ -262,7 +263,6 @@ public partial class MainView : UserControl
     public static readonly string OutputPlaceholder = RenamePlaceholder + FileOps.GetOutputExt(DesktopOs);
     private string _oldDefRaExec = string.Empty;
     // private string DefLinRAIcon;
-
 
     #region LOAD OPS
 
@@ -304,7 +304,6 @@ public partial class MainView : UserControl
 
     private void ApplyDragDropEvents() {
         AvaloniaTemplatedControl[] templatedControls = [comboIcon, txtRADir, txtROMDir, comboConfig, txtLINKDir];
-        // TODO: Try to pass the inner border of the TextBoxes, instead of the TextBoxes themselves
         foreach (var control in templatedControls)
             DragDropHandler.AddEventsToControl(control, ControlBox_HandleInput);
     }
@@ -372,6 +371,25 @@ public partial class MainView : UserControl
         // TODO: This is a temporal workaround, this should be eliminated when a global Settings is implemented
         Settings = settings;
         ParentWindow.SetSettings(settings);
+    }
+
+    private static string GetRaCoreString()
+    {
+        var coreName = resMainView.tipCore_B;
+        var coreNameLibretro = resMainView.tipCore_B + "_libretro";
+        var coreFileName = coreNameLibretro + FileOps.GetOsLibraryExt(DesktopOs);
+        var builder = new System.Text.StringBuilder();
+        builder.AppendLine(ManagerRetroArch.RaLibretro_Tip);
+        builder.AppendLine(resMainView.tipCore_A);
+        builder.Append("1. ");
+        builder.AppendLine(FileOps.GetLocalizedExamplePath(coreFileName));
+        builder.Append("2. ");
+        builder.AppendLine(coreFileName);
+        builder.Append("3. ");
+        builder.AppendLine(coreNameLibretro);
+        builder.Append("4. ");
+        builder.AppendLine(coreName);
+        return builder.ToString();
     }
 
     private void UpdateAndNotifyFixedOutputDir() {

@@ -102,4 +102,13 @@
     <data name="genNone_F" xml:space="preserve">
         <value>None</value>
     </data>
+    <data name="genExampleFile" xml:space="preserve">
+        <value>example.txt</value>
+    </data>
+    <data name="genExamplePath_A" xml:space="preserve">
+        <value>path</value>
+    </data>
+    <data name="genExamplePath_B" xml:space="preserve">
+        <value>to</value>
+    </data>
 </root>
