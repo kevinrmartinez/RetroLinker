@@ -40,7 +40,7 @@
                 <StackPanel Orientation="Horizontal" Spacing="12">
                     <RadioButton x:Name="rdoExNoPatch" GroupName="{StaticResource GroupPatchType}"
                                  Content="{x:Static tl:resMainExtras.chkNoPatch}"
-                                 ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaNoPatch_Tip}"
+                                 ToolTip.Tip="{x:Static vw:MainWindow.RaNoPatchTip}"
                                  IsChecked="{Binding SelectedPatchType, Converter={StaticResource EnumToBoolConverter},
                                  ConverterParameter={x:Static rl:RomPatchType.No_Patch}}"/>
                     <RadioButton x:Name="rdoNoPatch" GroupName="{StaticResource GroupPatchType}"
@@ -56,22 +56,22 @@
                     
                     <RadioButton x:Name="rdoUPSPatch" GroupName="{StaticResource GroupPatchType}" 
                                  Content="{x:Static vw:PatchesView.RdoUpsContent}"
-                                 ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaUpsPatch_Tip}"
+                                 ToolTip.Tip="{x:Static vw:MainWindow.RaUpsPatchTip}"
                                  IsChecked="{Binding SelectedPatchType, Converter={StaticResource EnumToBoolConverter},
                                  ConverterParameter={x:Static rl:RomPatchType.UPS}}"/>
                     <RadioButton x:Name="rdoBPSPatch" GroupName="{StaticResource GroupPatchType}" 
                                  Content="{x:Static vw:PatchesView.RdoBpsContent}"
-                                 ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaBpsPatch_Tip}"
+                                 ToolTip.Tip="{x:Static vw:MainWindow.RaBpsPatchTip}"
                                  IsChecked="{Binding SelectedPatchType, Converter={StaticResource EnumToBoolConverter},
                                  ConverterParameter={x:Static rl:RomPatchType.BPS}}"/>
                     <RadioButton x:Name="rdoIPSPatch" GroupName="{StaticResource GroupPatchType}" 
                                  Content="{x:Static vw:PatchesView.RdoIpsContent}"
-                                 ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaIpsPatch_Tip}"
+                                 ToolTip.Tip="{x:Static vw:MainWindow.RaIpsPatchTip}"
                                  IsChecked="{Binding SelectedPatchType, Converter={StaticResource EnumToBoolConverter},
                                  ConverterParameter={x:Static rl:RomPatchType.IPS}}"/>
                     <RadioButton x:Name="rdoXDPatch" GroupName="{StaticResource GroupPatchType}" 
                                  Content="{x:Static cl:ManagerRetroArch.Xd_Long}"
-                                 ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaXdPatch_Tip}"
+                                 ToolTip.Tip="{x:Static vw:MainWindow.RaXdPatchTip}"
                                  IsChecked="{Binding SelectedPatchType, Converter={StaticResource EnumToBoolConverter},
                                  ConverterParameter={x:Static rl:RomPatchType.XDelta}}"/>
                 </StackPanel>

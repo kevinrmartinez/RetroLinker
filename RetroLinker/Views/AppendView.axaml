@@ -2,7 +2,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:cl="clr-namespace:RetroLinker.Models.CommandLine"
              xmlns:st="clr-namespace:RetroLinker.Styles"
              xmlns:tl="clr-namespace:RetroLinker.Translations"
              xmlns:vw="clr-namespace:RetroLinker.Views"
@@ -18,7 +17,7 @@
     <Grid x:Name="gridContent" RowDefinitions="Auto,*">
         <!--Top-->
         <st:MainWindowHeader Grid.Row="0" Classes="Header" Title="{x:Static tl:resMainExtras.titleAppendConfig}"
-                             ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaAppendConfig_Tip}"/>
+                             ToolTip.Tip="{x:Static vw:MainWindow.RaAppendConfigTip}"/>
         <!-- Header -->
         
         <!-- Body -->
@@ -67,7 +66,7 @@
             <!-- Append Controls -->
             <DockPanel>
                 <Label DockPanel.Dock="Top" Content="{x:Static tl:resMainExtras.lblAppendPath}"
-                       ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaAppendConfig_Tip}"/>
+                       ToolTip.Tip="{x:Static vw:MainWindow.RaAppendConfigTip}"/>
                 <Border Classes="section-box AppendControls">
                     <st:UserStringList x:Name="ItemsControlPaths" Items="{Binding AppendPaths}" AddItemClick="BtnConfigPathBrowse_OnClick"
                                        CanClear="{Binding $self.Items.Count}"/>

@@ -2,7 +2,6 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:cl="clr-namespace:RetroLinker.Models.CommandLine"
              xmlns:se="clr-namespace:RetroLinker.Models.Settings"
              xmlns:st="clr-namespace:RetroLinker.Styles"
              xmlns:tl="clr-namespace:RetroLinker.Translations"
@@ -26,12 +25,12 @@
                                          IsChecked="{Binding LinkBuilder.RaFullscreen, Mode=TwoWay}"
                                          LockedValueIn="{Binding UserChoices.StoredRaFullscreen, Mode=OneTime}"
                                          LockedValueOut="{Binding UserChoices.StoredRaFullscreen, Mode=OneWayToSource}"
-                                         ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaFullscreen_Tip}"/>
+                                         ToolTip.Tip="{x:Static vw:MainWindow.RaFullscreenTip}"/>
                     <st:CheckBoxWithLock Text="{x:Static tl:resMainView.chkVerb}"
                                          IsChecked="{Binding LinkBuilder.RaVerbose, Mode=TwoWay}"
                                          LockedValueIn="{Binding UserChoices.StoredVerbose, Mode=OneTime}"
                                          LockedValueOut="{Binding UserChoices.StoredVerbose, Mode=OneWayToSource}"
-                                         ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaVerbose_Tip}"/>
+                                         ToolTip.Tip="{x:Static vw:MainWindow.RaVerboseTip}"/>
                 </StackPanel>
                 
                 <StackPanel Grid.Column="1" Orientation="Vertical" Margin="1,0">
@@ -39,12 +38,12 @@
                                          IsChecked="{Binding LinkBuilder.RaAccessibility, Mode=TwoWay}"
                                          LockedValueIn="{Binding UserChoices.StoredRaAccessibility, Mode=OneTime}"
                                          LockedValueOut="{Binding UserChoices.StoredRaAccessibility, Mode=OneWayToSource}"
-                                         ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaAccessibility_Tip}"/>
+                                         ToolTip.Tip="{x:Static vw:MainWindow.RaAccessibilityTip}"/>
                     <st:CheckBoxWithLock Text="{x:Static tl:resMainView.chkMenuOnError}"
                                          IsChecked="{Binding LinkBuilder.RaMenuOnError, Mode=TwoWay}"
                                          LockedValueIn="{Binding UserChoices.StoredRaMenuOnError, Mode=OneTime}"
                                          LockedValueOut="{Binding UserChoices.StoredRaMenuOnError, Mode=OneWayToSource}"
-                                         ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaLoadMenuError_Tip}"/>
+                                         ToolTip.Tip="{x:Static vw:MainWindow.RaLoadMenuErrorTip}"/>
                 </StackPanel>
             </Grid>
             
@@ -57,7 +56,7 @@
                                     Text="{Binding LinkBuilder.RaLogFile, Mode=TwoWay}"
                                     LockedValueIn="{Binding UserChoices.StoredRaLogFile, Mode=OneTime}"
                                     LockedValueOut="{Binding UserChoices.StoredRaLogFile, Mode=OneWayToSource}"
-                                    ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaLogFile_Tip}"/>
+                                    ToolTip.Tip="{x:Static vw:MainWindow.RaLogFileTip}"/>
             </DockPanel>
             
             <Rectangle Height="20"/>

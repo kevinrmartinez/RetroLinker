@@ -33,7 +33,7 @@
         <!-- Set Defaults -->
         <Setter Property="Template">
             <ControlTemplate>
-                <ScrollViewer>
+                <ScrollViewer Classes="MicroScroller">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock x:Name="PART_TitleBlock" Text="{TemplateBinding Title}"/>
                         <TextBlock x:Name="PART_TextBlock" Text="{TemplateBinding Text}"/>
@@ -42,7 +42,7 @@
             </ControlTemplate>
         </Setter>
         
-        <Setter Property="Foreground" Value="{DynamicResource SystemControlForegroundBaseMediumHighBrush}"/>
+        <Setter Property="Foreground" Value="{DynamicResource ComboBoxItemForegroundPointerOver}"/>
         <Setter Property="FontSize" Value="9"/>
         
         <Style Selector="^ > ScrollViewer">
@@ -62,11 +62,6 @@
             <Setter Property="VerticalAlignment" Value="Center"/>
             <Setter Property="Margin" Value="0"/>
             <Setter Property="Padding" Value="0"/>
-        </Style>
-        <Style Selector="^ ScrollBar">
-            <Setter Property="MinHeight" Value="1"/>
-            <Setter Property="Height" Value="4"/>
-            <Setter Property="AllowAutoHide" Value="False"/>
         </Style>
     </Style>
     

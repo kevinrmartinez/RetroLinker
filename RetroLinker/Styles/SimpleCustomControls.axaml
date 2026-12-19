@@ -84,6 +84,14 @@
         <Setter Property="ToolTip.Tip" Value="{x:Static tl:resGeneric.tipBrowseFile}"/>
     </Style>
     
+    <Style Selector="ScrollViewer.MicroScroller">
+        <Style Selector="^ /template/ ScrollBar">
+            <Setter Property="MinHeight" Value="1"/>
+            <Setter Property="Height" Value="4"/>
+            <Setter Property="AllowAutoHide" Value="False"/>
+        </Style>
+    </Style>
+    
     <Style Selector="st|IconFontWithTip">
         <Setter Property="Template">
             <ControlTemplate>

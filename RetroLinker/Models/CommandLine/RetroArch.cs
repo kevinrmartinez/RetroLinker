@@ -18,7 +18,6 @@
 
 using CommandLine;
 using RetroLinker.Models.DesktopLink;
-using RetroLinker.Translations;
 using static RetroLinker.Models.CommandLine.ParserUtils;
 // ReSharper disable InconsistentNaming
 
@@ -50,30 +49,27 @@ public static partial class ManagerRetroArch
 
     #endregion
 
-    #region CommandLineTips
+    #region StaticOptions
 
-    public static string RaFullscreen_Tip => $"{FormattedShortOpt(Fullscreen_Short)}, {FormattedLongOpt(Fullscreen_Long)}\n" +
-                                             resRaCommandLine.Fullscreen_Help;
-    public static string RaAccessibility_Tip => $"{FormattedLongOpt(Accessibility_Long)}\n" +
-                                                resRaCommandLine.Accessibility_Help;
-    public static string RaLoadMenuError_Tip => $"{FormattedLongOpt(LoadMenuError_Long)}\n" +
-                                                resRaCommandLine.LoadMenuError_Help;
-    public static string RaVerbose_Tip => $"{FormattedShortOpt(Verbose_Short)}, {FormattedLongOpt(Verbose_Long)}\n" +
-                                          resRaCommandLine.Verbose_Help;
-    public static string RaLogFile_Tip => $"{FormattedLongOpt(LogFile_Long)}\n" + resRaCommandLine.LogFile_Help;
-    public static string RaConfig_Tip => $"{FormattedShortOpt(Config_Short)}, {FormattedLongOpt(Config_Long)}\n" +
-                                         resRaCommandLine.Config_Help;
-    public static string RaAppendConfig_Tip => $"{FormattedLongOpt(AppendConfig_Long)}\n" +
-                                               resRaCommandLine.AppendConfig_Help;
-    public static string RaLibretro_Tip => $"{FormattedShortOpt(Libretro_Short)}, {FormattedLongOpt(Libretro_Long)}\n" +
-                                           resRaCommandLine.Libretro_Help;
-    public static string RaNoPatch_Tip => $"{FormattedLongOpt(NoPatch_Long)}\n" + resRaCommandLine.NoPatch_Help;
-    public static string RaUpsPatch_Tip => $"{FormattedShortOpt(Ups_Short)}, {FormattedLongOpt(Ups_Long)}\n" +
-                                           resRaCommandLine.Ups_Help;
-    public static string RaBpsPatch_Tip => $"{FormattedLongOpt(Bps_Long)}\n" + resRaCommandLine.Bps_Help;
-    public static string RaIpsPatch_Tip => $"{FormattedLongOpt(Ips_Long)}\n" + resRaCommandLine.Ips_Help;
-    public static string RaXdPatch_Tip => $"{FormattedLongOpt(Xd_Long)}\n" + resRaCommandLine.Xd_Help;
-    public static string RaSubsys_Tip => $"{FormattedLongOpt(Subsys_Long)}\n" + resRaCommandLine.Subsys_Help;
+    public static readonly string Fullscreen_ShortOpt = FormattedShortOpt(Fullscreen_Short);
+    public static readonly string Fullscreen_LongOpt = FormattedLongOpt(Fullscreen_Long);
+    public static readonly string Accessibility_LongOpt = FormattedLongOpt(Accessibility_Long);
+    public static readonly string LoadMenuError_LongOpt = FormattedLongOpt(LoadMenuError_Long);
+    public static readonly string Verbose_ShortOpt = FormattedShortOpt(Verbose_Short);
+    public static readonly string Verbose_LongOpt = FormattedLongOpt(Verbose_Long);
+    public static readonly string LogFile_LongOpt = FormattedLongOpt(LogFile_Long);
+    public static readonly string Config_ShortOpt = FormattedShortOpt(Config_Short);
+    public static readonly string Config_LongOpt = FormattedLongOpt(Config_Long);
+    public static readonly string AppendConfig_LongOpt = FormattedLongOpt(AppendConfig_Long);
+    public static readonly string Libretro_ShortOpt = FormattedShortOpt(Libretro_Short);
+    public static readonly string Libretro_LongOpt = FormattedLongOpt(Libretro_Long);
+    public static readonly string NoPatch_LongOpt = FormattedLongOpt(NoPatch_Long);
+    public static readonly string Ups_ShortOpt = FormattedShortOpt(Ups_Short);
+    public static readonly string Ups_LongOpt = FormattedLongOpt(Ups_Long);
+    public static readonly string Bps_LongOpt = FormattedLongOpt(Bps_Long);
+    public static readonly string Ips_LongOpt = FormattedLongOpt(Ips_Long);
+    public static readonly string Xd_LongOpt = FormattedLongOpt(Xd_Long);
+    public static readonly string Subsys_LongOpt = FormattedLongOpt(Subsys_Long);
 
     #endregion
 

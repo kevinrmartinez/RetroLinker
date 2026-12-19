@@ -379,7 +379,7 @@ public partial class MainView : UserControl
         var coreNameLibretro = resMainView.tipCore_B + "_libretro";
         var coreFileName = coreNameLibretro + FileOps.GetOsLibraryExt(DesktopOs);
         var builder = new System.Text.StringBuilder();
-        builder.AppendLine(ManagerRetroArch.RaLibretro_Tip);
+        builder.AppendLine(MainWindow.RaLibretroTip);
         builder.AppendLine(resMainView.tipCore_A);
         builder.Append("1. ");
         builder.AppendLine(FileOps.GetLocalizedExamplePath(coreFileName));

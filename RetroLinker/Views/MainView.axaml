@@ -102,7 +102,7 @@
 					
 					<!-- Config -->
 					<StackPanel Name="panelCONFIG" Grid.Column="2" Margin="0,5">
-						<Label Content="{x:Static tl:resMainView.lblConfig}" ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaConfig_Tip}"/>
+						<Label Content="{x:Static tl:resMainView.lblConfig}" ToolTip.Tip="{x:Static vw:MainWindow.RaConfigTip}"/>
 						<Grid ColumnDefinitions="*, Auto">
 							<ComboBox Name="comboConfig" Grid.Column="0" HorizontalAlignment="Stretch" IsTextSearchEnabled="True"
 							          ItemsSource="{Binding ConfigItems}" SelectedItem="{Binding ConfigSelectedItem}"
@@ -128,13 +128,33 @@
 						        Click="BtnMoreParams_OnClick"/>
 						<CheckBox Name="chkFull" VerticalAlignment="Center" Content="{x:Static tl:resMainView.chkFull}"
 						          IsChecked="{Binding BuildingLink.RaFullscreen}"
-						          ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaFullscreen_Tip}"/>
+						          ToolTip.Tip="{x:Static vw:MainWindow.RaFullscreenTip}"/>
 						<CheckBox Name="chkAccessi" VerticalAlignment="Center" Content="{x:Static tl:resMainView.chkAccessi}"
 						          IsChecked="{Binding BuildingLink.RaAccessibility}"
-						          ToolTip.Tip="{x:Static cl:ManagerRetroArch.RaAccessibility_Tip}"/>
+						          ToolTip.Tip="{x:Static vw:MainWindow.RaAccessibilityTip}"/>
 					</DockPanel>
 					
-					<!-- TODO: Summary of More Params -->
+					<ScrollViewer Classes="MicroScroller" AllowAutoHide="True" 
+					              VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Auto"
+					              FontSize="10" Foreground="{DynamicResource ComboBoxItemForegroundPointerOver}">
+						<StackPanel Orientation="Horizontal" Spacing="8" Margin="2,0,2,6">
+							<TextBlock IsVisible="{Binding BuildingLink.EnvironmentVariables.Count}">
+								<Run Text="{x:Static tl:resMainExtras.lblCat_EnvVar}"/>
+								<Run Text=":"/>
+								<Run Text="{Binding BuildingLink.EnvironmentVariables.Count}"/>
+							</TextBlock>
+							<TextBlock Text="{x:Static cl:ManagerRetroArch.Verbose_LongOpt}"
+							           IsVisible="{Binding BuildingLink.RaVerbose}"/>
+							<TextBlock Text="{x:Static cl:ManagerRetroArch.LoadMenuError_LongOpt}"
+							           IsVisible="{Binding BuildingLink.RaMenuOnError}"/>
+							<TextBlock IsVisible="{Binding BuildingLink.RaLogFile,
+							           Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+								<Run Text="{x:Static cl:ManagerRetroArch.LogFile_LongOpt}"/>
+								<Run Text="="/>
+								<Run Text="{Binding BuildingLink.RaLogFile}"/>
+							</TextBlock>
+						</StackPanel>
+					</ScrollViewer>
 					
 					<StackPanel Orientation="Vertical">
 						<!-- Select Link Output -->
