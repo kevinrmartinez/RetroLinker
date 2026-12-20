@@ -128,5 +128,53 @@ namespace RetroLinker.Translations {
                 return ResourceManager.GetString("Subsys_Help", resourceCulture);
             }
         }
+        
+        public static string VarDirectory_Help {
+            get {
+                return ResourceManager.GetString("VarDirectory_Help", resourceCulture);
+            }
+        }
+        
+        public static string VarAssets_Help {
+            get {
+                return ResourceManager.GetString("VarAssets_Help", resourceCulture);
+            }
+        }
+        
+        public static string VarAutoConfig_Help {
+            get {
+                return ResourceManager.GetString("VarAutoConfig_Help", resourceCulture);
+            }
+        }
+        
+        public static string VarCheats_Help {
+            get {
+                return ResourceManager.GetString("VarCheats_Help", resourceCulture);
+            }
+        }
+        
+        public static string VarDatabase_Help {
+            get {
+                return ResourceManager.GetString("VarDatabase_Help", resourceCulture);
+            }
+        }
+        
+        public static string VarSystem_Help {
+            get {
+                return ResourceManager.GetString("VarSystem_Help", resourceCulture);
+            }
+        }
+        
+        public static string VarVideoFilter_Help {
+            get {
+                return ResourceManager.GetString("VarVideoFilter_Help", resourceCulture);
+            }
+        }
+        
+        public static string VarVideoShader_Help {
+            get {
+                return ResourceManager.GetString("VarVideoShader_Help", resourceCulture);
+            }
+        }
     }
 }

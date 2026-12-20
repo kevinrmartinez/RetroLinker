@@ -35,11 +35,11 @@
                 
                 <Label Grid.Column="0" Grid.Row="0" Content="{x:Static tl:resMainExtras.lblSubsysCore}"
                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                <TextBox x:Name="txtCore" Grid.Column="1" Grid.Row="0" IsEnabled="False" Margin="0,3" Text="{Binding Core}"/>
+                <TextBox x:Name="txtCore" Grid.Column="1" Grid.Row="0" IsReadOnly="True" Margin="0,3" Text="{Binding Core}"/>
                     
                 <Label Grid.Column="0" Grid.Row="1" Content="{x:Static tl:resMainExtras.lblSubsysContent}"
                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
-                <TextBox x:Name="txtContent" Grid.Column="1" Grid.Row="1" IsEnabled="False" Margin="0,3" Text="{Binding CoreContent}"/>
+                <TextBox x:Name="txtContent" Grid.Column="1" Grid.Row="1" IsReadOnly="True" Margin="0,3" Text="{Binding CoreContent}"/>
                 
                 <st:DashDivider Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="2" Margin="0,3"/>
                     

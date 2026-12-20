@@ -2,7 +2,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:se="clr-namespace:RetroLinker.Models.Settings"
+             xmlns:cl="clr-namespace:RetroLinker.Models.CommandLine"
              xmlns:st="clr-namespace:RetroLinker.Styles"
              xmlns:tl="clr-namespace:RetroLinker.Translations"
              xmlns:vw="clr-namespace:RetroLinker.Views"
@@ -78,12 +78,11 @@
                     <DockPanel HorizontalSpacing="2">
                         <Button DockPanel.Dock="Right" Classes="textbox_inline browseFolder" CommandParameter="{x:Static vw:TextBoxActions.Browse}"
                                 Click="BtnEnvVars_OnClick"/>
-                        <!-- TODO: ToolTip for RA EnvVars -->
                         <ComboBox PlaceholderText="{x:Static tl:resMainExtras.plhEnvVar_Key}" IsEditable="True" 
                                   MinWidth="{StaticResource VariableMinWidth}"
                                   MaxWidth="{Binding HalfWidth, RelativeSource={RelativeSource AncestorType=vw:PopUpWindow}}"
                                   Text="{Binding NewEnvVar_Key}"
-                                  ItemsSource="{x:Static se:SettingsOps.RaEnvironmentVariables}"/>
+                                  ItemsSource="{x:Static cl:ManagerRetroArch.EnvironmentVariablesList}"/>
                         <TextBox PlaceholderText="{x:Static tl:resMainExtras.plhEnvVar_Val}" 
                                  Text="{Binding NewEnvVar_Value}"/>
                     </DockPanel>

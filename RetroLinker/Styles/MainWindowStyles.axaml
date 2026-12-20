@@ -61,7 +61,7 @@
                         <ToggleButton x:Name="PART_Lock" Grid.Column="0" Classes="LockToggle" 
                                       CommandParameter="{x:Static vw:UserListActions.Lock}"/>
                         <SelectableTextBlock x:Name="PART_TextKey" Grid.Column="1" Text="{Binding Key}" 
-                                             ToolTip.Tip="{Binding $self.Text}"/>
+                                             ToolTip.Tip="{Binding Tip}"/>
                         <TextBox x:Name="PART_TextValue" Grid.Column="2" Text="{Binding Value}" 
                                  ToolTip.Tip="{Binding $self.Text}"/>
                         <Button x:Name="PART_Trash" Grid.Column="3" Classes="textbox_inline trash" 

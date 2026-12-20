@@ -53,4 +53,28 @@
     <data name="Subsys_Help" xml:space="preserve">
         <value>Utiliza un subsistema del 'core' libretro.</value>
     </data>
+    <data name="VarDirectory_Help" xml:space="preserve">
+        <value>Especifique el directorio donde RetroArch busca los archivos de cores y de info, anulando el valor de la opción "libretro_directory" del archivo de configuración.</value>
+    </data>
+    <data name="VarAssets_Help" xml:space="preserve">
+        <value>Especifique el directorio donde RetroArch busca los recursos, anulando el valor de la opción "assets_directory" del archivo de configuración.</value>
+    </data>
+    <data name="VarAutoConfig_Help" xml:space="preserve">
+        <value>Especifique el directorio donde RetroArch busca los archivos de autoconfiguración de controles, anulando el valor de la opción "joypad_autoconfig_dir" del archivo de configuración.</value>
+    </data>
+    <data name="VarCheats_Help" xml:space="preserve">
+        <value>Especifique el directorio donde RetroArch busca los archivos de trampas, anulando el valor de la opción "cheat_database_path" del archivo de configuración.</value>
+    </data>
+    <data name="VarDatabase_Help" xml:space="preserve">
+        <value>Especifique el directorio donde RetroArch busca los archivos de bases de datos, anulando el valor de la opción "content_database_path" del archivo de configuración.</value>
+    </data>
+    <data name="VarSystem_Help" xml:space="preserve">
+        <value>Especifique el directorio donde RetroArch busca los archivos de sistema, anulando el valor de la opción "system_directory" del archivo de configuración.</value>
+    </data>
+    <data name="VarVideoFilter_Help" xml:space="preserve">
+        <value>Especifique el directorio donde RetroArch busca los archivos de filtros de video, anulando el valor de la opción "video_filter_dir" del archivo de configuración.</value>
+    </data>
+    <data name="VarVideoShader_Help" xml:space="preserve">
+        <value>Especifique el directorio donde RetroArch busca los archivos de sombreado de video, anulando el valor de la opción "video_shader_dir" del archivo de configuración.</value>
+    </data>
 </root>

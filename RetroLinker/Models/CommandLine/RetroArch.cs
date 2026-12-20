@@ -47,6 +47,15 @@ public static partial class ManagerRetroArch
     public const string Xd_Long = "xdelta";
     public const string Subsys_Long = "subsystem";
 
+    public const string VarDirectory = "LIBRETRO_DIRECTORY";
+    public const string VarAssets = "LIBRETRO_ASSETS_DIRECTORY";
+    public const string VarAutoConfig = "LIBRETRO_AUTOCONFIG_DIRECTORY";
+    public const string VarCheats = "LIBRETRO_CHEATS_DIRECTORY";
+    public const string VarDatabase = "LIBRETRO_DATABASE_DIRECTORY";
+    public const string VarSystem = "LIBRETRO_SYSTEM_DIRECTORY";
+    public const string VarVideoFilter = "LIBRETRO_VIDEO_FILTER_DIRECTORY";
+    public const string VarVideoShader = "LIBRETRO_VIDEO_SHADER_DIRECTORY";
+
     #endregion
 
     #region StaticOptions
@@ -70,6 +79,11 @@ public static partial class ManagerRetroArch
     public static readonly string Ips_LongOpt = FormattedLongOpt(Ips_Long);
     public static readonly string Xd_LongOpt = FormattedLongOpt(Xd_Long);
     public static readonly string Subsys_LongOpt = FormattedLongOpt(Subsys_Long);
+
+    public static IReadOnlyList<string> EnvironmentVariablesList { get; } = [
+        VarDirectory, VarAssets, VarAutoConfig, VarCheats,
+        VarDatabase, VarSystem, VarVideoFilter, VarVideoShader
+    ];
 
     #endregion
 

@@ -30,7 +30,7 @@
             <StackPanel DockPanel.Dock="Top" Orientation="Vertical">
                 <DockPanel>
                     <Label DockPanel.Dock="Left" VerticalAlignment="Center" Content="{x:Static tl:resMainExtras.lblAppendCurrentConf}"/>
-                    <TextBox Text="{Binding SelectedConfigFile, TargetNullValue=???}" IsEnabled="False"/>
+                    <TextBox Text="{Binding SelectedConfigFile, TargetNullValue=???}" IsReadOnly="True"/>
                 </DockPanel>
                 <Rectangle Height="8"/>
             </StackPanel>

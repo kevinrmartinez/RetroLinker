@@ -92,9 +92,9 @@ public partial class SubsystemsView : UserControl
     public SubsystemsView()
     {
         InitializeComponent();
-        Core = "[CORE]";
-        CoreContent = "rom.zip";
-        SubSystem = "[SUBSYSTEM]";
+        Core = RetroLinker.Styles.DummyData.DummyCore2;
+        CoreContent = RetroLinker.Styles.DummyData.GetDummyPath();
+        SubSystem = RetroLinker.Styles.DummyData.DummySubSystem;
         Arguments = RetroLinker.Styles.DummyData.DummyPathsList;
         _parentWindow = new MainWindow(true);
     }

@@ -81,8 +81,7 @@ public partial class PatchesView : UserControl
         InitializeComponent();
 
         _parentWindow = new MainWindow(true);
-        // TODO: Move to Dummy
-        CoreContent = "\"path/to/rom.bin\"";
+        CoreContent = RetroLinker.Styles.DummyData.GetDummyPath();
     }
 
     public PatchesView(MainWindow mainWindow)

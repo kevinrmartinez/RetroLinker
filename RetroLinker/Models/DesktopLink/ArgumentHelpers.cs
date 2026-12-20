@@ -73,11 +73,34 @@ public class ObservableAppendedConfigList : ObservableCollection<string>, IReadO
     public override string ToString() => string.Join(ParserUtils.SepPipe, this);
 }
 
-public record EnvironmentVariable(string Key, string Value) {
+public record EnvironmentVariable(string Key, string Value)
+{
+    public string Tip => GetLocalizedTip();
     public override string ToString() =>  $"{Key}{EnvSeparator}{Value}"; // Compatible with Windows and POSIX
     public string ToStringPws() =>  $"{ManagerLink.PwsEnvSetter}{Key}{EnvSeparator}{Value.WrapStringBetweenQuotes(doubleQuotes: false)}";
     public string ToStringBash() =>  $"{Key}{EnvSeparator}{Value.ConditionallyQuoteString(os: false, doubleQuotes: false)}";
     public override int GetHashCode() => Key.GetHashCode();
+
+    private string GetLocalizedTip()
+    {
+        var partB = Key switch
+        {
+            ManagerRetroArch.VarDirectory => Translations.resRaCommandLine.VarDirectory_Help,
+            ManagerRetroArch.VarAssets => Translations.resRaCommandLine.VarAssets_Help,
+            ManagerRetroArch.VarAutoConfig => Translations.resRaCommandLine.VarAutoConfig_Help,
+            ManagerRetroArch.VarCheats => Translations.resRaCommandLine.VarCheats_Help,
+            ManagerRetroArch.VarDatabase => Translations.resRaCommandLine.VarDatabase_Help,
+            ManagerRetroArch.VarSystem => Translations.resRaCommandLine.VarSystem_Help,
+            ManagerRetroArch.VarVideoFilter => Translations.resRaCommandLine.VarVideoFilter_Help,
+            ManagerRetroArch.VarVideoShader => Translations.resRaCommandLine.VarVideoShader_Help,
+            _ => string.Empty
+        };
+
+        var result = Key;
+        if (!string.IsNullOrEmpty(partB)) result += "\n" + partB;
+        Logger.Trace(result);
+        return result;
+    }
 
     private const char EnvSeparator = '=';
     private const int KeyIndex = 0;

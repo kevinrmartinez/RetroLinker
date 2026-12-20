@@ -302,7 +302,8 @@ public static class FileOps
         if (string.IsNullOrWhiteSpace(extension)) extension = ".tmp";
         if (!extension.StartsWith('.')) extension = extension.Insert(0, ".");
         var newFileName = new System.Text.StringBuilder();
-        newFileName.Append(DateTime.Now.ToString("yyyy-MM-dd_HHmmss")); // TODO: Culture sensitive
+        newFileName.Append(DateTime.Now.ToString("yyyy-MM-dd_HHmmss",
+            System.Globalization.DateTimeFormatInfo.InvariantInfo));
         newFileName.Append('_');
         newFileName.Append(Random.Shared.GetHexString(4, lowercase: true));
         newFileName.Append(extension);

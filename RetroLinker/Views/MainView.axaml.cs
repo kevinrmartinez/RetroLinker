@@ -28,7 +28,7 @@ using RetroLinker.Models.IO;
 using RetroLinker.Models.Settings;
 using RetroLinker.Translations;
 
-using AvaloniaTemplatedControl = Avalonia.Controls.Primitives.TemplatedControl;
+//using AvaloniaTemplatedControl = Avalonia.Controls.Primitives.TemplatedControl;
 using AvaloniaBitmap = Avalonia.Media.Imaging.Bitmap;
 
 namespace RetroLinker.Views;
@@ -303,7 +303,7 @@ public partial class MainView : UserControl
     }
 
     private void ApplyDragDropEvents() {
-        AvaloniaTemplatedControl[] templatedControls = [comboIcon, txtRADir, txtROMDir, comboConfig, txtLINKDir];
+        Avalonia.Controls.Primitives.TemplatedControl[] templatedControls = [comboIcon, txtRADir, txtROMDir, comboConfig, txtLINKDir];
         foreach (var control in templatedControls)
             DragDropHandler.AddEventsToControl(control, ControlBox_HandleInput);
     }

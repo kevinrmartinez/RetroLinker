@@ -24,6 +24,9 @@ namespace RetroLinker.Styles;
 public static class DummyData
 {
     private const string DummyFileName = "dummy.bin";
+    public const string DummyCore1 = "fceumm";
+    public const string DummyCore2 = "fbneo";
+    public const string DummySubSystem = "abc";
 
     public static ObservableCollection<string> DummyStrings { get; } = new()
     {
@@ -44,6 +47,8 @@ public static class DummyData
         new EnvironmentVariable("ReallyLongKey_A", "ReallyLongValue_A"),
         new EnvironmentVariable("ReallyLongKey_B", "ReallyLongValue_B"),
     };
+
+    public static string GetDummyPath(string fileName = DummyFileName) => FileOps.GetLocalizedExamplePath(fileName);
 
     public static ObservableCollection<string> DummyPathsList { get; } = FillPathsList();
 
@@ -69,8 +74,8 @@ public static class DummyData
         return arguments;
     }
 
-    public static RomPatchArgs DummyPatchArgs { get; } = new (RomPatchType.UPS, "\"path/to/romPatch.ups\"");
-    public static SubsystemArgs DummySubsysArgs { get; } = new ("abc", DummyPathsList);
+    public static RomPatchArgs DummyPatchArgs { get; } = new (RomPatchType.UPS, FileOps.GetLocalizedExamplePath("romPatch.ups"));
+    public static SubsystemArgs DummySubsysArgs { get; } = new (DummySubSystem, DummyPathsList);
     public static ObservableAppendedConfigList DummyAppendedConfigList { get; } = new(FillPathsList("dummy.conf"));
 
     public static void TestingThings()
