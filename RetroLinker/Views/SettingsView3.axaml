@@ -31,6 +31,7 @@
                                         Converter={x:Static ObjectConverters.IsNotNull}}"/>
                 </StackPanel>
                 <st:LightDivider/>
+                
                 <StackPanel Orientation="Horizontal" Spacing="10" IsVisible="{Binding !DesktopOs}">
                     <CheckBox Content="{x:Static tl:resSettingsWindow.chkLinuxAskRename}"
                               IsChecked="{Binding ViewLinuxAskRename}"/>
@@ -68,6 +69,7 @@
             <StackPanel>
                 <Label Content="{x:Static tl:resSettingsWindow.lblCat_MakeLinkCopy}"/>
                 <st:LightDivider/>
+                
                 <CheckBox x:Name="chkMakeLinkCopy"
                           Content="{x:Static tl:resSettingsWindow.chkMakeLinkCopy}"
                           IsChecked="{Binding ParentWindow.NewSettings.MakeLinkCopy}"/>
@@ -95,6 +97,7 @@
             <StackPanel x:Name="panelIcoOutputControls" IsEnabled="{Binding $parent.IsVisible}">
                 <Label Content="{x:Static tl:resSettingsWindow.lblCat_IcoOutput}"/> 
                 <st:LightDivider/>
+                
                 <Rectangle Height="4"/>
                 <TextBlock FontSize="10" TextWrapping="Wrap" Margin="3,0"
                            Text="{x:Static tl:resSettingsWindow.blcIcoOutout}"/>
@@ -132,7 +135,6 @@
 
         <!-- Windows Menu tile icon -->
         <Border Classes="section-box setting-group" IsVisible="{Binding DesktopOs}">
-            <!--  -->
             <StackPanel x:Name="panelTileIcon" IsEnabled="{Binding $parent.IsVisible}">
                 <Label Content="{x:Static tl:resSettingsWindow.lblCat_TileIcon}"/>
                 <st:LightDivider/>
@@ -173,6 +175,16 @@
                 </StackPanel>
             </StackPanel>
         </Border>
+        
+        <!-- TODO -->
+        <!-- <Border Classes="section-box setting-group" IsVisible="{Binding !DesktopOs}"> -->
+        <!--     <StackPanel IsEnabled="{Binding $parent.IsVisible}"> -->
+        <!--         <Label Content="Link Categories"/> -->
+        <!--         <st:LightDivider/> -->
+        <!--          -->
+        <!--         <st:UserStringList></st:UserStringList> -->
+        <!--     </StackPanel> -->
+        <!-- </Border> -->
 
     </StackPanel>
 </UserControl>

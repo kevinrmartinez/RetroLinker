@@ -28,7 +28,6 @@ using RetroLinker.Models.IO;
 using RetroLinker.Models.Settings;
 using RetroLinker.Translations;
 
-//using AvaloniaTemplatedControl = Avalonia.Controls.Primitives.TemplatedControl;
 using AvaloniaBitmap = Avalonia.Media.Imaging.Bitmap;
 
 namespace RetroLinker.Views;
@@ -255,6 +254,7 @@ public partial class MainView : UserControl
 
 
     // Fields
+    private static ShortcutBuilder? _wrkBuilder = null;
     private static readonly bool DesktopOs = App.PlatformOs;
     private readonly bool _isDesingner;   // Debug
     public const string RomPlaceholder = "Super_Tilt_Bro_(E).nes";
@@ -298,6 +298,7 @@ public partial class MainView : UserControl
 
         // Arguments should only load when above controls are ready
         ApplyArgs();
+        if (_wrkBuilder is { } builder) BuildingLink = builder;
 
         // TODO_MAYBE: Tutorial event for new users
     }
@@ -1034,9 +1035,11 @@ public partial class MainView : UserControl
     #endregion
 
     // CLOSING
-    public void DisposeResources() {
+    public void DisposeResources(bool keepBuildingLink = false)
+    {
         IconSelectedItem = ObservableIconItem.DefaultInstance;
         foreach (var iconItem in IconItems) iconItem.Dispose();
         IconItems.Clear();
+        if (keepBuildingLink) _wrkBuilder = BuildingLink;
     }
 }
