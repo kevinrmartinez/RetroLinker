@@ -114,7 +114,7 @@ public partial class MainWindow : Window
         // If ContBotton doesn't drop its transition during locale refresh, both transitions play at the same time
         var ogTransition = ContBotton.PageTransition;
         ContTop.Content = null;
-        PermaView?.DisposeResources();
+        PermaView?.DisposeResources(keepBuildingLink: true);
         PermaView = new MainView(this);
         ContBotton.PageTransition = null;
         ContBotton.Content = PermaView;

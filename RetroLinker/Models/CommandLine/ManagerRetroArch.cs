@@ -36,6 +36,7 @@ public static partial class ManagerRetroArch
     }
 
     [DynamicDependency(Utils.BasicPublicMembers, typeof(RetroArch))]
+    [DynamicDependency(Utils.BasicPublicMembers, typeof(Translations.resRaCommandLine))]
     public static string RetroArchCommandBuilder(IShortcutParameters link)
     {
         _userLinkParameters = link;
@@ -64,6 +65,7 @@ public static partial class ManagerRetroArch
     public static IShortcutParameters RetroArchCommandParser(string command) => RetroArchCommandParser(command.SplitArgs());
 
     [DynamicDependency(Utils.BasicPublicMembers, typeof(RetroArch))]
+    [DynamicDependency(Utils.BasicPublicMembers, typeof(Translations.resRaCommandLine))]
     public static IShortcutParameters RetroArchCommandParser(string[] commandArray)
     {
         var parsed = RetroLinkerParser.ParseArguments<RetroArch>(commandArray);

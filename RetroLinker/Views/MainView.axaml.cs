@@ -43,7 +43,7 @@ public partial class MainView : UserControl
             nameof(BuildingLink),
             view => view.BuildingLink);
 
-    public ShortcutBuilder BuildingLink { get; private set => SetAndRaise(BuildingLinkProperty, ref field, value); } = new();
+    public ShortcutBuilder BuildingLink { get; private set => SetBuildingLink(value, ref field); } = new();
 
     public static readonly DirectProperty<MainView, bool> ContentlessRomProperty =
         AvaloniaProperty.RegisterDirect<MainView, bool>(
@@ -200,7 +200,8 @@ public partial class MainView : UserControl
         set {
             // if (value is null) return;
             if (!IconItems.Contains(value)) {
-                Logger.Warn($"IconItem '{value?.ToString() ?? App.NullStr} [{value?.FilePath}]' was set as '{nameof(IconSelectedItem)}', " +
+                if (_viewDisposed) return;
+                Logger.Warn($"IconItem '{value} [{value.FilePath}]' was set as '{nameof(IconSelectedItem)}', " +
                                $"but it's not in the {nameof(IconItems)} list.");
                 return;
             }
@@ -254,7 +255,7 @@ public partial class MainView : UserControl
 
 
     // Fields
-    private static ShortcutBuilder? _wrkBuilder = null;
+    private static ShortcutBuilder? _wrkBuilder;
     private static readonly bool DesktopOs = App.PlatformOs;
     private readonly bool _isDesingner;   // Debug
     public const string RomPlaceholder = "Super_Tilt_Bro_(E).nes";
@@ -262,6 +263,7 @@ public partial class MainView : UserControl
     public static readonly string RaExecPlaceholder = (DesktopOs) ? App.RetroBin + FileOps.WinPeExtExe : App.RetroBin;
     public static readonly string OutputPlaceholder = RenamePlaceholder + FileOps.GetOutputExt(DesktopOs);
     private string _oldDefRaExec = string.Empty;
+    private bool _viewDisposed = false;
     // private string DefLinRAIcon;
 
     #region LOAD OPS
@@ -298,7 +300,11 @@ public partial class MainView : UserControl
 
         // Arguments should only load when above controls are ready
         ApplyArgs();
-        if (_wrkBuilder is { } builder) BuildingLink = builder;
+        if (_wrkBuilder is { } builder) {
+            var contentlessValue = ContentlessRom;
+            BuildingLink = builder;
+            ContentlessRom = contentlessValue;
+        }
 
         // TODO_MAYBE: Tutorial event for new users
     }
@@ -368,6 +374,29 @@ public partial class MainView : UserControl
     #region Functions
 
     // Props Function
+    private void SetBuildingLink(ShortcutBuilder builder, ref ShortcutBuilder builderField)
+    {
+        var outPath = builder.OutputPath;
+        var friendlyName = builder.FriendlyName;
+        SetAndRaise(BuildingLinkProperty, ref builderField, builder);
+        // Binding behavior overwrites the OutputPath on Linux, we force it back here
+        BuildingLink.SetOutputPathAndFriendlyName(outPath, friendlyName);
+        RaisePropertyChanged(UserRaCoreProperty, string.Empty, string.Empty);
+        RaisePropertyChanged(OutputFullPathProperty, string.Empty, string.Empty);
+        // Is Contentless?
+        ContentlessRom = string.IsNullOrWhiteSpace(builder.RaRom);
+        // Set config
+        if (builder.RaConfig is not null) comboConfig_Set(builder.RaConfig);
+        // Set Icon
+        var defaultIcon = (DesktopOs) ? builder.RaExecutable : App.RetroBin;
+        if (builder.IconPath == defaultIcon || builder.IconPath == string.Empty)
+            IconSource = UserIconSource.Default;
+        else {
+            IconSource = UserIconSource.Custom;
+            IconPath_Set(builder.IconPath);
+        }
+    }
+    
     private void SetSettings(Settings settings) {
         // TODO: This is a temporal workaround, this should be eliminated when a global Settings is implemented
         Settings = settings;
@@ -448,22 +477,6 @@ public partial class MainView : UserControl
         {
             ArgumentNullException.ThrowIfNull(_newBuildingLinkParams);
             BuildingLink = new ShortcutBuilder(_newBuildingLinkParams);
-            // Binding behavior overwrites the OutputPath on Linux, we force it back here
-            BuildingLink.SetOutputPathAndFriendlyName(_newBuildingLinkParams.OutputPath, _newBuildingLinkParams.FriendlyName);
-            RaisePropertyChanged(UserRaCoreProperty, string.Empty, string.Empty);
-            RaisePropertyChanged(OutputFullPathProperty, string.Empty, string.Empty);
-            // Is Contentless?
-            ContentlessRom = string.IsNullOrWhiteSpace(BuildingLink.RaRom);
-            // Set config
-            if (BuildingLink.RaConfig is not null) comboConfig_Set(BuildingLink.RaConfig);
-            // Set Icon
-            var defaultIcon = (DesktopOs) ? BuildingLink.RaExecutable : App.RetroBin;
-            if (BuildingLink.IconPath == defaultIcon || BuildingLink.IconPath == string.Empty)
-                IconSource = UserIconSource.Default;
-            else {
-                IconSource = UserIconSource.Custom;
-                IconPath_Set(BuildingLink.IconPath);
-            }
             Logger.Info($"Loaded existing link from file '{BuildingLink.OutputPath}'");
         }
         catch (Exception ex)
@@ -520,7 +533,7 @@ public partial class MainView : UserControl
     // REWRITE: Move to Settings object
     bool IsRenameInactive() => Settings is { AlwaysAskOutput: true, TileIcoPath: null };
 
-    bool IsLinuxRenameAuto() => Settings.LinuxAskRename || Settings.LinuxAlwaysRename;
+    // bool IsLinuxRenameAuto() => Settings.LinuxAskRename || Settings.LinuxAlwaysRename;
 
     void LockControls(bool lockControls) => this.IsEnabled = !lockControls;
 
@@ -1037,8 +1050,12 @@ public partial class MainView : UserControl
     // CLOSING
     public void DisposeResources(bool keepBuildingLink = false)
     {
+        _viewDisposed = true;
         IconSelectedItem = ObservableIconItem.DefaultInstance;
-        foreach (var iconItem in IconItems) iconItem.Dispose();
+        foreach (var iconItem in IconItems) {
+            if (iconItem.Equals(ObservableIconItem.DefaultInstance)) continue;
+            iconItem.Dispose();
+        }
         IconItems.Clear();
         if (keepBuildingLink) _wrkBuilder = BuildingLink;
     }

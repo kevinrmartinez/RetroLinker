@@ -121,7 +121,7 @@ public partial class AppendView : UserControl
     {
         if (configFilePath == string.Empty) return false;
         if (AppendPaths.Contains(configFilePath)) return false;
-        AppendPaths.Add(configFilePath);
+        AppendPaths.Add(configFilePath.ConditionallyQuoteString());
         return true;
     }
 
