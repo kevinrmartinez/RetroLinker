@@ -199,33 +199,40 @@
 							<DockPanel>
 								<Label DockPanel.Dock="Top" FontSize="10" FontWeight="Bold" Margin="0" Padding="0"
 								       Content="{x:Static tl:resMainView.lblTileIcon}"/>
-								<StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Spacing="12">
-									<CheckBox x:Name="chkTextOnTile" IsChecked="{Binding BuildingLink.TileIcoNameVisible}">
-										<StackPanel Orientation="Horizontal">
-											<TextBlock Text="{x:Static tl:resMainView.chkNameOnTile}"/>
-											<Rectangle Width="3"/>
-											<st:IconFontWithTip FontSize="16" IconValue="fa7-image" ToolTip.Placement="Right">
-												<st:IconFontWithTip.Tip><Image Source="../Assets/Images/TileIcon_NameOFF_NameON_x1.5.png"/></st:IconFontWithTip.Tip>
-											</st:IconFontWithTip>
-										</StackPanel>
-									</CheckBox>
 								
-									<ToggleSwitch x:Name="swtTextOnTileColor" IsEnabled="{Binding #chkTextOnTile.IsChecked}" 
-									              OnContent="{x:Static tl:resMainView.swtTextOnTileColor_On}" 
-									              OffContent="{x:Static tl:resMainView.swtTextOnTileColor_Off}"
-									              IsChecked="{Binding !BuildingLink.TileIcoNameDark}"/>
+								<Grid ColumnDefinitions="*,Auto,*">
+									<WrapPanel Grid.Column="0" ItemSpacing="12" Orientation="Horizontal" Margin="3,0">
+										<CheckBox x:Name="chkTextOnTile" DockPanel.Dock="Top" 
+										          IsChecked="{Binding BuildingLink.TileIcoNameVisible}">
+											<StackPanel Orientation="Horizontal">
+												<TextBlock Text="{x:Static tl:resMainView.chkNameOnTile}"/>
+												<Rectangle Width="3"/>
+												<st:IconFontWithTip FontSize="16" IconValue="fa7-image" ToolTip.Placement="Right">
+													<st:IconFontWithTip.Tip><Image Source="../Assets/Images/TileIcon_NameOFF_NameON_x1.5.png"/></st:IconFontWithTip.Tip>
+												</st:IconFontWithTip>
+											</StackPanel>
+										</CheckBox>
 								
-									<Rectangle VerticalAlignment="Stretch" StrokeThickness="1" 
+										<ToggleSwitch x:Name="swtTextOnTileColor" DockPanel.Dock="Bottom" 
+										              IsEnabled="{Binding #chkTextOnTile.IsChecked}" 
+										              OnContent="{x:Static tl:resMainView.swtTextOnTileColor_On}" 
+										              OffContent="{x:Static tl:resMainView.swtTextOnTileColor_Off}"
+										              IsChecked="{Binding !BuildingLink.TileIcoNameDark}"/>
+									</WrapPanel>
+								
+									<Rectangle Grid.Column="1" VerticalAlignment="Stretch" StrokeThickness="1"
 									           Stroke="{DynamicResource SystemControlForegroundBaseMediumBrush}"/>
 								
-									<ToggleSwitch OffContent="{x:Static tl:resMainView.swtTileIcoAllUsers_Off}" 
-									              OnContent="{x:Static tl:resMainView.swtTileIcoAllUsers_On}"
-									              IsChecked="{Binding TileIconAllUsers}"/>
+									<WrapPanel Grid.Column="2" ItemSpacing="12" Orientation="Horizontal" Margin="3,0">
+										<ToggleSwitch OffContent="{x:Static tl:resMainView.swtTileIcoAllUsers_Off}" 
+										              OnContent="{x:Static tl:resMainView.swtTileIcoAllUsers_On}"
+										              IsChecked="{Binding TileIconAllUsers}"/>
 								
-									<CheckBox Content="{x:Static tl:resGeneric.genOverwrite}" 
-									          ToolTip.Tip="{x:Static tl:resMainView.tipTileIcoOverwrite}"
-									          IsChecked="{Binding BuildingLink.TileIcoOverwrite}"/>
-								</StackPanel>
+										<CheckBox Content="{x:Static tl:resGeneric.genOverwrite}" 
+										          ToolTip.Tip="{x:Static tl:resMainView.tipTileIcoOverwrite}"
+										          IsChecked="{Binding BuildingLink.TileIcoOverwrite}"/>
+									</WrapPanel>
+								</Grid>
 							</DockPanel>
 						</Border>
 					</StackPanel>

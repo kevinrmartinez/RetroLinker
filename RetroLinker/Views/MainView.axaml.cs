@@ -63,22 +63,23 @@ public partial class MainView : UserControl
         }
     }
 
-    public static readonly DirectProperty<MainView, string> UserRaCoreProperty =
-        AvaloniaProperty.RegisterDirect<MainView, string>(
+    public static readonly DirectProperty<MainView, string?> UserRaCoreProperty =
+        AvaloniaProperty.RegisterDirect<MainView, string?>(
             nameof(UserRaCore),
             view => view.UserRaCore,
-            (view, value) => view.UserRaCore = value);
+            (view, value) => view.UserRaCore = value,
+            defaultBindingMode: Avalonia.Data.BindingMode.TwoWay);
 
-    public string UserRaCore
+    public string? UserRaCore
     {
-        get => BuildingLink.RaCore;
+        get;
         set
         {
-            BuildingLink.RaCore = value;
+            BuildingLink.RaCore = value ?? string.Empty;
+            SetAndRaise(UserRaCoreProperty, ref field, value);
             if (DesktopOs || string.IsNullOrWhiteSpace(BuildingLink.FriendlyName)
                           || BuildingLink.CustomEntryName.GetValueOrDefault()) return;
             OutputFriendlyName = BuildingLink.FriendlyName;
-            RaisePropertyChanged(UserRaCoreProperty, string.Empty, value);
         }
     }
 
@@ -239,6 +240,7 @@ public partial class MainView : UserControl
         _isDesingner = true;
         Settings =  new Settings();
         // Settings.TileIcoPath = "mmmmmmm";
+        // Settings.LanguageLocale = "es_ES";
         BuildingLink.RaRomPatch = RetroLinker.Styles.DummyData.DummyPatchArgs;
         BuildingLink.RaCoreSubsystem = RetroLinker.Styles.DummyData.DummySubsysArgs;
         BuildingLink.RaAppendedConfig = RetroLinker.Styles.DummyData.DummyAppendedConfigList;
@@ -381,7 +383,7 @@ public partial class MainView : UserControl
         SetAndRaise(BuildingLinkProperty, ref builderField, builder);
         // Binding behavior overwrites the OutputPath on Linux, we force it back here
         BuildingLink.SetOutputPathAndFriendlyName(outPath, friendlyName);
-        RaisePropertyChanged(UserRaCoreProperty, string.Empty, string.Empty);
+        UserRaCore = builder.RaCore;
         RaisePropertyChanged(OutputFullPathProperty, string.Empty, string.Empty);
         // Is Contentless?
         ContentlessRom = string.IsNullOrWhiteSpace(builder.RaRom);
@@ -396,7 +398,7 @@ public partial class MainView : UserControl
             IconPath_Set(builder.IconPath);
         }
     }
-    
+
     private void SetSettings(Settings settings) {
         // TODO: This is a temporal workaround, this should be eliminated when a global Settings is implemented
         Settings = settings;
@@ -666,10 +668,10 @@ public partial class MainView : UserControl
             // REQUIRED FIELDS CHECKS
             PopUpGenericContent popUpContent;
             GenericPopUpType popUpType;
-            if ((!string.IsNullOrEmpty(BuildingLink.RaExecutable))
-                && (!string.IsNullOrEmpty(BuildingLink.RaRom))
-                && (!string.IsNullOrEmpty(BuildingLink.RaCore))
-                && (!string.IsNullOrEmpty(BuildingLink.OutputPath)))
+            if ((!string.IsNullOrWhiteSpace(BuildingLink.RaExecutable))
+                && (!string.IsNullOrWhiteSpace(BuildingLink.RaRom))
+                && (!string.IsNullOrWhiteSpace(BuildingLink.RaCore))
+                && (!string.IsNullOrWhiteSpace(BuildingLink.OutputPath)))
             {
                 Logger.Trace("All fields for link creation have been accepted.");
                 var outputLink = new ShortcutWriter(BuildingLink);
