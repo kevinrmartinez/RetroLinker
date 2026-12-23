@@ -1,6 +1,6 @@
 ﻿/*
     RetroLinker: A .NET GUI application to help create desktop links of games running on RetroArch.
-    Copyright (C) 2023  Kevin Rafael Martinez Johnston
+    Copyright (C) 2023-2026 Kevin Rafael Martinez Johnston
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -19,10 +19,11 @@
 using System;
 using System.Linq;
 using System.Reflection;
+using System.Threading.Tasks;
 using Avalonia;
 using Optris.Icons.Avalonia;
 using Optris.Icons.Avalonia.FontAwesome7;
-using RetroLinker.Models;
+using RetroLinker.Models.IO;
 
 namespace RetroLinker.Desktop;
 
@@ -31,21 +32,23 @@ class Program
     // https://anthonysimmon.com/programmatically-elevate-dotnet-app-on-any-platform/
     // pkexec
     // Fields
-    private const string EmpryValue = "N/A";
+    private const string EmptyValue = "N/A";
     private const string KeyBuildDate = "BuildDateUTC";
     private static readonly Assembly AppAssembly = typeof(Program).Assembly;
     private static readonly AssemblyName AppAssemblyName = AppAssembly.GetName();
-    private static readonly string AppName = AppAssemblyName.Name ?? EmpryValue;
-    private static readonly string AppVersionFull = AppAssembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? EmpryValue;
+    private static readonly string AppName = AppAssemblyName.Name ?? EmptyValue;
+    private static readonly string AppVersionFull = AppAssembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion ?? EmptyValue;
     private static readonly string[] AppVersionSplit = AppVersionFull.Split('+');
     private static readonly string AppVersion = (AppVersionSplit.Length > 1)
         ? AppVersionSplit[Index.Start]
-        : AppAssemblyName.Version?.ToString(3) ?? EmpryValue;
-    
+        : AppAssemblyName.Version?.ToString(3) ?? EmptyValue;
+
     private static readonly string LogFileName = $"{AppName}.log";
-    // private static readonly string LogFile = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, LogFileName);
-    private static readonly string LogFileBak = $"{LogFileName}.bak";
+    private static readonly string LogFile = FileOps.CombineInputsIntoPath(AppDomain.CurrentDomain.BaseDirectory, LogFileName);
+    private static readonly string LogFileBakName = $"{LogFileName}.bak";
+    private static readonly string LogFileBak = FileOps.CombineInputsIntoPath(AppDomain.CurrentDomain.BaseDirectory, LogFileBakName);
     private const string LogDebug = "debug";
+    private static readonly string[] DebugNames = [LogDebug, $"{LogDebug}.txt"];
 
     #region APP
 
@@ -56,12 +59,27 @@ class Program
     public static int Main(string[] args)
     {
         SetUpLogger();
-        Logger.LogInfo($"{AppName} v{AppVersion}");
-        
-        Logger.LogDebg("Starting AvaloniaApp");
-        
-        // TODO: Subscribe to more Avalonia error handlers/detectors
-        //  https://docs.avaloniaui.net/docs/app-development/setting-unhandled-exceptions
+        Logger.Info($"{AppName} v{AppVersion}");
+
+        // For exceptions on non-UI threads that are not task-based
+        AppDomain.CurrentDomain.UnhandledException += (sender, e) =>
+        {
+            var exception = e.ExceptionObject as Exception;
+            var message = $"Unhandled domain exception (terminating: {e.IsTerminating})";
+            var snd = sender?.ToString() ?? "NULL";
+            Logger.Crit(message, snd);
+            Logger.Crit(exception);
+            if (e.IsTerminating) Logger.Close();
+        };
+
+        // For exceptions thrown inside Task.Run or other async operations that are never awaited or observed
+        TaskScheduler.UnobservedTaskException += (sender, e) => {
+            Logger.Error("An unobserved task exception occured:");
+            Logger.Error(e.Exception);
+            e.SetObserved();
+        };
+
+        Logger.Trace("Starting AvaloniaApp");
 #if DEBUG
         // If the Try-Catch is used during debugging, the program will successfully exit whenever something crashes,
         // Invalidating the purpose of the debugger lol
@@ -69,19 +87,18 @@ class Program
             .StartWithClassicDesktopLifetime(args);
 #else
         int appExit = 1;
-        // Try-Catch is used to print the Exception to log, and then close the log.
-        try {
-            // I think that every exception that happens while the app is running can be capture here, thrusting that 
-            // the 'Program' class doesn't cause exceptions.
-            appExit = BuildAvaloniaApp()
-                .StartWithClassicDesktopLifetime(args);
+        // For exceptions that forces the UI to stop
+        try
+        {
+            appExit = BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
         }
-        catch (Exception e) {
-            Logger.LogCrit($"{AppName} has crashed to desktop with the following error:");
-            Logger.LogCrit(e);
+        catch (Exception e)
+        {
+            Logger.Crit($"{AppName} has crashed to desktop with the following error:");
+            Logger.Crit(e);
         }
 #endif
-        
+
         // App Closing
         Logger.Close();
         return appExit;
@@ -91,52 +108,70 @@ class Program
     public static AppBuilder BuildAvaloniaApp()
     {
         IconProvider.Current.Register<FontAwesome7IconProvider>();
-        return AppBuilder.Configure<App>()
+        var builder = AppBuilder.Configure<App>()
             .UsePlatformDetect()
             .AfterSetup(AppCallback)
 #if DEBUG
             .LogToTrace()
 #endif
             .WithInterFont();
+
+        if (OperatingSystem.IsLinux() && Environment.GetEnvironmentVariable("WAYLAND_EXPERIMENTAL") is not null) {
+            builder = builder.UseWayland();
+        }
+
+        return builder;
     }
 
     private static void AppCallback(AppBuilder obj) {
-        var instance = (App?)obj.Instance;
+        var instance = obj.Instance as App;
         instance?.SetAppInfo(GetAppInfo());
     }
 
     #endregion
-    
+
     // Logging
     private static void SetUpLogger()
     {
-        if (FileOps.LogFileIsWritable(LogFileName))
+        if (FileOps.LogFileIsWritable(LogFile))
         {
-            Logger.SetLogFile(LogFileName);
-            var bakFullName =
-                FileOps.CombineMultipleInputs(FileOps.GetDirFromPath(Logger.LogFile) ?? FileOps.BaseDir, LogFileBak);
-            if (FileOps.PathAlreadyExistsAndNotEmpty(Logger.LogFile))
-            {
-                if (FileOps.PathAlreadyExists(bakFullName)) FileOps.DeleteFile(bakFullName);
-                FileOps.MoveFile(Logger.LogFile, bakFullName);
+            Logger.SetLogFile(LogFile);
+            if (FileOps.PathAlreadyExistsAndNotEmpty(Logger.LogFile)) {
+                if (FileOps.PathAlreadyExists(LogFileBak)) FileOps.DeleteFile(LogFileBak);
+                FileOps.MoveFile(Logger.LogFile, LogFileBak);
             }
         }
 
 #if DEBUG
-        Logger.DebugTracing = true;
+        Logger.SetDebugTracing(true);
+        Logger.Debug("Running with DEBUG compiler flag");
 #else
-        Logger.DebugTracing = IsDebugTracing();
+        Logger.SetDebugTracing(IsDebugTracing());
 #endif
         Logger.AutoFlush = true;
     }
 
-    private static bool IsDebugTracing() {
+    private static bool IsDebugTracing()
+    {
+        if (AppVersion.Contains("-dev")) {
+            Logger.Debug("Running a development build; DEBUG enabled");
+            return true;
+        }
         var files = FileOps.GetFilesInDirectory(FileOps.BaseDir, $"{LogDebug}");
         if (files.Count == 0) return false;
-        string[] names = [LogDebug, $"{LogDebug}.txt"];
-        return files.Any(fsi => names.Contains(fsi.Name.ToLowerInvariant()));
+        var debug = files.Any(CompareName);
+        if (debug) Logger.Debug("Running with a debug file; DEBUG enabled");
+        return debug;
+
+        bool CompareName(System.IO.FileInfo fileInfo)
+        {
+            foreach (var name in DebugNames)
+                if (name.Equals(fileInfo.Name, StringComparison.InvariantCultureIgnoreCase))
+                    return true;
+            return false;
+        }
     }
-    
+
     // AppInfo
     private static DateTime? GetBuildDateOfAssembly()
     {
@@ -149,21 +184,21 @@ class Program
         if (long.TryParse(buildDateAtt, out var buildDateTicks)) {
             return DateTime.FromBinary(buildDateTicks);     // Date is set in UTC
         }
-        
-        Logger.LogWarn("App build bate was requested, but it could not be accessed");
+
+        Logger.Warn("App build bate was requested, but it could not be accessed");
         return null;
     }
 
     private static string? GetGitHashOfRepo() {
         if (AppVersionSplit.Length > 1) return AppVersionSplit[1];
-        
-        Logger.LogWarn("Hash of git repo was requested, but it could not be accessed");
+
+        Logger.Warn("Hash of git repo was requested, but it could not be accessed");
         return null;
     }
 
     private static AppInformation GetAppInfo()
     {
-        var isRunningAdmin = OperatingSystem.IsWindows() 
+        var isRunningAdmin = OperatingSystem.IsWindows()
             ? Models.Windows.NativeAccess.IsWindowsProcessElevated()
             : Models.Linux.NativeAccess.IsUnixProcessElevated();
         var fullName = AppAssemblyName.FullName;

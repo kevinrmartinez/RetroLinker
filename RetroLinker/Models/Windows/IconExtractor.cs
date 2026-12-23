@@ -25,12 +25,9 @@
  *  SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
 using System.Runtime.InteropServices;
-using System.Runtime.Versioning;
 using System.Text;
 
 namespace RetroLinker.Models.Windows
@@ -63,19 +60,12 @@ namespace RetroLinker.Models.Windows
         /// <summary>
         /// Gets the full path of the associated file.
         /// </summary>
-        public string FileName
-        {
-            get;
-            private set;
-        }
+        public string FileName { get; private set; }
 
         /// <summary>
         /// Gets the count of the icons in the associated file.
         /// </summary>
-        public int Count
-        {
-            get { return iconData.Length; }
-        }
+        public int Count => iconData.Length;
 
         /// <summary>
         /// Initializes a new instance of the IconExtractor class from the specified file name.

@@ -1,6 +1,6 @@
 /*
     RetroLinker: A .NET GUI application to help create desktop links of games running on RetroArch.
-    Copyright (C) 2025  Kevin Rafael Martinez Johnston
+    Copyright (C) 2023-2026 Kevin Rafael Martinez Johnston
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -16,20 +16,20 @@
     along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-namespace RetroLinker.Models;
+namespace RetroLinker;
 
 public class AppInformation(
     string fullName,
     string name,
     string version,
     bool isRunningAdmin,
-    System.DateTime? buildDate = null,
+    DateTime? buildDate = null,
     string? gitHash = null)
 {
     public string FullName { get; } = fullName;
     public string Name { get; } = name;
     public string Version { get; } = version;
-    public System.DateTime? BuildDate { get; } = buildDate;
+    public DateTime? BuildDate { get; } = buildDate;
     public string? GitHash { get; } = gitHash;
     public bool IsRunningAdmin { get; } = isRunningAdmin;
 
@@ -39,15 +39,15 @@ public class AppInformation(
     public string ToStringLines()
     {
         const string noData = "No Data";
-        var finalDate = BuildDate?.ToString("O") ?? noData;
+        var finalDate = BuildDate?.ToString("O", System.Globalization.CultureInfo.InvariantCulture) ?? noData;
         var finalGitHash = GitHash ?? noData;
         return $"""
-                FullName  {FullName}
-                Name      {Name}
-                Version   {Version}
-                Admin     {IsRunningAdmin}
-                BuildDate {finalDate}
-                Git Hash  {finalGitHash}
+                   FullName  {FullName}
+                   Name      {Name}
+                   Version   {Version}
+                   Admin     {IsRunningAdmin}
+                   BuildDate {finalDate}
+                   Git Hash  {finalGitHash}
                """;
     }
 }

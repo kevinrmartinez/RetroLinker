@@ -9,8 +9,8 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <AssemblyName>RetroLinker</AssemblyName>
     <Description>A .NET GUI application to help create desktop links of games running on RetroArch.</Description>
-    <VersionPrefix>0.8.1</VersionPrefix>
-    <!--<VersionSuffix>dev</VersionSuffix>-->
+    <VersionPrefix>0.9</VersionPrefix>
+    <!-- <VersionSuffix>dev</VersionSuffix> -->
     <PlatformTarget>x64</PlatformTarget>
     <Configurations>Debug;Release;ReleaseAoT</Configurations>
     <Platforms>AnyCPU</Platforms>
@@ -19,24 +19,27 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'" />
 
   <PropertyGroup Condition="'$(Configuration)'=='ReleaseAoT'">
+    <DefineConstants>TRACE;RELEASE</DefineConstants>
+    <Optimize>true</Optimize>
+    <PlatformTarget>AnyCPU</PlatformTarget>
     <!-- https://docs.avaloniaui.net/docs/deployment/native-aot -->
     <!-- Add to all projects/libraries in use, to ensure AOT compatibility -->
     <IsAotCompatible>true</IsAotCompatible>
     <VerifyReferenceAotCompatibility>true</VerifyReferenceAotCompatibility>
     <PublishAot>true</PublishAot>
     <DebugSymbols>false</DebugSymbols>
-    <DefineConstants>TRACE;RELEASE</DefineConstants>
-    <Optimize>true</Optimize>
-    <PlatformTarget>AnyCPU</PlatformTarget>
+    <!-- These two generate files for analysing the AoT build -->
+    <IlcGenerateMstatFile>true</IlcGenerateMstatFile>
+    <IlcGenerateDgmlFile>true</IlcGenerateDgmlFile>
   </PropertyGroup>
   
   <ItemGroup>
-    <PackageReference Include="Avalonia.Desktop" Version="12.1.2" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Wayland" Version="12.2.2" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\RetroLinker\RetroLinker.csproj" />
-    <TrimmerRootAssembly Include="RetroLinker" />
   </ItemGroup>
 
   <ItemGroup>

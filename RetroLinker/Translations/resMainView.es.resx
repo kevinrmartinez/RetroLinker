@@ -15,7 +15,7 @@
         <value>Ejecutable de RetroArch</value>
     </data>
     <data name="lblROMDir" xml:space="preserve">
-        <value>Directorio de la ROM</value>
+        <value>Ruta de la ROM</value>
     </data>
     <data name="chkContentless" xml:space="preserve">
         <value>Sin Contenido</value>
@@ -32,14 +32,14 @@
     <data name="lblLinkDeskDir" xml:space="preserve">
         <value>Directorio del Desktop</value>
     </data>
-    <data name="lblDesc" xml:space="preserve">
+    <data name="lblDesc_Win" xml:space="preserve">
         <value>Descripcion del Shortcut</value>
     </data>
     <data name="txtDesc_mark" xml:space="preserve">
-        <value>Juega Super Mario Bros. en RetroArch</value>
+        <value>Juega Super Tilt Bro. en RetroArch</value>
     </data>
-    <data name="tipDesc" xml:space="preserve">
-        <value>Agrega una descripcion al shortcut que se creará</value>
+    <data name="tipDesc_Win" xml:space="preserve">
+        <value>Agrega una descripcion para el nuevo Shortcut</value>
     </data>
     <data name="lblICON" xml:space="preserve">
         <value>Seleccion de Icono</value>
@@ -151,5 +151,17 @@
     </data>
     <data name="popNoOutput_Mess" xml:space="preserve">
         <value>Ningun link fue creado!\nEste no es un comportamiento esperado, por favor contacte al mantainer en GitHub!</value>
+    </data>
+    <data name="lblDesc_Lin" xml:space="preserve">
+        <value>Comentario del Shortcut</value>
+    </data>
+    <data name="tipDesc_Lin" xml:space="preserve">
+        <value>Agrega un comentario para el nuevo Shortcut</value>
+    </data>
+    <data name="tipCore_A" xml:space="preserve">
+        <value>El parametro puede ser uno de los siguientes:</value>
+    </data>
+    <data name="tipCore_B" xml:space="preserve">
+        <value>&lt;nombre_del_core&gt;</value>
     </data>
 </root>

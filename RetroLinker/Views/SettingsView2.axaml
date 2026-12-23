@@ -2,13 +2,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-             xmlns:vw="using:RetroLinker.Views"
-             xmlns:cc="using:RetroLinker.Styles"
+             xmlns:i="https://github.com/projektanker/icons.avalonia"
+             xmlns:st="clr-namespace:RetroLinker.Styles"
              xmlns:lc="clr-namespace:RetroLinker.Translations"
+             xmlns:vw="clr-namespace:RetroLinker.Views"
              mc:Ignorable="d" d:DesignWidth="750" d:DesignHeight="550"
              x:Class="RetroLinker.Views.SettingsView2"
-             x:DataType="vw:SettingsView2"
-             x:CompileBindings="True">
+             x:DataType="vw:SettingsView2" DataContext="{Binding $self}">
 	
 	<UserControl.Styles>
 		<StyleInclude Source="/Styles/SettingsStyles.axaml"/>
@@ -18,39 +18,41 @@
         <!-- CONTENT -->
         <StackPanel Grid.Row="0">
             <!-- USER ASSETS -->
-			<Border Classes="SettingCatg">
+			<Border Classes="section-box setting-group">
 				<StackPanel>
 					<Label Content="{x:Static lc:resSettingsWindow.lblCat_AserAssets}"/>
-					<Rectangle HorizontalAlignment="Stretch" Stroke="Gray" StrokeThickness="0.5"/>
+					<st:LightDivider/>
 					<TextBlock TextWrapping="Wrap" FontSize="12" 
 					           Text="{x:Static lc:resSettingsWindow.blcUserAssets}"/>
 					<Grid Margin="1,3" ColumnDefinitions="*, Auto, Auto">
-						<TextBox x:Name="txtUserAssets" Grid.Column="0" HorizontalAlignment="Stretch" IsReadOnly="True"
+						<TextBox x:Name="txtUserAssetsDir" Grid.Column="0" HorizontalAlignment="Stretch" IsReadOnly="True"
 						         Text="{Binding ParentWindow.NewSettings.UserAssetsPath, 
-						         Converter={StaticResource TextToFullPathConverter}}"
+						         Converter={x:Static st:StringsBindingConverters.GetAbsolutePath}}"
 						         LostFocus="TxtBox_OnLostFocus"/>
 						<StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
-							<Button Classes="textbox_inline browseFolder" CommandParameter="{Binding #txtUserAssets}" 
+							<Button Classes="textbox_inline browseFolder" CommandParameter="{Binding #txtUserAssetsDir}" 
 							        Click="btnUserAssets_OnClick"/>
 							<Button Classes="textbox_inline restore" CommandParameter="{x:Static vw:TextBoxActions.Restore}" 
 							        Click="btnUserAssets_OnClick"/>
+							<Button Classes="textbox_inline" CommandParameter="{x:Static vw:TextBoxActions.Clear}"
+							        i:Attached.Icon="fa7-repeat" Foreground="{StaticResource BrushRed1}" Click="btnUserAssets_OnClick"/>
 						</StackPanel>
 					</Grid>
 				</StackPanel>
 			</Border>
 
 			<!-- RA EXECUTABLE -->
-			<Border Classes="SettingCatg">
+			<Border Classes="section-box setting-group">
 				<StackPanel>
 					<Label Content="{x:Static lc:resSettingsWindow.lblCat_DefRADir}"/>
-					<Rectangle HorizontalAlignment="Stretch" Stroke="Gray" StrokeThickness="0.5"/>
+					<st:LightDivider/>
 					<Grid Margin="1,3" ColumnDefinitions="*, Auto, Auto">
-						<TextBox x:Name="txtDefRADir" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Stretch" 
+						<TextBox x:Name="txtDefRAPath" Grid.Column="0" Grid.ColumnSpan="2" HorizontalAlignment="Stretch" 
 						         Text="{Binding ParentWindow.NewSettings.DEFRADir}"
 						         IsReadOnly="{Binding DesktopOS}"
 						         LostFocus="TxtBox_OnLostFocus"/>
 						<StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
-							<Button Classes="textbox_inline browseFile" CommandParameter="{Binding #txtDefRADir}" 
+							<Button Classes="textbox_inline browseFile" CommandParameter="{Binding #txtDefRAPath}" 
 							        Click="btnDefRADir_OnClick"/>
 							<Button Classes="textbox_inline restore" CommandParameter="{x:Static vw:TextBoxActions.Restore}" 
 							        Click="btnDefRADir_OnClick"/>
@@ -62,16 +64,16 @@
 			</Border>
 
 			<!-- ROM PARENT DIRECTORY -->
-			<Border Classes="SettingCatg">
+			<Border Classes="section-box setting-group">
 				<StackPanel>
 					<Label Content="{x:Static lc:resSettingsWindow.lblCat_DefROMPath}"/>
-					<Rectangle HorizontalAlignment="Stretch" Stroke="Gray" StrokeThickness="0.5"/>
+					<st:LightDivider/>
 					<Grid Margin="1,3" ColumnDefinitions="*, Auto">
-						<TextBox x:Name="txtDefROMPath" Grid.Column="0" HorizontalAlignment="Stretch" IsReadOnly="True"
+						<TextBox x:Name="txtParentRomDir" Grid.Column="0" HorizontalAlignment="Stretch" IsReadOnly="True"
 						         Text="{Binding ParentWindow.NewSettings.DEFROMPath}" 
 						         LostFocus="TxtBox_OnLostFocus"/>
 						<StackPanel Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right">
-							<Button Classes="textbox_inline browseFolder" CommandParameter="{Binding #txtDefROMPath}" 
+							<Button Classes="textbox_inline browseFolder" CommandParameter="{Binding #txtParentRomDir}" 
 							        Click="btnDefROMPath_OnClick"/>
 							<Button Classes="textbox_inline restore" CommandParameter="{x:Static vw:TextBoxActions.Restore}"
 							        Click="btnDefROMPath_OnClick"/>
@@ -83,13 +85,13 @@
 			</Border>
             
             <!-- ICON PARENT DIRECTORY -->
-            <Border Classes="SettingCatg">
+            <Border Classes="section-box setting-group">
 	            <StackPanel>
 		            <StackPanel Orientation="Horizontal">
 			            <Label Content="{x:Static lc:resSettingsWindow.lblCat_IconParentDir}"/>
-			            <cc:IconFontWithTip IconValue="fa7-circle-question" Tip="{x:Static lc:resSettingsWindow.tipIconParentPath}"/>
+			            <st:IconFontWithTip IconValue="fa7-circle-question" Tip="{x:Static lc:resSettingsWindow.tipIconParentPath}"/>
 		            </StackPanel>
-		            <Rectangle HorizontalAlignment="Stretch" Stroke="Gray" StrokeThickness="0.5"/>
+		            <st:LightDivider/>
 		            <Grid Margin="1,3" ColumnDefinitions="*, Auto">
 			            <TextBox x:Name="txtIconParentPath" Grid.Column="0" HorizontalAlignment="Stretch" IsReadOnly="True"
 			                     Text="{Binding ParentWindow.NewSettings.IconParentPath}" 

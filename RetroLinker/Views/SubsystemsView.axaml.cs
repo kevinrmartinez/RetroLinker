@@ -1,35 +1,102 @@
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
+/*
+    RetroLinker: A .NET GUI application to help create desktop links of games running on RetroArch.
+    Copyright (C) 2023-2026 Kevin Rafael Martinez Johnston
+
+    This program is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+*/
+
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Markup.Xaml;
-using RetroLinker.Models;
 using RetroLinker.Models.Avalonia;
-using RetroLinker.Styles;
+using RetroLinker.Models.DesktopLink;
 
 namespace RetroLinker.Views;
 
 public partial class SubsystemsView : UserControl
 {
-    // Props
-    public string Core { get; init; }
-    public string CoreContent { get; init; }
-    public string SubSystem { get; set; }
-    public ObservableCollection<string> Arguments { get; set; }
-    public string? NewArgument { get; set; }
-    
+    #region AvaloniaProperties
+
+    public static readonly DirectProperty<SubsystemsView, string> CoreProperty =
+        AvaloniaProperty.RegisterDirect<SubsystemsView, string>(
+            nameof(Core),
+            view => view.Core);
+
+    public string Core { get; init => SetAndRaise(CoreProperty, ref field, value); }
+
+    public static readonly DirectProperty<SubsystemsView, string> CoreContentProperty =
+        AvaloniaProperty.RegisterDirect<SubsystemsView, string>(
+            nameof(CoreContent),
+            view => view.CoreContent);
+
+    public string CoreContent { get; init => SetAndRaise(CoreContentProperty, ref field, value); }
+
+    public static readonly DirectProperty<SubsystemsView, string> SubSystemProperty =
+        AvaloniaProperty.RegisterDirect<SubsystemsView, string>(
+            nameof(SubSystem),
+            view => view.SubSystem,
+            (view, obj) => view.SubSystem = obj,
+            defaultBindingMode: Avalonia.Data.BindingMode.TwoWay);
+
+    public string SubSystem { get; set => SetAndRaise(SubSystemProperty, ref field, value); }
+
+    public static readonly DirectProperty<SubsystemsView, bool> AddingNewArgumentProperty =
+        AvaloniaProperty.RegisterDirect<SubsystemsView, bool>(
+            nameof(AddingNewArgument),
+            view => view.AddingNewArgument,
+            (view, obj) => view.AddingNewArgument = obj);
+
+    public bool AddingNewArgument
+    {
+        get;
+        set {
+            if (!value) NewArgument = null;
+            SetAndRaise(AddingNewArgumentProperty, ref field, value);
+        }
+    }
+
+    public static readonly DirectProperty<SubsystemsView, ICollection<string>> ArgumentsProperty =
+        AvaloniaProperty.RegisterDirect<SubsystemsView, ICollection<string>>(
+            nameof(Arguments),
+            view => view.Arguments,
+            (view, col) => view.Arguments = col,
+            defaultBindingMode: Avalonia.Data.BindingMode.TwoWay);
+
+    public ICollection<string> Arguments { get; set => SetAndRaise(ArgumentsProperty, ref field, value); }
+
+    public static readonly DirectProperty<SubsystemsView, string?> NewArgumentProperty =
+        AvaloniaProperty.RegisterDirect<SubsystemsView, string?>(
+            nameof(NewArgument),
+            view => view.NewArgument,
+            (view, obj) => view.NewArgument = obj,
+            defaultBindingMode: Avalonia.Data.BindingMode.TwoWay);
+
+    public string? NewArgument { get; set => SetAndRaise(NewArgumentProperty, ref field, value); }
+
+    #endregion
+
     // Designer Constructor
     public SubsystemsView()
     {
         InitializeComponent();
-        Core = "[CORE]";
-        CoreContent = "rom.zip";
-        SubSystem = "[SUBSYSTEM]";
+        Core = RetroLinker.Styles.DummyData.DummyCore2;
+        CoreContent = RetroLinker.Styles.DummyData.GetDummyPath();
+        SubSystem = RetroLinker.Styles.DummyData.DummySubSystem;
+        Arguments = RetroLinker.Styles.DummyData.DummyPathsList;
         _parentWindow = new MainWindow(true);
-        Arguments = FillListTest();
-        DataContext = this;
     }
 
     // Active Constructor
@@ -37,108 +104,75 @@ public partial class SubsystemsView : UserControl
     {
         InitializeComponent();
         _parentWindow = mainWindow;
-        var buildingLink = _parentWindow.PermaView?.BuildingLink ?? new Shortcutter();
-        // Core = buildingLink.ROMcore;
-        Core = mainWindow.PermaView?.comboCore.Text ?? string.Empty;    // Temporal solution
-        CoreContent = buildingLink.ROMdir;
+        IShortcutParameters buildingLink = _parentWindow.PermaView?.BuildingLink ?? new ShortcutBuilder();
+        Core = buildingLink.RaCore;
+        CoreContent = buildingLink.RaRom;
+        var subsystemArgs = buildingLink.RaCoreSubsystem;
+
         var subsystem = string.Empty;
-        var subsystemArgs = new List<string>();
-        try
-        {
-            var subsysArgs = CommandManager.ResolveSubsystemArg(buildingLink.SubsysArg);
-            subsystem = subsysArgs.Item1;
-            subsystemArgs = subsysArgs.Item2;
+        var subsystemArgsList = new ObservableCollection<string>();
+        if (subsystemArgs is not null) {
+            subsystem = subsystemArgs.Subsystem;
+            subsystemArgsList = new ObservableCollection<string>(subsystemArgs.Args);
         }
-        catch (System.ArgumentNullException) {
-            // Ignore
-        }
-        catch (System.ArgumentException ex) {
-            Logger.LogErro(ex);
-        }
-        
+
         SubSystem = subsystem;
-        Arguments = new ObservableCollection<string>(subsystemArgs);
-        DataContext = this;
-    }
-    
-    // Window Object
-    private readonly MainWindow _parentWindow;
-    
-    // Subsystem controls
-    
-    private void LockControls(bool locked) => gridContent.IsEnabled = !locked;
-    
-    private void AddNewArgument(bool addNew) {
-        if (ArgsList is null) return;
-        ArgsList.AddButton?.IsEnabled = !addNew;
-        BorderNewArg.IsVisible = addNew;
+        Arguments = subsystemArgsList;
     }
 
+    // Window Object
+    private readonly MainWindow _parentWindow;
+
+    // Subsystem controls
+
+    private void LockControls(bool locked) => gridContent.IsEnabled = !locked;
+
     private void ArgsList_OnAddItemClick(object? sender, RoutedEventArgs e) {
-        AddNewArgument(true);
+        AddingNewArgument = true;
         TextBoxNewArg.Focus();
     }
 
     private async void ButtonNewArgBrowse_ClickAsync()
     {
-        try 
+        try
         {
             LockControls(true);
             var file = await FileDialogOps.OpenFileAsync(OpenOpts.RAroms, _parentWindow);
             if (string.IsNullOrEmpty(file)) return;
-            TextBoxNewArg.Text = file;
+            NewArgument = file;
         }
-        catch (System.Exception ex) { _ = this.PopUpGenericError(ex); }
+        catch (Exception ex) { await this.PopUpGenericError(ex); }
         finally { LockControls(false); }
     }
 
     private void ButtonNewArgBrowse_OnClick(object? sender, RoutedEventArgs e) => ButtonNewArgBrowse_ClickAsync();
 
     private void ButtonNewArgDiscard_OnClick(object? sender, RoutedEventArgs e) {
-        TextBoxNewArg.Text = null;
-        AddNewArgument(false);
+        AddingNewArgument = false;
     }
 
-    private void ButtonNewArgAccept_OnClick(object? sender, RoutedEventArgs e)
-    {
-        if (!string.IsNullOrWhiteSpace(NewArgument))
-            if (!Arguments.Contains(NewArgument)) Arguments.Add(NewArgument);
-        TextBoxNewArg.Text = null;
-        AddNewArgument(false);
+    private void ButtonNewArgAccept_OnClick(object? sender, RoutedEventArgs e) {
+        if (!string.IsNullOrWhiteSpace(NewArgument)) Arguments.Add(NewArgument);
+        AddingNewArgument = false;
     }
-    
+
     private void ArgsList_OnPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
     {
-        if (sender is not UserStringList stringList) return;
-        switch (e.Property.Name) {
-            case "IsEnabled":
-                if (!stringList.IsEnabled) AddNewArgument(false);
-                break;
-            default:
-                break;
+        if (sender is not Styles.UserStringList stringList) return;
+        if (e.Property == IsEnabledProperty)
+        {
+            if (!stringList.IsEnabled) AddingNewArgument = false;
         }
     }
-    
+
     // View Controls
     private void BtnSaveSubsystem_OnClick(object? sender, RoutedEventArgs e)
     {
-        var subsysArg = (string.IsNullOrEmpty(SubSystem)) 
-            ? string.Empty 
-            : CommandManager.CreateSubsystemArg(SubSystem, Arguments);
+        var subsysArg = (string.IsNullOrEmpty(SubSystem))
+            ? null
+            : new SubsystemArgs(SubSystem, new List<string>(Arguments));
         _parentWindow.ReturnToMainView(this, subsysArg);
     }
 
     private void BtnDiscSubsystem_OnClick(object? sender, RoutedEventArgs e) => _parentWindow.ReturnToMainView();
-    
-    // Designer Only
-    private ObservableCollection<string> FillListTest()
-    {
-        var arguments = new ObservableCollection<string>();
-        var pfx = FileOps.CombineMultipleInputs(FileOps.UserDesktop, "testing");
-        for (int i = 0; i < 16; i++) {
-            var testPath = FileOps.CombineMultipleInputs(pfx, $"rom{i}.bin");
-            arguments.Add(testPath);
-        }
-        return arguments;
-    }
 }

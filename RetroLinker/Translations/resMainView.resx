@@ -22,7 +22,7 @@
         <value>RetroArch executable</value>
     </data>
     <data name="lblROMDir" xml:space="preserve">
-        <value>ROM directory</value>
+        <value>ROM path</value>
     </data>
     <data name="chkContentless" xml:space="preserve">
         <value>Contentless</value>
@@ -57,13 +57,13 @@
     <data name="lblLinkDeskDir" xml:space="preserve">
         <value>Desktop directory</value>
     </data>
-    <data name="lblDesc" xml:space="preserve">
+    <data name="lblDesc_Win" xml:space="preserve">
         <value>Shortcut description</value>
     </data>
     <data name="txtDesc_mark" xml:space="preserve">
-        <value>Play Super Mario Bros. on RetroArch</value>
+        <value>Play Super Tilt Bro. on RetroArch</value>
     </data>
-    <data name="tipDesc" xml:space="preserve">
+    <data name="tipDesc_Win" xml:space="preserve">
         <value>Adds a description to the new shortcut</value>
     </data>
     <data name="lblICON" xml:space="preserve">
@@ -80,9 +80,6 @@
     </data>
     <data name="tipIconNoImage" xml:space="preserve">
         <value>The program can not display the selected icon. However, the selected file will be used to create the shortcut.</value>
-    </data>
-    <data name="comboDefItem" xml:space="preserve">
-        <value>Default</value>
     </data>
     <data name="popMissReq_Mess" xml:space="preserve">
         <value>Required fields are missing</value>
@@ -176,5 +173,17 @@
     </data>
     <data name="popNoOutput_Mess" xml:space="preserve">
         <value>No links were processed!\nThis is not expected behavior, please contact the mantainer on GitHub!</value>
+    </data>
+    <data name="lblDesc_Lin" xml:space="preserve">
+        <value>Shortcut comment</value>
+    </data>
+    <data name="tipDesc_Lin" xml:space="preserve">
+        <value>Adds a comment to the new shortcut</value>
+    </data>
+    <data name="tipCore_A" xml:space="preserve">
+        <value>The parameter may be one of the following:</value>
+    </data>
+    <data name="tipCore_B" xml:space="preserve">
+        <value>&lt;core_name&gt;</value>
     </data>
 </root>

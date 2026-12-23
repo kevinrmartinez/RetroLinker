@@ -332,5 +332,23 @@ namespace RetroLinker.Translations {
                 return ResourceManager.GetString("tipIconParentPath", resourceCulture);
             }
         }
+        
+        public static string chkLinuxAskRename {
+            get {
+                return ResourceManager.GetString("chkLinuxAskRename", resourceCulture);
+            }
+        }
+        
+        public static string rdoLinuxRenameNever {
+            get {
+                return ResourceManager.GetString("rdoLinuxRenameNever", resourceCulture);
+            }
+        }
+        
+        public static string rdoLinuxRenameAlways {
+            get {
+                return ResourceManager.GetString("rdoLinuxRenameAlways", resourceCulture);
+            }
+        }
     }
 }

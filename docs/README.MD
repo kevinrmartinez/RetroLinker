@@ -9,6 +9,7 @@ As Windows Shortcuts can only use .ico files for its icons, RetroLinker comes re
 - Has a list of recommended output directories for better desktop integration.
 - In Linux, it auto assigns executable permissions to the link for a seamless experience.
 - For faster link creation, commonly used icons and Configs files can be stored/remembered via the app settings.
+- Easily modify existing links by dragging them into the output Text field.
 - Integration with [TileIconifier.Net](https://github.com/kevinrmartinez/TileIconifier.Net) to create dedicated Tile icons for Windows8/10.
 - Ready to be translated in multiple languages.
 
@@ -24,6 +25,8 @@ As Windows Shortcuts can only use .ico files for its icons, RetroLinker comes re
 - verbose
 - accessibility
 - load menu on error
+- log-file
+- environment variables (all)
 
 ## Captures
 ![Main Application Window](MainApp.png)
@@ -38,8 +41,12 @@ In the following capture, we can see that the example from before are now part o
 ![Examples added to System Applications](SystemMenu_Ex01.png)
 
 ## Planned RetroArch parameters
-- log-file
-- environment variables (all)
+- set-shader
+- nodevice
+- device
+- dualanalog
+- sram-mode
+- entryslot
 
 ## Restrictions
 - This app won't ask for admin permissions (yet); reading and writing to paths without the proper permissions will simply result in an error.
@@ -66,30 +73,29 @@ dotnet publish -c Release -o <desired/output/path>
 ```  
 This will create a 'portable' release of the app, it can run as long .NET 10.0 is installed. More on `dotnet publish` [here](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-publish)
 
-If you want to copy the release configuration the releases use, you will need the [.NET Runtime ID](https://learn.microsoft.com/en-us/dotnet/core/rid-catalog#known-rids) of your platform, and run the following command inside the RetroLinker.Desktop folder:   
+If you want to copy the release configuration the releases use, run the following command inside the RetroLinker.Desktop folder:   
 ```
-dotnet publish --no-logo -c ReleaseAoT -r <runtime-id> -o <desired/output/path>
+dotnet publish --no-logo -c ReleaseAoT -o <desired/output/path>
 ```
 If you are building for a platform already covered by our releases, you can run the script appropriate for your OS from the [RetroLinker.Destop/Scripts](../RetroLinker.Desktop/Scripts) folder.  
-The option `-c ReleaseAoT` creates an executable for your platform, completely skipping over the dotnet runtime. But it has platform restrictions, you can learn more [here](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/?tabs=windows%2Cnet9plus#platformarchitecture-restrictions).
+The option `-c ReleaseAoT` creates an executable for your platform, completely skipping over the dotnet runtime (by compiling it to native OS binary), but it has platform restrictions, you can learn more [here](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot/?tabs=windows%2Cnet9plus#platformarchitecture-restrictions).
 If you find yourself against this restriction, you can replace ReleaseAoT with: `-c Release -p:PublishSingleFile=true -p:PublishTrimmed=true`. The command will look like this:  
 ```
-dotnet publish --no-logo -c Release -r <runtime-id> -p:PublishSingleFile=true -p:PublishTrimmed=true -p:DebugSymbols=false -o <desired/output/path>
+dotnet publish --no-logo -c Release -p:PublishSingleFile=true -p:PublishTrimmed=true -p:DebugSymbols=false -o <desired/output/path>
 ```
 
 ### Building Restrictions
 AvaloniaUI, the framework used for the graphic interface, and the current image manipulation solution, Magick.NET, have a total of 3 hard dependencies on desktop that only serves compiled libraries on select platforms:
 
 - Windows: x86, x64, ARM64
-- Linux (glibc): x64, ARM64
-- Linux (musl): x64
+- Linux (glibc): x86, x64, ARM, ARM64, loongarch64, riscv64
+- Linux (musl): x64, ARM, ARM64, loongarch64, riscv64
 - macOS: x64, ARM64
 
 If your platform is anything other than that, you will need to compile its libraries for the target system. These C++ libraries are:
 
 - libHarfBuzzSharp v8.3.1.3 ([reference](https://github.com/mono/SkiaSharp/blob/v3.119.4/documentation/dev/packages.md))
 - libSkiaSharp v3.119.4 ([guide](https://github.com/mono/SkiaSharp/tree/v3.119.4#building-skiasharp))
-- Magick.Native-Q8 v14.17.1 ([guide](https://github.com/dlemstra/Magick.NET/blob/main/docs/Readme.md))
 
 ### Building for macOS
 Not Compatible.  

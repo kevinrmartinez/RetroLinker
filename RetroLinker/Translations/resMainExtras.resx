@@ -111,4 +111,34 @@
     <data name="lblAppendCurrentConf" xml:space="preserve">
         <value>Config File:</value>
     </data>
+    <data name="titleMoreOptions" xml:space="preserve">
+        <value>More Retroarch options</value>
+    </data>
+    <data name="lblLogFile" xml:space="preserve">
+        <value>Log file:</value>
+    </data>
+    <data name="lblCat_EnvVar" xml:space="preserve">
+        <value>Environment Variables</value>
+    </data>
+    <data name="tipCat_EnvVar" xml:space="preserve">
+        <value>Named key-value pairs stored by the operating system that configure how running processes and programs behave without hardcoding values into source code.</value>
+    </data>
+    <data name="plhEnvVar_Key" xml:space="preserve">
+        <value>VARIABLE</value>
+    </data>
+    <data name="plhEnvVar_Val" xml:space="preserve">
+        <value>VALUE</value>
+    </data>
+    <data name="btnRename_Yes" xml:space="preserve">
+        <value>Apply current rename</value>
+    </data>
+    <data name="btnRename_No" xml:space="preserve">
+        <value>Don't do any rename</value>
+    </data>
+    <data name="tipRdoAutoPacth" xml:space="preserve">
+        <value>Selects patch type from the selected file's extension. Defaults to UPS.</value>
+    </data>
+    <data name="lblStoredAppendConfig" xml:space="preserve">
+        <value>Stored configs</value>
+    </data>
 </root>

@@ -6,10 +6,12 @@
     <Configurations>Debug;Release;ReleaseAoT</Configurations>
     <Platforms>AnyCPU</Platforms>
     <EnableTrimAnalyzer>true</EnableTrimAnalyzer>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <AssemblyName>RetroLinkerLib</AssemblyName>
-    <VersionPrefix>0.8.1</VersionPrefix>
-    <!--<VersionSuffix>dev</VersionSuffix>-->
-    <NoWarn>CA1416</NoWarn>
+    <VersionPrefix>0.9</VersionPrefix>
+    <!-- <VersionSuffix>dev</VersionSuffix>-->
+    <!-- <NoWarn>CA1416;IL3058</NoWarn>-->
+
     <!-- Required to use the LibraryImport attribute -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
@@ -33,19 +35,28 @@
   </ItemGroup>
   
   <ItemGroup>
-    <PackageReference Include="Avalonia" Version="12.1.2" />
-    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.1.2" />
-    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.1.2" />
-    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.17.1" />
-    <PackageReference Include="MessageBox.Avalonia" Version="12.0.0" />
-    <PackageReference Include="Optris.Icons.Avalonia.FontAwesome7" Version="12.0.7" />
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <PackageReference Include="CommandLineParser" Version="2.9.1" />
+    <PackageReference Include="MessageBox.Avalonia" Version="12.1.0" />
+    <PackageReference Include="Optris.Icons.Avalonia.FontAwesome7" Version="12.2.1" />
     <PackageReference Include="SharpShellLink" Version="2.0.3" />
     <PackageReference Include="SkiaSharp" Version="3.119.4" />
+    <PackageReference Include="Svg.Skia" Version="5.1.1" />
+    <PackageReference Include="TG.INI" Version="1.3.3" />
     <PackageReference Include="Zeronia.Diagnostics" Version="12.1.0">
       <!--Condition below is needed to remove Avalonia.Diagnostics package from build output in Release configuration.-->
       <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
       <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
     </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- To prevent this NuGet from getting trimmed (not compatible due to old age) -->
+    <!-- This doesn't seem to have an effect while testing it, but better safe than sorry.  -->
+    <TrimmerRootAssembly Include="CommandLine"/>
+    <TrimmerRootAssembly Include="TG.INI"/>
   </ItemGroup>
 
   <ItemGroup>
@@ -100,6 +111,13 @@
     <EmbeddedResource Update="Translations\resAboutWindow.es.resx">
       <DependentUpon>resAboutWindow.resx</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Update="Translations\resRaCommandLine.resx">
+      <Generator>PublicResXFileCodeGenerator</Generator>
+      <LastGenOutput>resRaCommandLine.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Translations\resRaCommandLine.es.resx">
+      <DependentUpon>resRaCommandLine.resx</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   
   <ItemGroup>
@@ -132,6 +150,11 @@
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>resAboutWindow.resx</DependentUpon>
+    </Compile>
+    <Compile Update="Translations\resRaCommandLine.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>resRaCommandLine.resx</DependentUpon>
     </Compile>
   </ItemGroup>
 </Project>

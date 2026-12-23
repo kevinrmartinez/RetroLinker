@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+            
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Fullscreen_Help" xml:space="preserve">
+        <value>Start the program in fullscreen regardless of config setting.</value>
+    </data>
+    <data name="Accessibility_Help" xml:space="preserve">
+        <value>Enables accessibility for blind users using text-to-speech.</value>
+    </data>
+    <data name="LoadMenuError_Help" xml:space="preserve">
+        <value>Open menu instead of quitting if specified core or content fails to load.</value>
+    </data>
+    <data name="Verbose_Help" xml:space="preserve">
+        <value>Verbose logging.</value>
+    </data>
+    <data name="LogFile_Help" xml:space="preserve">
+        <value>Log messages to a file.</value>
+    </data>
+    <data name="Config_Help" xml:space="preserve">
+        <value>Path for config file.</value>
+    </data>
+    <data name="AppendConfig_Help" xml:space="preserve">
+        <value>Extra config files are loaded in, and take priority over config selected in -c (or default)."</value>
+    </data>
+    <data name="Libretro_Help" xml:space="preserve">
+        <value>Path to libretro implementation. Overrides any config setting.</value>
+    </data>
+    <data name="NoPatch_Help" xml:space="preserve">
+        <value>Disables all forms of content patching.</value>
+    </data>
+    <data name="Ups_Help" xml:space="preserve">
+        <value>Specifies path for UPS patch that will be applied to content.</value>
+    </data>
+    <data name="Bps_Help" xml:space="preserve">
+        <value>Specifies path for BPS patch that will be applied to content.</value>
+    </data>
+    <data name="Ips_Help" xml:space="preserve">
+        <value>Specifies path for IPS patch that will be applied to content.</value>
+    </data>
+    <data name="Xd_Help" xml:space="preserve">
+        <value>Specifies path for Xdelta patch that will be applied to content.</value>
+    </data>
+    <data name="Subsys_Help" xml:space="preserve">
+        <value>Use a subsystem of the libretro core.</value>
+    </data>
+    <data name="VarDirectory_Help" xml:space="preserve">
+        <value>Specify the directory where RetroArch looks for core and info files, overriding the value of the "libretro_directory" configuration file option.</value>
+    </data>
+    <data name="VarAssets_Help" xml:space="preserve">
+        <value>Specify the directory where RetroArch looks for assets, overriding the value of the "assets_directory" configuration file option.</value>
+    </data>
+    <data name="VarAutoConfig_Help" xml:space="preserve">
+        <value>Specify the directory where RetroArch looks for controller auto-configuration files, overriding the value of the "joypad_autoconfig_dir" configuration file option.</value>
+    </data>
+    <data name="VarCheats_Help" xml:space="preserve">
+        <value>Specify the directory where RetroArch looks for cheat files, overriding the value of the "cheat_database_path" configuration file option.</value>
+    </data>
+    <data name="VarDatabase_Help" xml:space="preserve">
+        <value>Specify the directory where RetroArch looks for database files, overriding the value of the "content_database_path" configuration file option.</value>
+    </data>
+    <data name="VarSystem_Help" xml:space="preserve">
+        <value>Specify the directory where RetroArch looks for system files, overriding the value of the "system_directory" configuration file option.</value>
+    </data>
+    <data name="VarVideoFilter_Help" xml:space="preserve">
+        <value>Specify the directory where RetroArch looks for video filters, overriding the value of the "video_filter_dir" configuration file option.</value>
+    </data>
+    <data name="VarVideoShader_Help" xml:space="preserve">
+        <value>Specify the directory where RetroArch looks for video shaders, overriding the value of the "video_shader_dir" configuration file option.</value>
+    </data>
+</root>

@@ -1,6 +1,6 @@
 ﻿/*
     RetroLinker: A .NET GUI application to help create desktop links of games running on RetroArch.
-    Copyright (C) 2023  Kevin Rafael Martinez Johnston
+    Copyright (C) 2023-2026 Kevin Rafael Martinez Johnston
 
     This program is free software: you can redistribute it and/or modify
     it under the terms of the GNU General Public License as published by
@@ -19,8 +19,8 @@
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using RetroLinker.Models;
 using RetroLinker.Models.Avalonia;
+using AvaloniaTemplatedControl = Avalonia.Controls.Primitives.TemplatedControl;
 
 namespace RetroLinker.Views;
 
@@ -29,36 +29,39 @@ public partial class SettingsView2 : UserControl
     // Window Obj
     // private MainWindow MainAppWindow;
     public SettingsWindow ParentWindow { get; }
-    
+
     // PROPS/STATICS
-    public bool DesktopOS { get; }
+    public bool DesktopOS => App.PlatformOs;
 
     public SettingsView2() {
         // Constructor for Designer
         InitializeComponent();
         ParentWindow = new SettingsWindow(true);
     }
-    
-    public SettingsView2(SettingsWindow settingsWindow, bool desktopOs) {
+
+    public SettingsView2(SettingsWindow settingsWindow) {
         InitializeComponent();
         ParentWindow = settingsWindow;
-        DesktopOS = desktopOs;
+
+        AvaloniaTemplatedControl[] controlArray = [ txtUserAssetsDir, txtDefRAPath, txtParentRomDir, txtIconParentPath ];
+        foreach (var control in controlArray)
+            DragDropHandler.AddEventsToControl(control, ControlBox_HandleInput);
     }
-    
+
     // GENERIC
     private void UpdateContext() {
         DataContext = null;
         DataContext = this;
     }
-    
-    private void TxtBox_OnLostFocus(object? sender, FocusChangedEventArgs e) => UpdateContext();
-    
-    // USER ASSETS
+
     void LockControls(bool locked) {
         gridConfigAll2.IsEnabled = !locked;
         UpdateContext();
     }
-    
+
+    // USER ASSETS
+    void SetUserAssetsPath(string path) => ParentWindow.NewSettings.UserAssetsPath = path;
+
     async void btnUserAssets_ClickAsync(TextBox textBox)
     {
         try
@@ -67,9 +70,9 @@ public partial class SettingsView2 : UserControl
             var currentFolder = (string.IsNullOrEmpty(textBox.Text)) ? string.Empty : textBox.Text;
             var folder = await FileDialogOps.OpenFolderAsync(OpenFolderOpts.UserAssets, ParentWindow, currentFolder);
             if (string.IsNullOrWhiteSpace(folder)) return;
-            ParentWindow.NewSettings.UserAssetsPath = folder;
+            SetUserAssetsPath(folder);
         }
-        catch (System.Exception e) { _ = this.PopUpGenericError(e); }
+        catch (Exception e) { await this.PopUpGenericError(e); }
         finally { LockControls(false); }
     }
 
@@ -84,17 +87,20 @@ public partial class SettingsView2 : UserControl
             case TextBoxActions action:
                 ParentWindow.NewSettings.UserAssetsPath = action switch {
                     TextBoxActions.Restore => ParentWindow.GetOldSettings().UserAssetsPath,
+                    TextBoxActions.Clear => ParentWindow.GetDefSettings().UserAssetsPath,
                     _ => ParentWindow.NewSettings.UserAssetsPath
                 };
                 break;
         }
         UpdateContext();
     }
-    
+
     // RA EXECUTABLE
+    void SetDEFRADir(string path) => ParentWindow.NewSettings.DEFRADir = path;
+
     async void btnDefRADir_ClickAsync(TextBox textBox)
     {
-        try 
+        try
         {
             LockControls(true);
             var opt = DesktopOS ? OpenOpts.WinExe : OpenOpts.LinBin;
@@ -102,9 +108,9 @@ public partial class SettingsView2 : UserControl
             var currentFile = ((string.IsNullOrEmpty(textBox.Text)) || !DesktopOS) ? string.Empty : textBox.Text;
             var file = await FileDialogOps.OpenFileAsync(opt, ParentWindow, currentFile, dlgTitle);
             if (string.IsNullOrWhiteSpace(file)) return;
-            ParentWindow.NewSettings.DEFRADir = file;
+            SetDEFRADir(file);
         }
-        catch (System.Exception e) { _ = this.PopUpGenericError(e); }
+        catch (Exception e) { await this.PopUpGenericError(e); }
         finally { LockControls(false); }
     }
 
@@ -126,19 +132,21 @@ public partial class SettingsView2 : UserControl
         }
         UpdateContext();
     }
-    
+
     // DEFAULT ROM PATH
+    void SetDefROMPath(string path) => ParentWindow.NewSettings.DEFROMPath = path;
+
     async void btnDefROMPath_ClickAsync(TextBox textBox)
     {
-        try 
+        try
         {
             LockControls(true);
             string currentFolder = (string.IsNullOrEmpty(textBox.Text)) ? string.Empty : textBox.Text;
             string folder = await FileDialogOps.OpenFolderAsync(OpenFolderOpts.ROMParent, ParentWindow, currentFolder);
             if (string.IsNullOrWhiteSpace(folder)) return;
-            ParentWindow.NewSettings.DEFROMPath = folder;
+            SetDefROMPath(folder);
         }
-        catch (System.Exception e) { _ = this.PopUpGenericError(e); }
+        catch (Exception e) { await this.PopUpGenericError(e); }
         finally { LockControls(false); }
     }
 
@@ -161,6 +169,9 @@ public partial class SettingsView2 : UserControl
         UpdateContext();
     }
 
+    // IconParentPath
+    void SetIconParentPath(string path) => ParentWindow.NewSettings.IconParentPath = path;
+
     async void btnIconParentPath_OnClickAsync(TextBox textBox)
     {
         try
@@ -169,9 +180,9 @@ public partial class SettingsView2 : UserControl
             string currentFolder = (string.IsNullOrEmpty(textBox.Text)) ? string.Empty : textBox.Text;
             string folder = await FileDialogOps.OpenFolderAsync(OpenFolderOpts.IconParent, ParentWindow, currentFolder);
             if (string.IsNullOrWhiteSpace(folder)) return;
-            ParentWindow.NewSettings.IconParentPath = folder;
+            SetIconParentPath(folder);
         }
-        catch (System.Exception e) { _ = this.PopUpGenericError(e); }
+        catch (Exception e) { await this.PopUpGenericError(e); }
         finally { LockControls(false); }
     }
 
@@ -184,13 +195,43 @@ public partial class SettingsView2 : UserControl
                 btnIconParentPath_OnClickAsync(textBox);
                 break;
             case TextBoxActions action:
-                ParentWindow.NewSettings.IconParentPath = action switch {
+                var newValue = action switch {
                     TextBoxActions.Restore => ParentWindow.GetOldSettings().IconParentPath,
                     TextBoxActions.Clear => string.Empty,
                     _ => ParentWindow.NewSettings.IconParentPath // Shouldn't happen
                 };
+                SetIconParentPath(newValue);
                 break;
         }
         UpdateContext();
     }
+
+    // Views Event
+    private async Task ControlBox_HandleInput()
+    {
+        var result = true;
+        var sender = DragDropHandler.ActiveControl;
+        var droppedPath = DragDropHandler.ActiveArgument;
+        if (sender is null || droppedPath is null) return;
+        if (droppedPath.PathType is FileSystemPathType.Folder)
+        {
+            if (sender.Equals(txtUserAssetsDir))
+                SetUserAssetsPath(droppedPath.FullPath);
+            else if (sender.Equals(txtParentRomDir))
+                SetDefROMPath(droppedPath.FullPath);
+            else if (sender.Equals(txtIconParentPath))
+                SetIconParentPath(droppedPath.FullPath);
+            else result = false;
+        }
+        else {
+            if (sender.Equals(txtDefRAPath)) SetDEFRADir(droppedPath.FullPath);
+            else result = false;
+        }
+
+        UpdateContext();
+        Action resultReporter = result ? DragDropHandler.ParseSuccessful : DragDropHandler.ParseFailure;
+        resultReporter();
+    }
+
+    private void TxtBox_OnLostFocus(object? sender, FocusChangedEventArgs e) => UpdateContext();
 }
