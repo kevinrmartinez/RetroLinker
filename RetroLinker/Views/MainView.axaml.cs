@@ -49,7 +49,8 @@ public partial class MainView : UserControl
         AvaloniaProperty.RegisterDirect<MainView, bool>(
             nameof(ContentlessRom),
             view => view.ContentlessRom,
-            (view, value) => view.ContentlessRom = value);
+            (view, value) => view.ContentlessRom = value,
+            defaultBindingMode: Avalonia.Data.BindingMode.TwoWay);
 
     public bool ContentlessRom
     {
@@ -75,6 +76,10 @@ public partial class MainView : UserControl
         get;
         set
         {
+            /*
+             * There's a bug where if the prop doesn't have a backing field (get => <value>;), Binding with Text properties
+             * doesn't call 'set' when the incoming value is an empty string (Avalonia >= 12.1.6)
+             */
             BuildingLink.RaCore = value ?? string.Empty;
             SetAndRaise(UserRaCoreProperty, ref field, value);
             if (DesktopOs || string.IsNullOrWhiteSpace(BuildingLink.FriendlyName)

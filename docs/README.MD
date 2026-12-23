@@ -9,6 +9,7 @@ As Windows Shortcuts can only use .ico files for its icons, RetroLinker comes re
 - Has a list of recommended output directories for better desktop integration.
 - In Linux, it auto assigns executable permissions to the link for a seamless experience.
 - For faster link creation, commonly used icons and Configs files can be stored/remembered via the app settings.
+- Easily modify existing links by dragging them into the output Text field.
 - Integration with [TileIconifier.Net](https://github.com/kevinrmartinez/TileIconifier.Net) to create dedicated Tile icons for Windows8/10.
 - Ready to be translated in multiple languages.
 

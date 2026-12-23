@@ -41,7 +41,7 @@ public static class DesktopEntryOps
         var newFileName = StdDesktopEntry(friendlyName, core);
         newFileName += fileExt;
         var dir = FileOps.GetDirFromPath(linkPath);
-        System.ArgumentException.ThrowIfNullOrEmpty(dir);
+        ArgumentException.ThrowIfNullOrEmpty(dir);
         return FileOps.CombineInputsIntoPath(dir, newFileName);
     }
 
@@ -50,12 +50,15 @@ public static class DesktopEntryOps
         const char whiteSpaceReplacer = '_';
         const string prefix = $"{App.RetroBin}.";
 
+        core = FileOps.GetFileNameNoExtFromPath(core);
+        core = core.Replace(CommandLine.ParserUtils.SepWhiteSpace, whiteSpaceReplacer);
         fileName = fileName.Replace(CommandLine.ParserUtils.SepWhiteSpace, whiteSpaceReplacer);
         fileName = fileName.TrimEnd('.');
 
         var built = new System.Text.StringBuilder();
         built.Append(prefix);
-        built.Append($"{core}.");
+        built.Append(core);
+        built.Append('.');
         built.Append(fileName);
         return built.ToString();
     }

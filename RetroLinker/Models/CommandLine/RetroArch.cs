@@ -216,7 +216,8 @@ public static partial class ManagerRetroArch
         public static RetroArch? GetGroup4(IShortcutParameters? link)
         {
             if (link is null) return null;
-            List<string> coreAndRom = [link.RaCore];
+            var correctedCore = link.RaCore.ConditionallyQuoteString();
+            List<string> coreAndRom = [correctedCore];
             if (!string.IsNullOrEmpty(link.RaRom) && link.RaRom != Contentless) coreAndRom.Add(link.RaRom);
 
             return new RetroArch() {

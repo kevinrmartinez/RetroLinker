@@ -49,9 +49,11 @@ public static class Utils
         Func<string, bool> DoesHaveQuotes = (doubleQuotes) ? HasDoubleQuotes : HasSingleQuotes;
 
         if (string.IsNullOrWhiteSpace(str) || DoesHaveQuotes(str)) return str;
-        str = quote + str;
-        str += quote;
-        return str;
+        var result = new StringBuilder(str.Length + 2);
+        result.Append(quote);
+        result.Append(str);
+        result.Append(quote);
+        return result.ToString();
     }
 
     public static string UnwrapStringBetweenQuotes(this string str, bool doubleQuotes = true)
